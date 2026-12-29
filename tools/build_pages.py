@@ -4,7 +4,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://synlighed.nu"
+SITE = "https://www.synlighed.nu"
 X_URL = "https://x.com/SynlighedNu"
 EMAIL = "kontakt@synlighed.nu"
 
@@ -37,9 +37,11 @@ def layout(
     body: str,
     json_ld: str = "",
     page_script: str = "",
+    audio_slug: str = "",
 ) -> str:
     ld = f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>' if json_ld else ""
     extra_script = f'\n  <script src="{page_script}" defer></script>' if page_script else ""
+    listen_script = '\n  <script src="/js/lyt.js" defer></script>' if audio_slug else ""
     return f"""<!DOCTYPE html>
 <html lang="da">
 <head>
@@ -61,6 +63,8 @@ def layout(
   <meta name="twitter:site" content="@SynlighedNu">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">{ld}
+  <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip" href="#indhold">Spring til indhold</a>
@@ -80,7 +84,7 @@ def layout(
     </div>
   </header>
   <main id="indhold">
-{body}
+{body if current == "home" else (listen_html(audio_slug) if audio_slug else "") + body}
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -114,7 +118,7 @@ def layout(
         if (event.target.closest("a")) toggle.checked = false;
       }});
     }})();
-  </script>{extra_script}
+  </script>{listen_script}{extra_script}
 </body>
 </html>
 """
@@ -125,11 +129,41 @@ HOME_LD = """  {
     "@type": "Organization",
     "name": "Synlighed Nu",
     "alternateName": "SynlighedNu",
-    "url": "https://synlighed.nu",
+    "url": "https://www.synlighed.nu",
     "email": "kontakt@synlighed.nu",
     "sameAs": ["https://x.com/SynlighedNu"],
     "description": "Uafhængig, partineutral borgerbevægelse, der gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren?"
   }"""
+
+
+AUDIO_SLUG = {
+    "home": "forside",
+    "energi": "energi",
+    "sundhed": "sundhed",
+    "forsvar": "forsvar",
+    "fremtiden": "fremtiden",
+    "natur": "natur",
+    "folkestyre": "folkestyre",
+}
+
+
+def listen_html(slug: str) -> str:
+    src = f"/assets/audio/{slug}.mp3"
+    return f"""
+    <section class="listen-band" aria-label="Højtlæsning">
+      <div class="wrap">
+        <div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til siden</button>
+          <div class="listen-meter">
+            <label class="listen-seek-label" for="listen-seek-{slug}">Fremdrift</label>
+            <input class="listen-seek" id="listen-seek-{slug}" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
+          </div>
+          <audio class="listen-audio" preload="none" src="{src}"></audio>
+        </div>
+      </div>
+    </section>
+"""
 
 
 def film_html(slug: str, heading: str, label: str) -> str:
@@ -155,6 +189,15 @@ def write(path: Path, html: str) -> None:
 
 def home() -> str:
     body = """
+    <section class="film-band film-band-lead">
+      <div class="wrap">
+        <h2>Se filmen</h2>
+        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/synlighednu-pindsvin-poster.jpg" width="1920" height="1080" aria-label="Film: Hvad hvis målet var borgeren?">
+          <source src="/assets/video/synlighednu-pindsvin-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+""" + listen_html("forside") + """
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -394,6 +437,7 @@ def home() -> str:
         canonical=f"{SITE}/",
         body=body,
         json_ld=HOME_LD,
+        audio_slug=AUDIO_SLUG["home"],
     )
 
 
@@ -437,6 +481,7 @@ def circle_page(
         canonical=f"{SITE}/{key}",
         body=body,
         page_script=page_script,
+        audio_slug=AUDIO_SLUG[key],
     )
 
 
