@@ -1,0 +1,1116 @@
+#!/usr/bin/env python3
+"""Generate the static Synlighed Nu pages with a shared header and footer."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://synlighed.nu"
+X_URL = "https://x.com/SynlighedNu"
+EMAIL = "kontakt@synlighed.nu"
+
+NAV = [
+    ("/", "Forside", "home"),
+    ("/energi", "Energi", "energi"),
+    ("/sundhed", "Sundhed", "sundhed"),
+    ("/forsvar", "Forsvar", "forsvar"),
+    ("/fremtiden", "Fremtiden", "fremtiden"),
+    ("/natur", "Natur", "natur"),
+    ("/folkestyre", "Folkestyre", "folkestyre"),
+]
+
+
+def nav_html(current: str) -> str:
+    circles_href = "#cirkler" if current == "home" else "/#cirkler"
+    items = [f'<li><a href="{circles_href}">De seks cirkler</a></li>']
+    for href, label, key in NAV:
+        current_attr = ' aria-current="page"' if key == current else ""
+        items.append(f'<li><a href="{href}"{current_attr}>{label}</a></li>')
+    return "\n          ".join(items)
+
+
+def layout(
+    *,
+    current: str,
+    title: str,
+    description: str,
+    canonical: str,
+    body: str,
+    json_ld: str = "",
+    page_script: str = "",
+) -> str:
+    ld = f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>' if json_ld else ""
+    extra_script = f'\n  <script src="{page_script}" defer></script>' if page_script else ""
+    return f"""<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <meta property="og:site_name" content="Synlighed Nu">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{canonical}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@SynlighedNu">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{description}">{ld}
+</head>
+<body>
+  <a class="skip" href="#indhold">Spring til indhold</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="38" height="38" alt="">
+        <span>Synlighed Nu<small>Hurtigere. Bedre. Billigere.</small></span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="nav-button" for="nav-toggle">Menu</label>
+      <nav class="site-nav" aria-label="Hovedmenu">
+        <ul>
+          {nav_html(current)}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="indhold">
+{body}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>Synlighed Nu</strong> · SynlighedNu</p>
+        <p>Uafhængig, partineutral og faktabaseret formidling. Vi bygger på det, vi ved, ikke det, vi tror.</p>
+        <p class="note">Tallene er afrundet til ca. 6,0 mio. danskere og en familie på 4. Energi er en 20-årig sum og lægges ikke oven i de årlige cirkler.</p>
+      </div>
+      <div>
+        <p>Følg <a href="{X_URL}" rel="noopener noreferrer">@SynlighedNu</a> på X.</p>
+        <p>Skriv til os: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <nav class="footer-nav" aria-label="Sidefod">
+          <a href="/">Forside</a>
+          <a href="/energi">Energi</a>
+          <a href="/sundhed">Sundhed</a>
+          <a href="/forsvar">Forsvar</a>
+          <a href="/fremtiden">Fremtiden</a>
+          <a href="/natur">Natur</a>
+          <a href="/folkestyre">Folkestyre</a>
+          <a href="/#om">Om os</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {{
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.querySelector(".site-nav");
+      if (!toggle || !nav) return;
+      nav.addEventListener("click", function (event) {{
+        if (event.target.closest("a")) toggle.checked = false;
+      }});
+    }})();
+  </script>{extra_script}
+</body>
+</html>
+"""
+
+
+HOME_LD = """  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Synlighed Nu",
+    "alternateName": "SynlighedNu",
+    "url": "https://synlighed.nu",
+    "email": "kontakt@synlighed.nu",
+    "sameAs": ["https://x.com/SynlighedNu"],
+    "description": "Uafhængig, partineutral borgerbevægelse, der gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren?"
+  }"""
+
+
+def film_html(slug: str, heading: str, label: str) -> str:
+    src = f"/assets/video/{slug}.mp4"
+    poster = f"/assets/video/{slug}.jpg"
+    return f"""
+    <section class="film-band">
+      <div class="wrap">
+        <h2>{heading}</h2>
+        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="{poster}" width="1920" height="1080" aria-label="{label}">
+          <source src="{src}" type="video/mp4">
+        </video>
+      </div>
+    </section>
+"""
+
+
+def write(path: Path, html: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
+    print(path.relative_to(ROOT))
+
+
+def home() -> str:
+    body = """
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Borgerbevægelsen SynlighedNu</p>
+          <h1>Synlighed Nu</h1>
+          <p class="motto">Hurtigere. Bedre. Billigere.</p>
+          <p class="motto-note">Hvis noget kun bliver bedre på én parameter, mens de to andre forværres, er det sjældent en reel forbedring – det er blot en forskydning af problemet.</p>
+          <p class="lede">Synlighed først. Problemet er ikke mangel på data – problemet er mangel på overblik.</p>
+          <p class="lede">Vi står ved en skillevej. Det er nu, vi skal lære af fortiden, når vi skal bygge fremtiden.</p>
+          <p class="question">Hvad hvis målet var borgeren?</p>
+          <p class="lede">Hvis man bliver ved med at stille det forkerte spørgsmål, udelukker man det rigtige svar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://x.com/SynlighedNu" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
+            <a class="btn btn-ghost" href="#cirkler">Se de seks cirkler</a>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <p>Vi står ved en skillevej. Det er nu, vi skal lære af fortiden, når vi skal bygge fremtiden.</p>
+          <footer>Synlighed Nu</footer>
+        </blockquote>
+      </div>
+    </section>
+""" + film_html(
+        "synlighednu-industrimoenstret-16x9",
+        "Se filmen: Mønstret på 40 sekunder",
+        "Film: Mønstret på 40 sekunder",
+    ) + """
+    <section class="circles-band" id="cirkler">
+      <div class="wrap">
+        <h2>De seks cirkler</h2>
+        <p class="muted">Tryk på en cirkel for at se nøgletallene.</p>
+        <ul class="circle-grid">
+          <li>
+            <a class="circle circle-energi" href="/energi">
+              <span class="circle-name">Energi</span>
+              <span class="circle-figure">405 mia. kr.</span>
+              <span class="circle-note">2006–2026</span>
+            </a>
+          </li>
+          <li>
+            <a class="circle circle-sundhed" href="/sundhed">
+              <span class="circle-name">Sundhed</span>
+              <span class="circle-figure">242,6 mia. kr.</span>
+              <span class="circle-note">om året</span>
+            </a>
+          </li>
+          <li>
+            <a class="circle circle-forsvar" href="/forsvar">
+              <span class="circle-name">Forsvar</span>
+              <span class="circle-figure">92,6 mia. kr.</span>
+              <span class="circle-note">FL 2026</span>
+            </a>
+          </li>
+          <li>
+            <a class="circle circle-fremtiden" href="/fremtiden">
+              <span class="circle-name">Fremtiden</span>
+              <span class="circle-figure">323,7 mia. kr.</span>
+              <span class="circle-note">om året</span>
+            </a>
+          </li>
+          <li>
+            <a class="circle circle-natur" href="/natur">
+              <span class="circle-name">Natur</span>
+              <span class="circle-figure">21,1 mia. kr.</span>
+              <span class="circle-note">om året</span>
+            </a>
+          </li>
+          <li>
+            <a class="circle circle-folkestyre" href="/folkestyre">
+              <span class="circle-name">Folkestyre</span>
+              <span class="circle-figure">178,8 mia. kr.</span>
+              <span class="circle-note">om året</span>
+            </a>
+          </li>
+        </ul>
+        <p class="circle-more-wrap"><a class="circle-more" href="/energi#sammenlign">Sammenlign 9 energiløsninger og gæt før du ser tallene →</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Hvem er vi?</h2>
+        <p>Synlighed Nu er en uafhængig, partineutral og faktabaseret bevægelse uden partifarve eller fondspenge. Vi samler officielle tal, så de kan forstås på få minutter: kroner pr. dansker og pr. familie på 4.</p>
+        <p>Vi spørger, før vi konkluderer. Når systemer er bygget til en industriel tidsalder, måler de sig ofte på regler, kontrol og budgetrammer. Vi måler på resultatet for borgeren.</p>
+        <div class="callout">
+          <strong>Samme målestok i alle seks cirkler.</strong> Ca. 6,0 mio. danskere. En familie på 4. Energi holdes for sig, fordi 405 mia. kr. er en 20-årig investeringssum, ikke et årligt budget.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="cirkel-detaljer">
+      <div class="wrap">
+        <h2>Seks cirkler. Ét mønster.</h2>
+        <p class="muted">Hver cirkel er vigtig i sig selv. Indsigten opstår, når vi ser, hvordan siloerne sender skjulte følgeregninger videre til hinanden.</p>
+        <p>Systemet er ikke designet til at lære – det er designet til at fortsætte. Vi behandler konsekvenser, men ændrer sjældent årsagerne.</p>
+        <div class="cards">
+          <a class="card" href="/energi">
+            <h3>Energi</h3>
+            <p class="amount">405 mia. kr. · 2006–2026</p>
+            <p class="meta">Ca. 67.500 kr. pr. dansker over 20 år</p>
+            <p>Grønne investeringer i vind, elnet, varme og sol – plus en skjult sikringsregning til elnet, søkabler og radar.</p>
+          </a>
+          <a class="card" href="/sundhed">
+            <h3>Sundhed</h3>
+            <p class="amount">242,6 mia. kr./år</p>
+            <p class="meta">Ca. 40.400 kr. pr. dansker</p>
+            <p>61,1 % går til behandling. Kun 2,6 % går til forebyggelse. Hvad hvis vi stoppede mere ved kilden?</p>
+          </a>
+          <a class="card" href="/forsvar">
+            <h3>Forsvar</h3>
+            <p class="amount">92,6 mia. kr. i FL 2026</p>
+            <p class="meta">67,2 mia. kr. i 2025 · ca. 15.400 kr. pr. dansker i 2026</p>
+            <p>Civilforsvar udgjorde 2,0 % i 2025. 7 af 9 ministerområder halter på kriseberedskab.</p>
+          </a>
+          <a class="card" href="/fremtiden">
+            <h3>Fremtiden</h3>
+            <p class="amount">323,7 mia. kr./år</p>
+            <p class="meta">Ca. 54.000 kr. pr. dansker</p>
+            <p>28 % af folkeskolens økonomi går til specialundervisning. 43.400 unge står uden job og uddannelse.</p>
+          </a>
+          <a class="card" href="/natur">
+            <h3>Natur</h3>
+            <p class="amount">21,1 mia. kr./år</p>
+            <p class="meta">Plus 43 mia. kr. i Den Grønne Trepart</p>
+            <p>Kun 1,5 % af det sårbare drikkevandsareal er beskyttet efter 27 år. Pesticidrester i 52,9 % af vandværksindtag.</p>
+          </a>
+          <a class="card" href="/folkestyre">
+            <h3>Folkestyre</h3>
+            <p class="amount">178,8 mia. kr./år</p>
+            <p class="meta">Ca. 29.800 kr. pr. dansker</p>
+            <p>Generelle offentlige tjenester er vokset 25,8 %. 46,8 % af påklagede social- og børnesager blev omgjort.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Nøgletal på samme målestok</h2>
+        <p class="muted">De fem årlige cirkler kan sammenlignes. Energi er en flerårig sum og står for sig.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cirkel</th>
+                <th>Periode</th>
+                <th class="num">Beløb</th>
+                <th class="num">Pr. dansker</th>
+                <th class="num">Familie på 4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="/fremtiden">Fremtiden</a></td><td>2025</td><td class="num">323,7 mia. kr./år</td><td class="num">~54.000 kr.</td><td class="num">~215.800 kr.</td></tr>
+              <tr><td><a href="/sundhed">Sundhed</a></td><td>2025</td><td class="num">242,6 mia. kr./år</td><td class="num">~40.400 kr.</td><td class="num">~161.700 kr.</td></tr>
+              <tr><td><a href="/folkestyre">Folkestyre</a></td><td>2025–2026</td><td class="num">178,8 mia. kr./år</td><td class="num">~29.800 kr.</td><td class="num">~119.200 kr.</td></tr>
+              <tr><td><a href="/forsvar">Forsvar</a></td><td>FL 2026</td><td class="num">92,6 mia. kr.</td><td class="num">~15.400 kr.</td><td class="num">~61.700 kr.</td></tr>
+              <tr><td><a href="/natur">Natur</a></td><td>2025–2026</td><td class="num">21,1 mia. kr./år</td><td class="num">~3.520 kr.</td><td class="num">~14.079 kr.</td></tr>
+              <tr><td><a href="/energi">Energi</a></td><td>2006–2026</td><td class="num">405 mia. kr. samlet</td><td class="num">~67.500 kr.</td><td class="num">~270.000 kr.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Sådan vandrer regningerne</h2>
+        <div class="steps">
+          <article class="step">
+            <h3>Energi til forsvar</h3>
+            <p>405 mia. kr. i energi- og grønne investeringer skaber et mere komplekst elnet, havvind og søkabler. Sikringen lander hos forsvar og beredskab.</p>
+          </article>
+          <article class="step">
+            <h3>Vand til sundhed og beredskab</h3>
+            <p>Når kun 1,5 % af det sårbare drikkevandsareal er beskyttet, flytter regningen sig til vandhanen: op til 6–18 mia. kr./år i mulig rensning.</p>
+          </article>
+          <article class="step">
+            <h3>Skole og bolig til specialområdet</h3>
+            <p>Når almenområdet presses, vokser de dyre indsatser. 28 % af folkeskolens økonomi går til ca. 7 % af eleverne.</p>
+          </article>
+          <article class="step">
+            <h3>Administration til borgernær velfærd</h3>
+            <p>Flere årsværk i styringen, 46,8 % omgørelsesprocent i Ankestyrelsen og 28,6 % af statens it-projekter i gult eller rødt lys.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Fire principper</h2>
+        <p>Hvad hvis målet var borgeren? Fire enkle principper samler trådene på tværs af cirklerne.</p>
+        <div class="steps">
+          <article class="step">
+            <h3>1. Synlige nøgletal</h3>
+            <p>Samme målestok på tværs af landet, så tallene kan forstås uden hundredvis af siders rapporter.</p>
+          </article>
+          <article class="step">
+            <h3>2. Forebyggelse før dyr behandling</h3>
+            <p>Kun 2,6 % til forebyggelse i sundhed og kun 1,5 % beskyttet sårbart drikkevandsareal viser, hvad det koster at vente.</p>
+          </article>
+          <article class="step">
+            <h3>3. Opsyn med kritisk infrastruktur</h3>
+            <p>Elnet, søkabler, drikkevand, fødevarer og sundhed hænger sammen. De bør kunne ses samlet, ikke kun i adskilte siloer.</p>
+          </article>
+          <article class="step">
+            <h3>4. Resultatet for borgeren</h3>
+            <p>Hurtigere. Bedre. Billigere. Mere tid til kernevelfærd, færre fejlafgørelser og lavere skjulte følgeregninger.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Følg SynlighedNu</h2>
+        <p>Vi deler nøgletal, spørgsmål og små skridt, der kan måles og justeres. Følg bevægelsen på X.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="https://x.com/SynlighedNu" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="om">
+      <div class="wrap prose">
+        <h2>Om os</h2>
+        <p>Vi er ikke bedrevidende. Vi er nysgerrige. Vi vil ikke erstatte det gamle system – vi vil gøre det gennemsigtigt, så det kan blive bedre.</p>
+        <p>Du behøver ikke være ekspert. Du skal bare have lyst til at gøre noget ved det.</p>
+        <p>Skriv til os: <a href="mailto:kontakt@synlighed.nu">kontakt@synlighed.nu</a>. Følg <a href="https://x.com/SynlighedNu" rel="noopener noreferrer">@SynlighedNu</a> på X.</p>
+      </div>
+    </section>
+"""
+    return layout(
+        current="home",
+        title="Synlighed Nu – Hurtigere. Bedre. Billigere.",
+        description="Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
+        canonical=f"{SITE}/",
+        body=body,
+        json_ld=HOME_LD,
+    )
+
+
+def circle_page(
+    *,
+    key: str,
+    title: str,
+    description: str,
+    kicker: str,
+    h1: str,
+    lead: str,
+    film: str,
+    content: str,
+    page_script: str = "",
+) -> str:
+    body = f"""
+    <section class="hero page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · {kicker}</p>
+        <h1>{h1}</h1>
+        <p class="lede">{lead}</p>
+      </div>
+    </section>
+    {film_html(film, "Se filmen", f"Film om {kicker}")}
+    {content}
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Følg tallene hos SynlighedNu</h2>
+        <p>Vi samler nøgletal, så de kan efterprøves. Følg <a href="{X_URL}" rel="noopener noreferrer">@SynlighedNu</a> på X.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="{X_URL}" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
+          <a class="btn btn-line" href="/">Tilbage til forsiden</a>
+        </div>
+      </div>
+    </section>
+"""
+    return layout(
+        current=key,
+        title=title,
+        description=description,
+        canonical=f"{SITE}/{key}",
+        body=body,
+        page_script=page_script,
+    )
+
+
+def energi() -> str:
+    compare = (ROOT / "tools" / "energi_sammenlign.html").read_text(encoding="utf-8")
+    content = compare + """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad betyder 405 mia. kr. for dig?</h2>
+        <div class="stats">
+          <div class="stat"><strong>405 mia. kr.</strong><span>Samlet skøn 2006–2026</span></div>
+          <div class="stat"><strong>~67.500 kr.</strong><span>Pr. dansker over 20 år</span></div>
+          <div class="stat"><strong>~270.000 kr.</strong><span>Familie på 4 over 20 år</span></div>
+          <div class="stat"><strong>Ikke årligt</strong><span>Lægges ikke oven i de andre cirkler</span></div>
+        </div>
+        <p>Det er, hvad grøn strøm og varme i 2006–2026 svarer til pr. person, betalt over elregning, varmeregning, skat og private investeringer. Ingen dansk myndighed udgiver én samlet 20-årsopgørelse. Tallene er et ærligt udgangspunkt, forankret i officielle statistikker, ikke en endelig facitliste.</p>
+        <div class="callout callout-warn">
+          Oven i beløbet kommer en skjult forsvars- og sikringsregning til elnet, subsea-kabler og radar. Den indgår ikke i de 405 mia. kr.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Ti områder i energicirklen</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Område</th><th class="num">Udgangspunkt</th><th class="num">Spænd</th><th>Officielt anker</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Vind</td><td class="num">105 mia. kr.</td><td class="num">80–135</td><td>Ultimo 2025: 2.636 MW havvind og 4.873 MW landvind (KEFM, 2026).</td></tr>
+              <tr><td>Elnettet</td><td class="num">95 mia. kr.</td><td class="num">70–125</td><td>Distributionsselskaberne investerede 5,6 mia. kr. i 2024. Energinet forventede ca. 13 mia. kr. i 2025.</td></tr>
+              <tr><td>Fjernvarme</td><td class="num">80 mia. kr.</td><td class="num">55–115</td><td>2.218 MW el-baseret varmeproduktion – en tredobling på fem år (Dansk Fjernvarme / Energistyrelsen, 2024).</td></tr>
+              <tr><td>Sol</td><td class="num">42 mia. kr.</td><td class="num">32–55</td><td>Pr. 30. september 2026: 175.455 anlæg på 5.468 MW (Energistyrelsen).</td></tr>
+              <tr><td>Biogas</td><td class="num">28 mia. kr.</td><td class="num">14–40</td><td>Biogas Danmark opgør 12 mia. kr. i anlæg frem til 2024; dertil kommer offentlig støtte.</td></tr>
+              <tr><td>Forskning</td><td class="num">20 mia. kr.</td><td class="num">14–28</td><td>EUDP har siden 2007 støttet over 1.300 projekter med 7 mia. kr.</td></tr>
+              <tr><td>Tilskud</td><td class="num">12 mia. kr.</td><td class="num">7–18</td><td>Bygningspuljen, Varmepumpepuljen og grøn BoligJobordning.</td></tr>
+              <tr><td>Brint og PtX</td><td class="num">10 mia. kr.</td><td class="num">5–18</td><td>Kun faktisk afholdte og fast besluttede investeringer frem til 2026, bl.a. Kassø.</td></tr>
+              <tr><td>Jordvarme</td><td class="num">8 mia. kr.</td><td class="num">5–13</td><td>Geotermi og private jordvarmeanlæg. Luftvarmepumper er holdt ude.</td></tr>
+              <tr><td>Batterier</td><td class="num">5 mia. kr.</td><td class="num">2–10</td><td>Storskala når ca. 430 MW i 2026. Elbilbatterier er ikke talt med.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Historisk driftsstøtte (PSO) er holdt ude af vind. Energinets kommende plan om 14 elmotorveje ligger efter 2026 og er ikke medregnet.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvor langt er vi i klimamålene?</h2>
+        <p>Danmark var i 2024 nået ca. 53 % ned i drivhusgasudledning siden 1990 (36,6 mio. ton mod 78,5 mio. ton). De nemmeste procenter er taget. Den største og dyreste del ligger stadig foran os.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>År</th><th>Mål</th><th>KF26-skøn</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2025</td><td>50–54 %</td><td>ca. 57 %</td><td>Skønnes opfyldt</td></tr>
+              <tr><td>2030</td><td>70 %</td><td>ca. 70 %</td><td>Klimarådet: ikke anskueliggjort</td></tr>
+              <tr><td>2035</td><td>82 %</td><td>ca. 80 %</td><td>Manko på 1,9 mio. ton</td></tr>
+              <tr><td>2045</td><td>100 %</td><td>ca. 87 %</td><td>Manko på 10,1 mio. ton</td></tr>
+              <tr><td>2050</td><td>100 % / 110 %</td><td>ca. 89 %</td><td>Manko på 8,9 / 16,7 mio. ton</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>KF26 skønner en snæver margen på 0,4 mio. ton til 2030-målet. Klimarådet vurderer i Statusrapport 2026, at målet ikke længere er anskueliggjort. Det er på ingen måde for sent at tænke mere agilt, netop fordi de største investeringer stadig venter.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvad venter forude?</h2>
+        <div class="cards">
+          <article class="card"><h3>14 elmotorveje</h3><p class="amount">Op mod 94 mia. kr.</p><p>Energinets plan for 400 kV-nettet frem mod 2036–2041. Betales over elforbrugernes tariffer.</p></article>
+          <article class="card"><h3>2035-målet</h3><p class="amount">60 mia. kr.</p><p>4 mia. kr. årligt i 15 år fra 2034. Virkemidlerne er endnu ikke konkret besluttet.</p></article>
+          <article class="card"><h3>CCS-puljer</h3><p class="amount">Ca. 38 mia. kr.</p><p>Driftsstøtte pr. lagret ton CO₂. Øger ikke elnettets kapacitet.</p></article>
+          <article class="card"><h3>Lokalt elnet</h3><p class="amount">Ca. 8,5 mia. kr./år</p><p>Fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025, med udsigt til ca. 8,5 mia. kr. årligt.</p></article>
+        </div>
+        <p>COWI, AE og 3F peger på ca. 36 mia. kr. årligt i grønne energiinvesteringer i 2025–2035, omkring 400 mia. kr. over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Det der ikke står i energiregnskabet</h2>
+        <p>Ingen opgør samlet, hvad beskyttelsen af centraliseret energiinfrastruktur koster på tværs af forsvar, beredskab og elregningen.</p>
+        <ul class="list-clean">
+          <li><strong>Energinet (sep. 2025):</strong> 1,6 mia. kr. til fysisk og elektronisk sikring af ca. 350 el- og gasanlæg.</li>
+          <li><strong>Energiø Bornholm (feb. 2026):</strong> ca. 1,1 mia. kr. over 30 år til afværge af radarforstyrrelser.</li>
+          <li><strong>Flådeplan og overvågning (2025–2026):</strong> ca. 4 mia. kr. til bl.a. specialskib og undervandsdroner til kritisk undersøisk infrastruktur.</li>
+          <li><strong>Totalberedskab (2026):</strong> 1,2 mia. kr. i akutpakke, heraf 100 mio. kr. direkte til energisektoren.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvad hvis vi byggede mere agilt?</h2>
+        <p>Vi har ikke brug for flere subsidier til det gamle system. Vi har brug for synlighed, lokale løsninger og ærlige regnestykker.</p>
+        <div class="steps">
+          <article class="step"><h3>Smartere regler før mere kobber</h3><p>Fjern tarif- og regelbarrierer, der straffer lokale batterier, overskudsstrøm og fleksibelt forbrug.</p></article>
+          <article class="step"><h3>Batterier som fast alternativ</h3><p>Sammenlign større netudbygning med lokale batterier, varmepumper og lagring, før der gives tilladelse.</p></article>
+          <article class="step"><h3>Åbne regnestykker</h3><p>Offentliggør anlægsomkostninger, hvem der betaler, og hvilke alternativer der er vurderet, før beslutningen træffes.</p></article>
+        </div>
+        <p>Udenlandske pejlemærker peger på, at fleksibilitet kan spare en del af netudbygningen. Agora Energiewende beregner ca. 27 % i det tyske distributionsnet. Der findes endnu intet samlet dansk facit.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Uden for Danmark, holdt adskilt</h2>
+        <p>Årlige grønne bidrag uden for Danmark i 2026 er ca. 12,0 mia. kr.: ca. 6,8 mia. kr. som beregnet grøn andel af EU-bidraget og 5,2 mia. kr. i klimabistand. Det svarer til ca. 2.000 kr. pr. dansker om året. Beløbene ligger uden for de 405 mia. kr.</p>
+        <ul class="list-clean">
+          <li>Danmark hentede 12,1 mia. kr. hjem fra EU’s genopretningsfond, men er nettobidragyder ved tilbagebetalingen 2028–2058.</li>
+          <li>Bloktilskuddet til Grønland er 4,5 mia. kr. i 2026. Det er et frit tilskud, ikke øremærket grøn omstilling.</li>
+          <li>En 95 % dansk statsgaranti til vandkraft ved Nuuk er en garanti, ikke et direkte tilskud.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Energistyrelsen, KEFM, Energinet, Green Power Denmark, Dansk Fjernvarme, Biogas Danmark, EUDP</li>
+          <li>Klimastatus og -fremskrivning 2026 (KF26) og Klimarådets Statusrapport 2026</li>
+          <li>Finansloven 2026, Udenrigsministeriet, EU-Kommissionen, COWI / AE / 3F</li>
+          <li><a href="https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/" rel="noopener noreferrer">Energinet: 14 store projekter skal styrke Danmarks elmotorveje</a></li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="energi",
+        title="Synlighed Nu · Energi og grønne investeringer",
+        description="Synlighed Nu om Danmarks grønne energiinvesteringer 2006–2026: 405 mia. kr., klimamål og den skjulte sikringsregning. SynlighedNu spørger, hvad målet er for borgeren.",
+        kicker="Energi",
+        h1="Synlighed Nu · Energi",
+        lead="405 mia. kr. i grønne investeringer over 20 år. Hvad hvis vi lærte af de første 20 år, før de næste hundreder af milliarder bindes?",
+        film="synlighednu-energicirklen-16x9",
+        content=content,
+        page_script="/js/energi.js",
+    )
+
+
+def sundhed() -> str:
+    content = """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad betyder 242,6 mia. kr. om året for dig?</h2>
+        <div class="stats">
+          <div class="stat"><strong>242,6 mia. kr.</strong><span>Offentlige sundhedsudgifter 2025</span></div>
+          <div class="stat"><strong>~40.400 kr.</strong><span>Pr. dansker om året</span></div>
+          <div class="stat"><strong>~161.700 kr.</strong><span>Familie på 4 om året</span></div>
+          <div class="stat"><strong>2,6 %</strong><span>Til forebyggelse</span></div>
+        </div>
+        <p>De offentlige udgifter er 83 % af totalen. Med egenbetaling og frivillige forsikringer er de samlede danske sundhedsudgifter 293,3 mia. kr., ca. 48.900 kr. pr. dansker. Fra 2010 til 2025 steg de offentlige udgifter med 80,7 mia. kr. (+49,9 %).</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Sådan fordeler de 242,6 mia. kr. sig</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Hvad tallet dækker</th></tr></thead>
+            <tbody>
+              <tr><td>Somatiske hospitaler</td><td class="num">111,6</td><td class="num">46,0 %</td><td>Indlæggelser, operationer, akut og ambulant behandling.</td></tr>
+              <tr><td>Pleje og hjemmepleje</td><td class="num">57,5</td><td class="num">23,7 %</td><td>Kommunal sygepleje, hjemmepleje, plejehjem og botilbud.</td></tr>
+              <tr><td>Praksis og klinikker</td><td class="num">30,2</td><td class="num">12,4 %</td><td>Almen praksis, speciallæger, terapeuter og tandpleje.</td></tr>
+              <tr><td>Medicin og hjælpemidler</td><td class="num">13,4</td><td class="num">5,5 %</td><td>Offentligt tilskud via apoteker og detailhandel.</td></tr>
+              <tr><td>Psykiatri</td><td class="num">13,4</td><td class="num">5,5 %</td><td>Psykiatriske hospitaler og ambulante forløb.</td></tr>
+              <tr><td>Styring og administration</td><td class="num">12,1</td><td class="num">5,0 %</td><td>Næsten dobbelt så meget som forebyggelse.</td></tr>
+              <tr><td>Forebyggelse m.v.</td><td class="num">4,5</td><td class="num">1,9 %</td><td>Særskilte aktører. Målt på funktion er forebyggelse 6,3 mia. kr. (2,6 %).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Målt på funktion går 148,4 mia. kr. (61,1 %) til behandling, 57,3 mia. kr. til sygepleje og pleje, og kun 6,3 mia. kr. til sundhedsfremme og forebyggelse.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Fire tegn på det samme mønster</h2>
+        <div class="steps">
+          <article class="step"><h3>2,6 % mod 5,0 %</h3><p>I 2025 gik 6,3 mia. kr. til forebyggelse og 12,1 mia. kr. til styring, ledelse og administration.</p></article>
+          <article class="step"><h3>Supersygehuse</h3><p>16 nye sygehusbyggerier startede med en ramme på ca. 42 mia. kr. For Nyt Hospital Nordsjælland steg budgettet 44 %, og tidsplanen skred 6 år.</p></article>
+          <article class="step"><h3>+4.900 årsværk</h3><p>Ikke-patientrettede årsværk på sygehusene steg fra 19.700 i 2019 til 24.600 i 2025, mens sygeplejersker kun steg med 537.</p></article>
+          <article class="step"><h3>+138.000 over 80 år</h3><p>Antallet af danskere på 80 år og derover vokser fra 360.636 i 2026 til 498.981 i 2040.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Den skjulte følgeregning</h2>
+        <p>Ingen opgør samlet, hvad markedsføring af usunde produkter og håndkøbsmedicin koster sundhedsvæsenet. Samtidig bruger Danmark kun 6,3 mia. kr. på forebyggelse.</p>
+        <ul class="list-clean">
+          <li>Reklamer for håndkøbsmedicin er tilladt. Lægemiddelstyrelsen advarede i 2025 med kampagnen “Håndkøbsmedicin er ikke bolcher”.</li>
+          <li>Omtrent 80.000 voksne danskere har medicinoverforbrugshovedpine.</li>
+          <li>Reklamer for usunde fødevarer bygger stadig i vidt omfang på frivillig selvregulering over for børn.</li>
+          <li>Sygdomsbyrden i Danmark (2023) opgør store ekstra sundhedsudgifter ved rygning, svær overvægt, kost, stillesiddende fritid og alkohol. Tallene må ikke blot lægges sammen, men de viser størrelsesordenen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad hvis målet var borgeren?</h2>
+        <p>Vi reparerer mennesker, vi kunne have holdt sunde.</p>
+        <div class="steps">
+          <article class="step"><h3>Forebyggelse tæt på borgeren</h3><p>Flyt vægten fra 2,6 % forebyggelse til tidlig opsporing og lokal opfølgning, så færre ender i dyre akutte indlæggelser.</p></article>
+          <article class="step"><h3>Enkel digital hjælp</h3><p>Brug teknologi, der fjerner dokumentation i stedet for at skabe mere, så de varme hænder får tiden tilbage.</p></article>
+          <article class="step"><h3>Åbne tal</h3><p>Gør ventetider, forebyggelsesandel og resultater synlige, så de løsninger, der virker, kan kopieres.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Danmarks Statistik (SHA1, FOLK1A, FRDK126)</li>
+          <li>Rigsrevisionen, Sundhedsstrukturkommissionen (2024), CEPOS (2026)</li>
+          <li>Sundhedsstyrelsen / SIF, Lægemiddelstyrelsen, Nationalt Videnscenter for Hovedpine</li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="sundhed",
+        title="Synlighed Nu · Sundhed",
+        description="Synlighed Nu om Danmarks offentlige sundhedsudgifter: 242,6 mia. kr. i 2025, kun 2,6 % til forebyggelse. SynlighedNu spørger, hvad borgeren får for pengene.",
+        kicker="Sundhed",
+        h1="Synlighed Nu · Sundhed",
+        lead="242,6 mia. kr. om året. Kun 2,6 % går til forebyggelse. Hvad hvis målet var borgeren, før sygdommen eskalerer?",
+        film="synlighednu-sundhedscirklen-16x9",
+        content=content,
+    )
+
+
+def forsvar() -> str:
+    content = """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad betyder forsvarsudgifterne for dig?</h2>
+        <div class="stats">
+          <div class="stat"><strong>67,2 mia. kr.</strong><span>Regnskab 2025 · ca. 11.200 kr./dansker</span></div>
+          <div class="stat"><strong>92,6 mia. kr.</strong><span>FL 2026 · ca. 15.400 kr./dansker</span></div>
+          <div class="stat"><strong>2,0 %</strong><span>Civilforsvar i 2025</span></div>
+          <div class="stat"><strong>365 mia. kr.</strong><span>Ekstra ramme 2024–2033</span></div>
+        </div>
+        <p>På Finansloven 2026 stiger § 12 Forsvarsministeriet til 90,4 mia. kr., mens § 13 Samfundssikkerhed og Beredskab får 2,2 mia. kr. plus 1,2 mia. kr. i akutpakke til totalberedskab. Danmark når ca. 3,5 % af BNP i 2026 efter NATO’s opgørelse. Den ekstraordinære ramme frem mod 2033 svarer til ca. 60.800 kr. pr. dansker.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Forsvarscirklen 2025: 67,2 mia. kr.</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Materiel, indkøb og drift</td><td class="num">26,8</td><td class="num">39,9 %</td><td>Rigsrevisionen vurderer, at der manglede overblik over 27 typer væsentligt materiel.</td></tr>
+              <tr><td>Løn og personel</td><td class="num">13,2</td><td class="num">19,6 %</td><td>Ca. 30.400 fuldtidsansatte i forsvaret i 2026K2.</td></tr>
+              <tr><td>Investeringer og anlæg</td><td class="num">12,8</td><td class="num">19,0 %</td><td>Stiger kraftigt i 2026 med Accelerationsfonden.</td></tr>
+              <tr><td>Militærhjælp til udlandet</td><td class="num">12,5</td><td class="num">18,6 %</td><td>Helt overvejende støtte til Ukraine. I 2026 ventes 14,0 mia. kr.</td></tr>
+              <tr><td>Civilforsvar</td><td class="num">1,4</td><td class="num">2,0 %</td><td>Ca. 230 kr. pr. dansker. Parallel til 2,6 % forebyggelse i sundhed.</td></tr>
+              <tr><td>F&amp;U og øvrigt</td><td class="num">0,6</td><td class="num">0,9 %</td><td>Heraf kun 11 mio. kr. til egentlig forsvarsforskning.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fra 2015 til 2025 steg forsvarsudgifterne fra 22,5 mia. kr. til 67,2 mia. kr. På finansloven 2026 er § 12 alene 90,4 mia. kr.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Den 10-årige ramme: 365 mia. kr.</h2>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label"><span>Forsvarsforliget 2024–2033</span><span>197,5 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Accelerationsfonden</span><span>121,8 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Yderligere styrkelse (okt. 2025)</span><span>43,4 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>§ 35-reserve (FL 2026)</span><span>2,3 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Læren af fortiden</h2>
+        <p>Krigsudredningen fra 2019 konkluderede, at beslutningerne om Kosovo, Afghanistan og Irak blev truffet af en snæver kreds med få principielle overvejelser. Når erfaringer kun ligger i lange udsendelser eller tunge udredninger, når de ikke ud i hverdagen.</p>
+        <h3>Det der ikke står samlet i regnskabet</h3>
+        <ul class="list-clean">
+          <li><strong>Rigsrevisionen, nov. 2026:</strong> manglende overblik over tilstand og rådighed på centrale skibe, fly og køretøjer.</li>
+          <li><strong>F-35:</strong> skønnet for køb og 30 års drift steg fra 57,1 mia. kr. til 71,2 mia. kr.</li>
+          <li><strong>Kriseberedskab:</strong> på 7 af 9 ministerområder var øvelse og evaluering utilstrækkelig.</li>
+          <li><strong>Veteraner:</strong> 42.900 er registreret siden 1992. Ca. 1 ud af 10 rammes af svær depression eller PTSD. Følgeomkostningerne ses kun delvist på forsvarsbudgettet.</li>
+          <li><strong>Kritisk infrastruktur:</strong> beskyttelse af elnet, kabler, vand, tele og sundhed ligger spredt.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad hvis tryghed blev målt ved kilden?</h2>
+        <div class="steps">
+          <article class="step"><h3>Decentral robusthed</h3><p>Lokale solceller, batterier og nødstrøm kan give mere robusthed pr. krone end kun at beskytte centrale knudepunkter.</p></article>
+          <article class="step"><h3>Sunde og robuste borgere</h3><p>Når sundhed flytter vægt til tidlig forebyggelse, bliver hele samfundet stærkere i både hverdag og krise.</p></article>
+          <article class="step"><h3>Synlighed i tide</h3><p>Åbne advarsler, materiellets faktiske tilstand og samfundets sårbarheder, så fejl rettes hurtigere, bedre og billigere.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Danmarks Statistik (OFF25, OFF29, FOLK1A, OBESK1)</li>
+          <li>Forsvarsministeriet, Finansministeriet (FL 2026), Ministeriet for Samfundssikkerhed og Beredskab</li>
+          <li>Rigsrevisionen (2025–2026), Veterancentret (2026), Krigsudredningen (2019)</li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="forsvar",
+        title="Synlighed Nu · Forsvar og beredskab",
+        description="Synlighed Nu om forsvar og beredskab: 67,2 mia. kr. i 2025 og 92,6 mia. kr. på finansloven 2026. Kun 2,0 % gik til civilforsvar. SynlighedNu spørger, hvad der giver reel tryghed.",
+        kicker="Forsvar",
+        h1="Synlighed Nu · Forsvar",
+        lead="Danmark opruster hurtigt. Civilforsvaret fik 2,0 % i 2025. Hvad hvis målet var reel tryghed for borgeren?",
+        film="synlighednu-forsvarscirklen-16x9",
+        content=content,
+    )
+
+
+def fremtiden() -> str:
+    content = """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad bruger vi på næste generation?</h2>
+        <div class="stats">
+          <div class="stat"><strong>323,7 mia. kr.</strong><span>Offentligt i 2025</span></div>
+          <div class="stat"><strong>~54.000 kr.</strong><span>Pr. dansker om året</span></div>
+          <div class="stat"><strong>~215.800 kr.</strong><span>Familie på 4 om året</span></div>
+          <div class="stat"><strong>+27,4 %</strong><span>Fra 2015 til 2025</span></div>
+        </div>
+        <p>I 2025 gik 171,0 mia. kr. til undervisning, 125,3 mia. kr. til familie og børn og 27,5 mia. kr. til boligstøtte og boligbyggeri. Det er den største årlige post i serien. Pengene er der. Alligevel går det samme mønster igen: når standarden bliver for snæver, vokser specialtilbud og følgeregninger.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Fremtidscirklen 2025</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Nøgletal</th></tr></thead>
+            <tbody>
+              <tr><td>Familie og børn</td><td class="num">125,3</td><td class="num">38,7 %</td><td>Tre ud af fire dagtilbudsledere siger, at mangel på kvalificeret personale begrænser kvaliteten.</td></tr>
+              <tr><td>Folkeskolen</td><td class="num">77,4</td><td class="num">23,9 %</td><td>Knap 28 % af økonomien går til ca. 7 % af eleverne i specialtilbud.</td></tr>
+              <tr><td>Videregående uddannelse</td><td class="num">44,3</td><td class="num">13,7 %</td><td>Op fra 35,5 mia. kr. i 2015.</td></tr>
+              <tr><td>Ungdomsuddannelser</td><td class="num">40,3</td><td class="num">12,5 %</td><td>43.400 unge stod uden job og uddannelse i september 2025.</td></tr>
+              <tr><td>Bolig og støtte</td><td class="num">27,5</td><td class="num">8,5 %</td><td>Ejerlejligheder i København er steget 114,1 % siden 2015.</td></tr>
+              <tr><td>Øvrig undervisning</td><td class="num">8,9</td><td class="num">2,7 %</td><td>AMU, folkeoplysning, sprogskoler og øvrig styring.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Fire tegn</h2>
+        <div class="steps">
+          <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år. Tidlig støtte til ordblinde elever løftede afgangskaraktererne fra 5,4 til 6,1.</p></article>
+          <article class="step"><h3>Hænderne mangler</h3><p>Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige.</p></article>
+          <article class="step"><h3>Boligmarkedet lukker sig</h3><p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Førstegangsfødende er i gennemsnit 30,4 år.</p></article>
+          <article class="step"><h3>Fravær og tabte ungdomsår</h3><p>21,4 % af eleverne havde over 10 % fravær i 2024/25. På specialskolerne gjaldt det 35,7 %.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Boligprisernes kapløb</h2>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, København</span><span>+114,1 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, København</span><span>+91,4 %</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, hele landet</span><span>+84,5 %</span></div><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, hele landet</span><span>+57,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div></div>
+        </div>
+        <p class="muted">Prisstigning på ejerboliger fra 2015K2 til 2026K2. Danmarks Statistik EJ56.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad hvis målet var barnet og den unge?</h2>
+        <div class="steps">
+          <article class="step"><h3>Tidlig støtte i hverdagen</h3><p>Byg rammen omkring barnet. Når de rigtige værktøjer kommer tidligt, undgår vi dyrere specialløsninger senere.</p></article>
+          <article class="step"><h3>Tid og tillid på gulvet</h3><p>Flere uddannede voksne tæt på børnene, færre lag ovenover, så investeringen faktisk slår igennem for familierne.</p></article>
+          <article class="step"><h3>Betalelige boliger</h3><p>Når unge bruger starten af voksenlivet på at jage en bolig, udskydes familiedannelse. Enklere regler og hurtigere byggeri kan ændre det.</p></article>
+        </div>
+        <div class="callout">
+          Skatteministeriets regning til Kammeradvokaten var 297,7 mio. kr. i 2025. Statens samlede forbrug var 643 mio. kr. Det er penge brugt på at rydde op bagefter. Hvad hvis flere af dem gik til at forebygge fejl fra starten?
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Danmarks Statistik (OFF29, FOLK1A, EJ56, FOD11)</li>
+          <li>Børne- og Undervisningsministeriet, TALIS (dec. 2025), STIL</li>
+          <li>Arbejderbevægelsens Erhvervsråd, Københavns Kommune, Danmarks Nationalbank</li>
+          <li>Skatteudvalget, Økonomistyrelsen, Trivselskommissionen</li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="fremtiden",
+        title="Synlighed Nu · Fremtiden: børn, unge, uddannelse og bolig",
+        description="Synlighed Nu om de 323,7 mia. kr. Danmark bruger på børn, unge, uddannelse og bolig. SynlighedNu spørger, hvad der sker, når målet igen bliver barnet og den unge.",
+        kicker="Fremtiden",
+        h1="Synlighed Nu · Fremtiden",
+        lead="323,7 mia. kr. om året til børn, unge, uddannelse og bolig. Hvad hvis målet var barnet og den unge?",
+        film="synlighednu-fremtidscirklen-16x9",
+        content=content,
+    )
+
+
+def natur() -> str:
+    content = """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad bruger vi på natur, landbrug og grundvand?</h2>
+        <div class="stats">
+          <div class="stat"><strong>21,1 mia. kr.</strong><span>Offentligt i 2025 · ca. 3.520 kr./dansker</span></div>
+          <div class="stat"><strong>43 mia. kr.</strong><span>Den Grønne Trepart</span></div>
+          <div class="stat"><strong>1,5 %</strong><span>Sårbart drikkevandsareal beskyttet</span></div>
+          <div class="stat"><strong>6.597 kr.</strong><span>Familiens vandregning i 2026</span></div>
+        </div>
+        <p>I 2025 gik 14,0 mia. kr. til miljøbeskyttelse og 7,1 mia. kr. til landbrug, skovbrug, fiskeri og jagt. Det er kun 1,43 % af de samlede offentlige udgifter. Den egentlige regning ligger oveni: Treparten, EU-landbrugsstøtten og borgernes egen vandregning.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Naturcirklen 2025</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Biodiversitet og landskab</td><td class="num">8,0</td><td class="num">37,7 %</td><td>Fordoblet siden 2015.</td></tr>
+              <tr><td>Landbrug m.v.</td><td class="num">7,1</td><td class="num">33,8 %</td><td>Nationale udgifter. EU-støtten kommer oveni.</td></tr>
+              <tr><td>Miljøadministration</td><td class="num">3,7</td><td class="num">17,7 %</td><td>Steget knap 60 % siden 2015.</td></tr>
+              <tr><td>Forureningsbekæmpelse</td><td class="num">0,8</td><td class="num">3,6 %</td><td>Lavere end i 2015, trods 10 generationsforureninger.</td></tr>
+              <tr><td>Affald</td><td class="num">0,5</td><td class="num">2,5 %</td><td>Det meste betales via kommunale takster.</td></tr>
+              <tr><td>Spildevand</td><td class="num">0,5</td><td class="num">2,5 %</td><td>Mere end tredoblet siden 2015.</td></tr>
+              <tr><td>Miljø-F&amp;U</td><td class="num">0,5</td><td class="num">2,2 %</td><td>Mindre end én procent af den mulige årlige renseregning.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Grundvandets tilstand</h2>
+        <p>Beskyttelse af grundvandet er ikke til forhandling. Vi forurener vores egen drikkevands-kilde – og betaler dyrt for at rense den bagefter.</p>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label"><span>Pesticidrester i vandværksindtag</span><span>52,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>PFAS fundet</span><span>15,6 %</span></div><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Pesticider over grænseværdien</span><span>12,2 %</span></div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>PFAS over kravværdien</span><span>3,7 %</span></div><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Sårbart areal beskyttet efter 27 år</span><span>1,5 %</span></div><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div></div>
+        </div>
+        <p>GEUS’ kontrol fra 1. oktober 2025 til 30. september 2026 fandt pesticidrester i 973 af 1.841 indtag. Miljøministeriet anslår, at efterfølgende rensning kan koste 6–18 mia. kr. om året.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Fire tegn</h2>
+        <div class="steps">
+          <article class="step"><h3>Vi renser bagefter</h3><p>Pesticidrester i over halvdelen af indtagene, mens kun 1,5 % af det sårbare areal er beskyttet.</p></article>
+          <article class="step"><h3>Vi betaler to gange</h3><p>Ca. 60 % af Danmark er dyrket landbrug med årlig EU-støtte. Bagefter afsættes 43 mia. kr. til at omlægge jord til skov og lavbund.</p></article>
+          <article class="step"><h3>Havmiljøet presses</h3><p>Sidst i august 2026 målte DCE iltsvind på godt 2.200 km². Andelen med kraftigt iltsvind steg fra 16 % i juli til 48 % i august.</p></article>
+          <article class="step"><h3>Regningen lander hos borgeren</h3><p>Vandregningen steg 5 % til 6.597 kr./år, selv om husholdningerne kun bruger 97 liter vand om dagen. De 10 generationsforureninger har fået 1,18 mia. kr. til første runde.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad hvis rent vand var en del af vores sikkerhed?</h2>
+        <div class="steps">
+          <article class="step"><h3>Kritisk infrastruktur</h3><p>Uden strøm og rent drikkevand går samfundet i stå på få dage. Målet er rent, urenset grundvand og robust fødevareforsyning, også i krisetid.</p></article>
+          <article class="step"><h3>Åbent opsyn</h3><p>Når status for boringer, vandreserver og forsyningssikkerhed er synlig, kan problemer ikke skubbes foran os i 27 år.</p></article>
+          <article class="step"><h3>Beskyttelse ved kilden</h3><p>At forhindre forurening er markant billigere end at rense for 6–18 mia. kr. om året bagefter.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Danmarks Statistik (OFF29, FOLK1A, NYT nr. 194)</li>
+          <li>GEUS boringskontrol, DCE – Aarhus Universitet, DANVA Vand i tal 2026</li>
+          <li>Miljøministeriet, Ministeriet for Natur og Dyrevelfærd, SGAV, Danske Regioner</li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="natur",
+        title="Synlighed Nu · Natur, landbrug og grundvand",
+        description="Synlighed Nu om natur, landbrug og grundvand: 21,1 mia. kr. om året, 43 mia. kr. i Den Grønne Trepart og pesticidrester i 52,9 % af vandværksindtag. SynlighedNu spørger, hvorfor vi renser bagefter.",
+        kicker="Natur",
+        h1="Synlighed Nu · Natur",
+        lead="Kun 1,5 % af det sårbare drikkevandsareal er beskyttet efter 27 år. Hvad hvis målet var rent vand i hanen?",
+        film="synlighednu-naturcirklen-16x9",
+        content=content,
+    )
+
+
+def folkestyre() -> str:
+    content = """
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad koster styresystemet?</h2>
+        <div class="stats">
+          <div class="stat"><strong>178,8 mia. kr.</strong><span>Generelle offentlige tjenester 2025</span></div>
+          <div class="stat"><strong>~29.800 kr.</strong><span>Pr. dansker om året</span></div>
+          <div class="stat"><strong>1.472,8 mia. kr.</strong><span>Hele den offentlige sektor</span></div>
+          <div class="stat"><strong>+25,8 %</strong><span>Flere årsværk i styringen siden 2015</span></div>
+        </div>
+        <p>Den offentlige sektor brugte 1.472,8 mia. kr. i 2025, ca. 245.500 kr. pr. dansker. Heraf gik 178,8 mia. kr. (12,1 %) til COFOG 1: Folketing, regering, skat, finans, fælles administration, grundforskning, bistand og offentlig gæld. Posten for udøvende og lovgivende organer, skat og finans er vokset 71,4 % på ti år.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Folkestyrecirklen 2025</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Lovgivning, skat og finans</td><td class="num">52,4</td><td class="num">29,3 %</td><td>Fra 30,6 mia. kr. i 2015.</td></tr>
+              <tr><td>Grundforskning</td><td class="num">40,0</td><td class="num">22,4 %</td><td>Universiteter og forskningsfonde.</td></tr>
+              <tr><td>Generelle tjenester i.a.n.</td><td class="num">28,6</td><td class="num">16,0 %</td><td>Bl.a. EU-bidrag, valg og tværgående poster.</td></tr>
+              <tr><td>Offentlig gæld</td><td class="num">25,0</td><td class="num">14,0 %</td><td>Renter m.v. Steget igen fra 12,1 mia. kr. i 2020.</td></tr>
+              <tr><td>Udviklingsbistand</td><td class="num">22,4</td><td class="num">12,5 %</td><td>Steget 28,2 % siden 2015.</td></tr>
+              <tr><td>Fælles tjenester</td><td class="num">10,0</td><td class="num">5,6 %</td><td>Personale, indkøb, it og statistik.</td></tr>
+              <tr><td>F&amp;U generelt</td><td class="num">0,4</td><td class="num">0,2 %</td><td>Den mindste delpost.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Stat, 98 kommuner og regioner</h2>
+        <ul class="list-clean">
+          <li><strong>Kommunerne:</strong> 230,9 mia. kr. i løn og 797,4 mia. kr. i samlede bruttoudgifter. De er borgerens primære myndighed.</li>
+          <li><strong>Staten:</strong> 124,3 mia. kr. i løn og 1.078,7 mia. kr. i bruttoudgifter, inkl. overførsler.</li>
+          <li><strong>Regioner og sociale kasser:</strong> 87,1 mia. kr. i løn og 233,2 mia. kr. i bruttoudgifter tilsammen.</li>
+          <li><strong>Arbejdsstyrken:</strong> 786.100 offentligt fuldtidsbeskæftigede i 2. kvartal 2026, 58.123 flere end i 2015.</li>
+        </ul>
+        <p>Mens hele den offentlige beskæftigelse voksede 8,0 % fra 2015K2 til 2026K2, steg generelle offentlige tjenester med 25,8 %, fra 55.771 til 70.165 fuldtidsbeskæftigede. Undervisning faldt 2,3 %.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Fire tegn i forvaltningen</h2>
+        <div class="steps">
+          <article class="step"><h3>Styringen vokser hurtigst</h3><p>Generelle offentlige tjenester voksede over tre gange hurtigere end hele den offentlige sektor.</p></article>
+          <article class="step"><h3>46,8 % omgøres</h3><p>På socialområdet steg omgørelsesprocenten i Ankestyrelsen fra 44,9 % i 2024 til 46,8 % i 2025. Når næsten halvdelen må gå om, betaler både borger og kommune to gange.</p></article>
+          <article class="step"><h3>It-projekter i gult og rødt</h3><p>Statens It-råd havde 49 igangværende projekter for 11,6 mia. kr. 28,6 % var i forhøjet risiko.</p></article>
+          <article class="step"><h3>98 lukkede siloer</h3><p>Ombudsmanden afsluttede 7.125 sager i 2025. Borgeren kan ikke i realtid sammenligne sagsbehandlingstider og fejlprocenter på tværs af kommunerne.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Kommunalreformen 2007</h2>
+        <p>Da 271 kommuner blev lagt sammen til 98, var løftet stordriftsfordele og mindre administration. Næsten tyve år senere er besparelsen svær at se. Byrådsmedlemmerne faldt fra 4.647 i 2001 til 2.432 i 2025. Fra 2007 til 2023 steg antallet af akademikere i kommunerne med 10.000 (+80 %), mens den samlede kommunale beskæftigelse faldt med 5.900.</p>
+        <p>Større kasser uden et nyt mål får papirarbejdet til at vokse op igen. Strukturreformer uden synlighed flytter omkostningen. De fjerner den ikke.</p>
+        <p>Vi kalder det reformer, men det er ofte bare gentagelser.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Åbenhed og spilleregler</h2>
+        <p>Pr. 31. januar 2026 ejer staten helt eller delvist 24 selskaber. GRECO vurderede i 2025, at Danmark kun havde opfyldt 2 af 14 anbefalinger om regeringens topledelse tilfredsstillende. I marts 2026 var der fortsat ikke fremskridt på de 4 anbefalinger om folketingsmedlemmer.</p>
+        <p>Kritikere peger på risikoen for interessekonflikter, når grænsen mellem politik, statslige bestyrelser og interesseorganisationer er flydende. Den nuværende model peger på tavshedspligt, tillid og hensynet til at kunne rekruttere bredt.</p>
+        <div class="callout">Synlighed Nu spørger: Hvordan sikrer vi klare og åbne spilleregler, der beskytter borgernes tillid?</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad hvis målet var borgeren?</h2>
+        <div class="steps">
+          <article class="step"><h3>Åbent som udgangspunkt</h3><p>Sagsbehandlingstider, omgørelsesprocenter, it-budgetter og administrationens andel bør kunne sammenlignes i realtid.</p></article>
+          <article class="step"><h3>Færre regler, klarere mål</h3><p>Når næsten halvdelen af påklagede sager må gå om, er regelsættet en del af problemet. Enklere love frigør hænder til borgeren.</p></article>
+          <article class="step"><h3>Rigtigt første gang</h3><p>En sag skal afgøres rigtigt første gang. Gode løsninger i én kommune skal kunne deles med de andre 97.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <ul class="list-clean">
+          <li>Danmarks Statistik (OFF29, OFF3, OBESK1, FOLK1A)</li>
+          <li>Rigsrevisionen, Statens It-råd, Ankestyrelsen, Folketingets Ombudsmand</li>
+          <li>Finansministeriet, KL, VIVE, AE / KRL, GRECO, EU-Kommissionen</li>
+        </ul>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="folkestyre",
+        title="Synlighed Nu · Folkestyre, kommuner og forvaltning",
+        description="Synlighed Nu om folkestyre og forvaltning: 178,8 mia. kr. om året, 46,8 % omgjorte klagesager og voksende administration. SynlighedNu spørger, hvordan styresystemet kan tjene borgeren.",
+        kicker="Folkestyre",
+        h1="Synlighed Nu · Folkestyre",
+        lead="178,8 mia. kr. om året til generelle offentlige tjenester. Hvad hvis forvaltningen blev målt på borgerens tid og resultat?",
+        film="synlighednu-folkestyrecirklen-16x9",
+        content=content,
+    )
+
+
+def not_found() -> str:
+    body = """
+    <section class="hero page-hero">
+      <div class="wrap">
+        <h1>Synlighed Nu</h1>
+        <p class="lede">Siden findes ikke. Gå tilbage til forsiden eller vælg en af de seks cirkler.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Til forsiden</a>
+        </div>
+      </div>
+    </section>
+"""
+    return layout(
+        current="home",
+        title="Synlighed Nu · Siden findes ikke",
+        description="Siden findes ikke på Synlighed Nu. Gå til forsiden eller en af de seks cirkler.",
+        canonical=f"{SITE}/",
+        body=body,
+    )
+
+
+def main() -> None:
+    write(ROOT / "index.html", home())
+    write(ROOT / "energi" / "index.html", energi())
+    write(ROOT / "sundhed" / "index.html", sundhed())
+    write(ROOT / "forsvar" / "index.html", forsvar())
+    write(ROOT / "fremtiden" / "index.html", fremtiden())
+    write(ROOT / "natur" / "index.html", natur())
+    write(ROOT / "folkestyre" / "index.html", folkestyre())
+    write(ROOT / "404.html", not_found())
+
+
+if __name__ == "__main__":
+    main()

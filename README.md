@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Synlighed Nu
 
-## Getting Started
+Statisk hjemmeside for borgerbevægelsen Synlighed Nu (SynlighedNu).
 
-First, run the development server:
+Sitet er bygget til at blive serveret i roden af `https://synlighed.nu`.
+
+## Sider
+
+- `/` forsiden
+- `/energi`
+- `/sundhed`
+- `/forsvar`
+- `/fremtiden`
+- `/natur`
+- `/folkestyre`
+
+## Lokalt
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python3 tools/serve.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Åbn derefter `http://127.0.0.1:4173`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Siderne kan genbygges med:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+python3 tools/build_pages.py
+```
 
-## Learn More
+## Vercel
 
-To learn more about Next.js, take a look at the following resources:
+Vercel serverer de færdige HTML-filer i repoets rod. Der køres hverken Next.js-build eller database-migration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Afstemningen i `/energi#sammenlign` gemmer ikke stemmer, før der er en database. Quizzen og sammenligningen virker i browseren, og sektionen viser «Afstemningen åbner snart.»
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ingen cookies, ingen formularer og ingen tracking.
