@@ -40,6 +40,8 @@ class Handler(SimpleHTTPRequestHandler):
             return str(ROOT / slug / "index.html")
         if clean in ("", "/"):
             return str(ROOT / "index.html")
+        if clean == "/_vercel/insights/script.js":
+            return str(ROOT / "tools" / "vercel-insights-stub.js")
         return super().translate_path(path)
 
     def send_head(self):

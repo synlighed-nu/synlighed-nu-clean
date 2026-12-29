@@ -6,7 +6,7 @@
   <title>Synlighed Nu · Energi og grønne investeringer</title>
   <meta name="description" content="Synlighed Nu om Danmarks grønne energiinvesteringer 2006–2026: 405 mia. kr., klimamål og den skjulte sikringsregning. SynlighedNu spørger, hvad målet er for borgeren.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://synlighed.nu/energi">
+  <link rel="canonical" href="https://www.synlighed.nu/energi">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/site.css">
   <meta property="og:site_name" content="Synlighed Nu">
@@ -14,11 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Synlighed Nu · Energi og grønne investeringer">
   <meta property="og:description" content="Synlighed Nu om Danmarks grønne energiinvesteringer 2006–2026: 405 mia. kr., klimamål og den skjulte sikringsregning. SynlighedNu spørger, hvad målet er for borgeren.">
-  <meta property="og:url" content="https://synlighed.nu/energi">
+  <meta property="og:url" content="https://www.synlighed.nu/energi">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@SynlighedNu">
   <meta name="twitter:title" content="Synlighed Nu · Energi og grønne investeringer">
   <meta name="twitter:description" content="Synlighed Nu om Danmarks grønne energiinvesteringer 2006–2026: 405 mia. kr., klimamål og den skjulte sikringsregning. SynlighedNu spørger, hvad målet er for borgeren.">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip" href="#indhold">Spring til indhold</a>
@@ -45,6 +47,20 @@
     </div>
   </header>
   <main id="indhold">
+
+    <section class="listen-band" aria-label="Højtlæsning">
+      <div class="wrap">
+        <div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til siden</button>
+          <div class="listen-meter">
+            <label class="listen-seek-label" for="listen-seek-energi">Fremdrift</label>
+            <input class="listen-seek" id="listen-seek-energi" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
+          </div>
+          <audio class="listen-audio" preload="none" src="/assets/audio/energi.mp3"></audio>
+        </div>
+      </div>
+    </section>
 
     <section class="hero page-hero">
       <div class="wrap">
@@ -461,6 +477,7 @@
       });
     })();
   </script>
+  <script src="/js/lyt.js" defer></script>
   <script src="/js/energi.js" defer></script>
 </body>
 </html>

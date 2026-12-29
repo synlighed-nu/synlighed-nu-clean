@@ -6,7 +6,7 @@
   <title>Synlighed Nu – Hurtigere. Bedre. Billigere.</title>
   <meta name="description" content="Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://synlighed.nu/">
+  <link rel="canonical" href="https://www.synlighed.nu/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/site.css">
   <meta property="og:site_name" content="Synlighed Nu">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Synlighed Nu – Hurtigere. Bedre. Billigere.">
   <meta property="og:description" content="Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.">
-  <meta property="og:url" content="https://synlighed.nu/">
+  <meta property="og:url" content="https://www.synlighed.nu/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@SynlighedNu">
   <meta name="twitter:title" content="Synlighed Nu – Hurtigere. Bedre. Billigere.">
@@ -25,12 +25,14 @@
     "@type": "Organization",
     "name": "Synlighed Nu",
     "alternateName": "SynlighedNu",
-    "url": "https://synlighed.nu",
+    "url": "https://www.synlighed.nu",
     "email": "kontakt@synlighed.nu",
     "sameAs": ["https://x.com/SynlighedNu"],
     "description": "Uafhængig, partineutral borgerbevægelse, der gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren?"
   }
   </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip" href="#indhold">Spring til indhold</a>
@@ -57,6 +59,29 @@
     </div>
   </header>
   <main id="indhold">
+
+    <section class="film-band film-band-lead">
+      <div class="wrap">
+        <h2>Se filmen</h2>
+        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/synlighednu-pindsvin-poster.jpg" width="1920" height="1080" aria-label="Film: Hvad hvis målet var borgeren?">
+          <source src="/assets/video/synlighednu-pindsvin-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="listen-band" aria-label="Højtlæsning">
+      <div class="wrap">
+        <div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til siden</button>
+          <div class="listen-meter">
+            <label class="listen-seek-label" for="listen-seek-forside">Fremdrift</label>
+            <input class="listen-seek" id="listen-seek-forside" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
+          </div>
+          <audio class="listen-audio" preload="none" src="/assets/audio/forside.mp3"></audio>
+        </div>
+      </div>
+    </section>
 
     <section class="hero">
       <div class="wrap hero-grid">
@@ -329,5 +354,6 @@
       });
     })();
   </script>
+  <script src="/js/lyt.js" defer></script>
 </body>
 </html>
