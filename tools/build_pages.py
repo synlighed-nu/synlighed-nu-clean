@@ -168,7 +168,7 @@ def listen_html(slug: str) -> str:
 
 def film_html(slug: str, heading: str, label: str) -> str:
     src = f"/assets/video/{slug}.mp4"
-    poster = f"/assets/video/{slug}.jpg"
+    poster = f"/assets/video/{slug}.jpg?v=2"
     return f"""
     <section class="film-band">
       <div class="wrap">
