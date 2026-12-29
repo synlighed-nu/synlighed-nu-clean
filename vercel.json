@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo skip-install",
+  "buildCommand": "echo serving-prebuilt-static-site",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/energi", "destination": "/energi/index.html" },
+    { "source": "/sundhed", "destination": "/sundhed/index.html" },
+    { "source": "/forsvar", "destination": "/forsvar/index.html" },
+    { "source": "/fremtiden", "destination": "/fremtiden/index.html" },
+    { "source": "/natur", "destination": "/natur/index.html" },
+    { "source": "/folkestyre", "destination": "/folkestyre/index.html" }
+  ]
+}
