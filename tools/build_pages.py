@@ -17,6 +17,8 @@ NAV = [
     ("/fremtiden", "Fremtiden", "fremtiden"),
     ("/natur", "Natur", "natur"),
     ("/folkestyre", "Folkestyre", "folkestyre"),
+    ("/inspiration", "Inspiration", "inspiration"),
+    ("/visioner", "Visioner", "visioner"),
 ]
 
 
@@ -109,6 +111,8 @@ def layout(
           <a href="/fremtiden">Fremtiden</a>
           <a href="/natur">Natur</a>
           <a href="/folkestyre">Folkestyre</a>
+          <a href="/inspiration">Inspiration</a>
+          <a href="/visioner">Visioner</a>
           <a href="/#om">Om os</a>
         </nav>
       </div>
@@ -149,6 +153,8 @@ AUDIO_SLUG = {
     "fremtiden": "fremtiden",
     "natur": "natur",
     "folkestyre": "folkestyre",
+    "inspiration": "inspiration",
+    "visioner": "visioner",
 }
 
 
@@ -297,6 +303,20 @@ def home() -> str:
           </li>
         </ul>
         <p class="circle-more-wrap"><a class="circle-more" href="/energi#sammenlign">Sammenlign 9 energiløsninger og gæt før du ser tallene →</a></p>
+      </div>
+    </section>
+
+    <section class="unfold-band">
+      <div class="wrap unfold-inner">
+        <div>
+          <p class="kicker">Uden for cirklerne</p>
+          <h2>Udfold dig: Inspiration og Visioner</h2>
+          <p>Lyspunkter, der viser, at det kan lade sig gøre. Og åbne spørgsmål om, hvad vi giver videre.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/inspiration">Inspiration</a>
+          <a class="btn btn-line" href="/visioner">Visioner</a>
+        </div>
       </div>
     </section>
 
@@ -918,7 +938,7 @@ def fremtiden() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Færre børn: vores vigtigste målepunkt</h2>
+        <h2 id="faerre-boern">Færre børn: vores vigtigste målepunkt</h2>
         <p>For at befolkningen kan holde sig selv uden ind- og udvandring, skal hver kvinde i gennemsnit få cirka 2,1 barn. Det er reproduktionsniveauet. Danmark lå sidst over 2,1 i 1968 (2,12). Siden 1969 har vi ligget under.</p>
         <div class="table-wrap">
           <table>
@@ -1206,6 +1226,160 @@ def not_found() -> str:
     )
 
 
+INSPIRATION_CARDS = [
+    {
+        "title": "Batteri ved en solcellepark, der allerede er i drift",
+        "text": "Den 14. december 2026 satte European Energy et batteri på 31 MW / 125 MWh i kommerciel drift ved solcelleparken Holmen II i Ringkøbing-Skjern Kommune. Batteriet deler nettilslutning med den eksisterende park på 51 MWp.",
+        "learn": "Hvad kan vi lære? Et anlæg, der allerede er bygget, kan få mere værdi, når lagring kobles på den samme nettilslutning.",
+        "source_label": "European Energy, 14. december 2026",
+        "source_url": "https://dk.europeanenergy.com/2026/12/14/european-energy-har-udbygget-fem-danske-solcelleparker-med-batterier-paa-et-aar/",
+    },
+    {
+        "title": "Solceller på kommunale tage undersøges",
+        "text": "Frederikssund Kommune vil undersøge solceller på kommunale bygninger. Den billigste af tre modeller er en analyse af 66 bygninger. Kommunen vil samtidig undersøge et lokalt energifællesskab, hvor overskudsstrøm kan deles med borgere og virksomheder.",
+        "learn": "Hvad kan vi lære? Først et afgrænset regnestykke, derefter en beslutning. Der er endnu ikke afsat penge til selve anlæggene.",
+        "source_label": "Dansk Byudvikling, 29. december 2026",
+        "source_url": "https://dansk-byudvikling.dk/frederikssund-kommune-vil-undersoege-solceller-paa-66-kommunale-bygninger/",
+    },
+    {
+        "title": "En stat bygget til den digitale tidsalder",
+        "text": "Estlands officielle e-statsside oplyser, at 100 procent af de offentlige tjenester er online, og at 99 procent af indbyggerne har et id-kort. Digital identitet er adgangen til tjenesterne.",
+        "learn": "Hvad kan vi lære? Når målet er borgerens tid, kan staten samle tjenesterne ét sted i stedet for at lade borgeren gå fra kontor til kontor.",
+        "source_label": "e-Estonia: Facts and figures",
+        "source_url": "https://e-estonia.com/facts-and-figures/",
+    },
+    {
+        "title": "Billigere sol og batterier kan sænke regningen for alle",
+        "text": "En analyse fra Synapse Energy Economics, bestilt af Permit Power og omtalt af pv magazine USA den 28. december 2026, finder, at billigere solceller og batterier i hjemmet kan sænke elregningen i syv amerikanske stater. Besparelsen gælder også husstande, der ikke selv sætter anlæg op.",
+        "learn": "Hvad kan vi lære? Når mere strøm produceres tæt på forbruget, kan både energipris og behov for netudbygning falde. Det er en beregning for USA, ikke et dansk facit.",
+        "source_label": "pv magazine USA, 28. december 2026",
+        "source_url": "https://pv-magazine-usa.com/2026/12/28/lower-cost-of-home-solar-and-batteries-could-cut-electric-bills-over-6-billion-a-year-across-seven-states/",
+    },
+]
+
+
+def inspiration_cards_html() -> str:
+    cards = []
+    for card in INSPIRATION_CARDS:
+        cards.append(
+            f"""
+          <article class="glow-card">
+            <h3>{card["title"]}</h3>
+            <p>{card["text"]}</p>
+            <p class="learn">{card["learn"]}</p>
+            <p><a href="{card["source_url"]}" target="_blank" rel="noopener">Kilde: {card["source_label"]}</a></p>
+          </article>"""
+        )
+    return "\n".join(cards)
+
+
+def open_page(*, key: str, title: str, description: str, kicker: str, h1: str, lead: str, content: str) -> str:
+    body = f"""
+    <section class="hero page-hero open-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · {kicker}</p>
+        <p class="motto">Hurtigere. Bedre. Billigere.</p>
+        <h1>{h1}</h1>
+        <p class="lede">{lead}</p>
+        <p class="question">Hvad hvis målet var borgeren?</p>
+      </div>
+    </section>
+    {content}
+    <section class="section">
+      <div class="wrap">
+        <h2>Skriv til os</h2>
+        <p>Har du et lyspunkt eller en idé, så skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="/">Tilbage til forsiden</a>
+        </div>
+      </div>
+    </section>
+"""
+    return layout(
+        current=key,
+        title=title,
+        description=description,
+        canonical=f"{SITE}/{key}",
+        body=body,
+        audio_slug=AUDIO_SLUG[key],
+    )
+
+
+def inspiration() -> str:
+    content = f"""
+    <section class="section open-section">
+      <div class="wrap">
+        <h2>Det kan lade sig gøre</h2>
+        <p>Vi samler lyspunkter fra Danmark og udlandet, hvor noget er gjort hurtigere, bedre eller billigere. Hvert kort har en kilde. Vi tager kun eksempler med, som vi kan efterprøve.</p>
+        <div class="glow-grid">
+{inspiration_cards_html()}
+        </div>
+        <p>Kender du et lyspunkt, vi har overset? Skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      </div>
+    </section>
+"""
+    return open_page(
+        key="inspiration",
+        title="Synlighed Nu · Inspiration: Det kan lade sig gøre",
+        description="Synlighed Nu samler lyspunkter fra Danmark og udlandet, hvor noget er gjort hurtigere, bedre eller billigere. Hvert eksempel har en kilde.",
+        kicker="Inspiration",
+        h1="Det kan lade sig gøre",
+        lead="Vi leder efter det, der allerede virker. Ikke for at kopiere blindt, men for at se, hvad vi kan lære.",
+        content=content,
+    )
+
+
+def visioner() -> str:
+    content = """
+    <section class="section open-section">
+      <div class="wrap prose">
+        <h2>Et penalhus, ikke en tung rygsæk</h2>
+        <p>Det, vi giver videre til de næste generationer, skal være et penalhus med redskaber. Ikke en tung rygsæk med gamle systemer.</p>
+        <p>Ligesom børn får blyanter og viskelæder med til skolen, skal de unge have mulighed for at bygge et liv, der kan hænge sammen.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap prose">
+        <h2>Unge familier uden unødigt pres</h2>
+        <p>Unge og nye familier skal ikke møde unødigt pres for at få hverdagen til at hænge sammen. Det gælder bolig, tid og økonomi.</p>
+        <p>Vores vigtigste målepunkt er børn pr. kvinde. I 2025 var den samlede fertilitet 1,51 ifølge Danmarks Statistik. Sidst Danmark lå over 2,1 var i 1968. Tallene og kilderne står på siden om fremtiden.</p>
+        <p><a href="/fremtiden#faerre-boern">Se målepunktet på Fremtiden</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Systemer med et nyt mål</h2>
+        <p>Mange systemer blev bygget til en gammel industriel opgave. Opgaven ændrede sig, men målet blev ikke skiftet ud.</p>
+        <p>Hvad hvis hvert system fik et nyt, målbart mål pr. borger? Så kunne vi se, om resultatet blev hurtigere, bedre og billigere for det menneske, systemet er til for.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Åbne spørgsmål</h2>
+        <ul class="wish-list">
+          <li>Hvad hvis målet var de unge familier?</li>
+          <li>Hvad hvis vi målte alt pr. borger?</li>
+          <li>Hvad hvis borgerne kunne se data live?</li>
+          <li>Hvad hvis målet var borgeren?</li>
+        </ul>
+        <p>Vi har ikke færdige svar. Vi har spørgsmål, der kan efterprøves.</p>
+      </div>
+    </section>
+"""
+    return open_page(
+        key="visioner",
+        title="Synlighed Nu · Visioner: Hvad hvis",
+        description="Synlighed Nu spørger, hvad vi giver videre: et penalhus med redskaber, unge familier uden unødigt pres og systemer med et nyt mål pr. borger.",
+        kicker="Visioner",
+        h1="Hvad hvis ...",
+        lead="Vi tænker højt om det, vi giver videre. Åbent, uden partifarve, og med borgeren som mål.",
+        content=content,
+    )
+
+
 def main() -> None:
     write(ROOT / "index.html", home())
     write(ROOT / "energi" / "index.html", energi())
@@ -1214,6 +1388,8 @@ def main() -> None:
     write(ROOT / "fremtiden" / "index.html", fremtiden())
     write(ROOT / "natur" / "index.html", natur())
     write(ROOT / "folkestyre" / "index.html", folkestyre())
+    write(ROOT / "inspiration" / "index.html", inspiration())
+    write(ROOT / "visioner" / "index.html", visioner())
     write(ROOT / "404.html", not_found())
 
 

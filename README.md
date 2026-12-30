@@ -13,6 +13,8 @@ Sitet er bygget til at blive serveret i roden af `https://www.synlighed.nu`.
 - `/fremtiden`
 - `/natur`
 - `/folkestyre`
+- `/inspiration`
+- `/visioner`
 
 ## Lokalt
 
