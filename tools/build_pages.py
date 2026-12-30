@@ -63,10 +63,14 @@ def layout(
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{SITE}/assets/og/synlighednu-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SynlighedNu">
   <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="{description}">{ld}
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{SITE}/assets/og/synlighednu-og.jpg">{ld}
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -101,6 +105,7 @@ def layout(
         <p class="footer-social">
           <a href="{YOUTUBE_URL}" target="_blank" rel="noopener">Se vores film på YouTube</a>
           <a href="{X_URL}" target="_blank" rel="noopener">Følg os på X</a>
+          <a href="https://www.instagram.com/synlighednu/" target="_blank" rel="noopener">Instagram</a>
         </p>
         <p>Skriv til os: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <nav class="footer-nav" aria-label="Sidefod">
@@ -133,16 +138,28 @@ def layout(
 """
 
 
-HOME_LD = """  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Synlighed Nu",
-    "alternateName": "SynlighedNu",
-    "url": "https://www.synlighed.nu",
-    "email": "kontakt@synlighed.nu",
-    "sameAs": ["https://x.com/SynlighedNu"],
-    "description": "Uafhængig, partineutral borgerbevægelse, der gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren?"
-  }"""
+HOME_LD = """  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Synlighed Nu",
+      "url": "https://www.synlighed.nu",
+      "logo": "https://www.synlighed.nu/favicon.svg",
+      "email": "kontakt@synlighed.nu",
+      "description": "Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
+      "sameAs": [
+        "https://x.com/SynlighedNu",
+        "https://www.youtube.com/@SynlighedNu",
+        "https://www.instagram.com/synlighednu/"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Synlighed Nu",
+      "url": "https://www.synlighed.nu"
+    }
+  ]"""
 
 
 AUDIO_SLUG = {
