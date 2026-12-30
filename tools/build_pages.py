@@ -184,7 +184,8 @@ def film_player(src: str, poster: str, label: str) -> str:
 
 
 def film_html(slug: str, heading: str, label: str) -> str:
-    src = f"/assets/video/{slug}.mp4"
+    version = "?v=2" if slug == "synlighednu-fremtidscirklen-16x9" else ""
+    src = f"/assets/video/{slug}.mp4{version}"
     poster = f"/assets/video/{slug}.jpg?v=2"
     return f"""
     <section class="film-band">
