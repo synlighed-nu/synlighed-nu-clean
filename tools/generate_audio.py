@@ -21,6 +21,8 @@ PAGES = (
     "fremtiden",
     "natur",
     "folkestyre",
+    "inspiration",
+    "visioner",
 )
 
 

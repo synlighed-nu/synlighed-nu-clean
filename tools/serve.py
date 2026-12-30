@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {"energi", "sundhed", "forsvar", "fremtiden", "natur", "folkestyre"}
+PAGES = {"energi", "sundhed", "forsvar", "fremtiden", "natur", "folkestyre", "inspiration", "visioner"}
 
 
 class _LimitedReader:

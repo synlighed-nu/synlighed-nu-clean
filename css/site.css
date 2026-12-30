@@ -1059,6 +1059,82 @@ tr:last-child td {
   margin: 0.55rem 0 0;
 }
 
+.unfold-band {
+  background: #fff8ee;
+  border-block: 1px solid #f0e2cc;
+  padding: 1.6rem 0;
+}
+
+.unfold-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.unfold-band .kicker {
+  color: #b86a2a;
+}
+
+.unfold-band h2 {
+  margin-bottom: 0.35rem;
+}
+
+.unfold-band p {
+  margin: 0;
+  max-width: 38rem;
+}
+
+.open-hero {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 238, 0.08), rgba(7, 21, 37, 0.35)),
+    var(--navy);
+}
+
+.open-section {
+  background: #fffdf8;
+}
+
+.glow-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.glow-card {
+  background: #fff;
+  border: 1px solid #f0e2cc;
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.glow-card h3 {
+  margin-bottom: 0.45rem;
+}
+
+.glow-card .learn {
+  font-weight: 650;
+}
+
+.wish-list {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.wish-list li {
+  margin: 0.35rem 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+@media (min-width: 720px) {
+  .glow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .note {
   font-size: 0.9rem;
   color: #b7c5d6;
