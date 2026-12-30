@@ -206,7 +206,7 @@ AUDIO_SLUG = {
 
 
 def listen_html(slug: str) -> str:
-    version = "?v=2" if slug == "fremtiden" else ""
+    version = "?v=2" if slug in {"fremtiden", "forside"} else ""
     src = f"/assets/audio/{slug}.mp3{version}"
     return f"""
     <section class="listen-band" aria-label="Højtlæsning">
@@ -514,9 +514,10 @@ def home() -> str:
     <section class="section" id="om">
       <div class="wrap prose">
         <h2>Om os</h2>
-        <p>Vi er ikke bedrevidende. Vi er nysgerrige. Vi vil ikke erstatte det gamle system – vi vil gøre det gennemsigtigt, så det kan blive bedre.</p>
-        <p>Du behøver ikke være ekspert. Du skal bare have lyst til at gøre noget ved det.</p>
-        <p>Skriv til os: <a href="mailto:kontakt@synlighed.nu">kontakt@synlighed.nu</a>. Følg <a href="https://x.com/SynlighedNu" rel="noopener noreferrer">@SynlighedNu</a> på X.</p>
+        <p>Synlighed Nu er en upartisk borgerbevægelse. Vi tror på, at Danmark kan blive hurtigere, bedre og billigere, hvis vi stiller ét spørgsmål: Hvad hvis målet var borgeren?</p>
+        <p><strong>Det gør vi.</strong> Vi gør tal og systemer synlige, målt pr. borger. Vi skriver høringssvar, møder op til borgermøder og samler lyspunkter, der viser, at det kan lade sig gøre.</p>
+        <p><strong>Sådan arbejder vi.</strong> Vi bygger på det, vi ved, ikke det, vi tror. Vi er ikke bedrevidende, vi er nysgerrige. Vi vil ikke erstatte det gamle system, men gøre det gennemsigtigt, så det kan blive bedre. Ingen partifarve, kun fakta og spørgsmål.</p>
+        <p><strong>Vær med.</strong> Du behøver ikke være ekspert. Du skal bare have lyst til at gøre noget ved det. Skriv til <a href="mailto:kontakt@synlighed.nu">kontakt@synlighed.nu</a>, og følg os på <a href="https://x.com/SynlighedNu" target="_blank" rel="noopener">X</a>, <a href="https://www.youtube.com/@SynlighedNu" target="_blank" rel="noopener">YouTube</a> og <a href="https://www.instagram.com/synlighednu/" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
     </section>
 """
