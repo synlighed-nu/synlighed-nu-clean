@@ -266,10 +266,16 @@ h3 {
   line-height: 1.5;
 }
 
-.question {
+.question,
+.question-inline {
   margin: 0;
   font-family: var(--serif);
   font-size: 1.35rem;
+}
+
+.question-inline {
+  margin: 1rem 0;
+  color: var(--ink);
 }
 
 .hero-actions,
