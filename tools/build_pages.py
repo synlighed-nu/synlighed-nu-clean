@@ -42,6 +42,7 @@ def layout(
     ld = f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>' if json_ld else ""
     extra_script = f'\n  <script src="{page_script}" defer></script>' if page_script else ""
     listen_script = '\n  <script src="/js/lyt.js" defer></script>' if audio_slug else ""
+    film_script = '\n  <script src="/js/film.js" defer></script>' if audio_slug else ""
     return f"""<!DOCTYPE html>
 <html lang="da">
 <head>
@@ -118,7 +119,7 @@ def layout(
         if (event.target.closest("a")) toggle.checked = false;
       }});
     }})();
-  </script>{listen_script}{extra_script}
+  </script>{listen_script}{film_script}{extra_script}
 </body>
 </html>
 """
@@ -166,6 +167,21 @@ def listen_html(slug: str) -> str:
 """
 
 
+def film_player(src: str, poster: str, label: str) -> str:
+    return f"""
+        <div class="film-frame">
+          <video class="film" playsinline webkit-playsinline preload="metadata" poster="{poster}" width="1920" height="1080" aria-label="{label}">
+            <source src="{src}" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Afspil filmen">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 5.5v13l11-6.5z"></path>
+            </svg>
+          </button>
+        </div>
+"""
+
+
 def film_html(slug: str, heading: str, label: str) -> str:
     src = f"/assets/video/{slug}.mp4"
     poster = f"/assets/video/{slug}.jpg?v=2"
@@ -173,9 +189,7 @@ def film_html(slug: str, heading: str, label: str) -> str:
     <section class="film-band">
       <div class="wrap">
         <h2>{heading}</h2>
-        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="{poster}" width="1920" height="1080" aria-label="{label}">
-          <source src="{src}" type="video/mp4">
-        </video>
+        {film_player(src, poster, label)}
       </div>
     </section>
 """
@@ -192,9 +206,11 @@ def home() -> str:
     <section class="film-band film-band-lead">
       <div class="wrap">
         <h2>Se filmen</h2>
-        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/synlighednu-pindsvin-poster.jpg" width="1920" height="1080" aria-label="Film: Hvad hvis målet var borgeren?">
-          <source src="/assets/video/synlighednu-pindsvin-16x9.mp4" type="video/mp4">
-        </video>
+""" + film_player(
+        "/assets/video/synlighednu-pindsvin-16x9.mp4",
+        "/assets/video/synlighednu-pindsvin-poster.jpg",
+        "Film: Hvad hvis målet var borgeren?",
+    ) + """
       </div>
     </section>
 """ + listen_html("forside") + """

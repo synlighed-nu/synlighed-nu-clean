@@ -73,9 +73,18 @@
     <section class="film-band">
       <div class="wrap">
         <h2>Se filmen</h2>
-        <video class="film" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/synlighednu-folkestyrecirklen-16x9.jpg?v=2" width="1920" height="1080" aria-label="Film om Folkestyre">
-          <source src="/assets/video/synlighednu-folkestyrecirklen-16x9.mp4" type="video/mp4">
-        </video>
+        
+        <div class="film-frame">
+          <video class="film" playsinline webkit-playsinline preload="metadata" poster="/assets/video/synlighednu-folkestyrecirklen-16x9.jpg?v=2" width="1920" height="1080" aria-label="Film om Folkestyre">
+            <source src="/assets/video/synlighednu-folkestyrecirklen-16x9.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Afspil filmen">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 5.5v13l11-6.5z"></path>
+            </svg>
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -224,5 +233,6 @@
     })();
   </script>
   <script src="/js/lyt.js" defer></script>
+  <script src="/js/film.js" defer></script>
 </body>
 </html>
