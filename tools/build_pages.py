@@ -63,14 +63,14 @@ def layout(
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{SITE}/assets/og/synlighednu-og.jpg">
+  <meta property="og:image" content="{SITE}/assets/og/synlighednu-og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SynlighedNu">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{SITE}/assets/og/synlighednu-og.jpg">{ld}
+  <meta name="twitter:image" content="{SITE}/assets/og/synlighednu-og.jpg?v=2">{ld}
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -144,7 +144,7 @@ HOME_LD = """  [
       "@type": "Organization",
       "name": "Synlighed Nu",
       "url": "https://www.synlighed.nu",
-      "logo": "https://www.synlighed.nu/favicon.svg",
+      "logo": "https://www.synlighed.nu/assets/logo/synlighednu-eye-800.png",
       "email": "kontakt@synlighed.nu",
       "description": "Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
       "sameAs": [
