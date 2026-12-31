@@ -83,7 +83,7 @@ FIGURES = {
             fig("Ca. 144 TWh / 143.884 GWh", "2025", "Indenlandsk elforsyning. Donuttens total.", "Energistyrelsen, Energistatistik 2025", ENS_2025),
             fig("Sol og vind 59,0 %", "2025", "Andel af den indenlandske elforsyning. Øvrige felter: nettoimport 18,6 %, andet VE 16,5 %, affald 2,4 %, kul 1,7 %, gas 1,2 %, olie 0,6 %.", "Energistyrelsen, Energistatistik 2025, figur 17", ENS_2025),
             fig("2.636 MW havvind og 4.873 MW landvind", "Ultimo 2025", "Installeret vindkapacitet, brugt som anker for vindposten. Beløbet 105 mia. kr. er et skøn.", "KEFM, Energi- og forsyningspolitisk redegørelse 2026", KEFM_2026),
-            fig("5,6 mia. kr. og ca. 13 mia. kr.", "2024 og 2025", "Distributionsselskabernes investering i 2024 og Energinets forventede investering i 2025. Anker for elnet, ikke hele 20-årsposten. Beløbet 95 mia. kr. er et skøn.", "Green Power Denmark og Energinet", links=[
+            fig("5,6 mia. kr. og 8,5 mia. kr.", "2024 og 2025", "Distributionsselskabernes investering i 2024 og Energinets realiserede investering i 2025. Anker for elnet, ikke hele 20-årsposten. Beløbet 95 mia. kr. er et skøn.", "Green Power Denmark og Energinet", links=[
                 ("Green Power Denmark, 5,6 mia. kr. i 2024", GPD_2024),
                 ("Energinet, integreret årsrapport 2025", ENERGINET_AR_2025),
             ]),
@@ -97,8 +97,11 @@ FIGURES = {
             fig("60 mia. kr.", "15 år fra 2034", "4 mia. kr. årligt til 2035-målet. Virkemidlerne er ikke konkret besluttet.", "Klima-, Energi- og Forsyningsministeriet", MAAL_2035),
             fig("Ca. 38 mia. kr.", "Aftaler siden 2020, opgjort 2023", "CCS-puljer, driftsstøtte pr. lagret ton CO₂.", "Aftale om styrkede rammevilkår for CCS, 20. september 2023", CCS_2023),
             fig("Ca. 8,5 mia. kr./år", "2022–2025, udsigt frem", "Lokalt elnet: fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025.", "Green Power Denmark", GPD_2025),
-            fig("Ca. 36 mia. kr. årligt og ca. 400 mia. kr.", "2025–2035", "Skøn for grønne energiinvesteringer over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.", "COWI for AE og 3F", AE_2025),
-            fig("Ca. 12,0 mia. kr.", "2026", "Grønne bidrag uden for Danmark: ca. 6,8 mia. kr. grøn andel af EU-bidraget og 5,2 mia. kr. klimabistand. Ca. 2.000 kr. pr. dansker. Uden for de 405 mia. kr. 6,8 mia. kr. er ikke fundet som officiel opgørelse.", "Udenrigsministeriet, klimabistand", UM_2026),
+            fig("Ca. 36 mia. kr. årligt og ca. 400 mia. kr.", "2025–2035", "36 mia. kr. årligt er Børsens gengivelse af AE og COWI. Ca. 400 mia. kr. over 11 år er et skøn, som hverken AE-analysen eller Børsen-artiklen skriver. Klimasikring: ca. 11 mia. kr./år.", "Børsen for 36 mia. kr. AE-analysen for klimasikring og som grundlag for skønnet.", links=[
+                ("Børsen, 5. september 2025", "https://borsen.dk/nyheder/virksomheder/radgivere-forsvar-og-oprustning-fylder-ordrebogerne-pa-bekostning-af-gron-omstilling"),
+                ("AE-analysen", AE_2025),
+            ]),
+            fig("Ca. 5,5 mia. kr.", "2026", "Klimabistand. FFL26: 5.469,3 mio. kr. Uden for de 405 mia. kr. Den tidligere samlede sum og beløbet pr. dansker er fjernet, fordi den grønne andel af EU-bidraget ikke har en kilde.", "Udenrigsministeriet, klimabistand", UM_2026),
             fig("12,1 mia. kr., 4,5 mia. kr. og 95 %", "2026 og 2028–2058", "Hjemtag fra EU’s genopretningsfond, bloktilskud til Grønland og statsgaranti ved Nuuk.", "Finansministeriet", links=[
                 ("Genopretningsfonden, 12,1 mia. kr.", FM_GENOPRETNING),
                 ("Finansloven 2026, bloktilskud", FM_GROENLAND),

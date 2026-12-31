@@ -1112,22 +1112,22 @@ def energi() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Ti områder i energicirklen</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap anker-wrap">
+          <table class="anker-table">
             <thead>
               <tr><th>Område</th><th class="num">Udgangspunkt</th><th class="num">Spænd</th><th>Officielt anker</th></tr>
             </thead>
             <tbody>
-              <tr><td>Vind</td><td class="num">105 mia. kr.</td><td class="num">80–135</td><td>Ultimo 2025: 2.636 MW havvind og 4.873 MW landvind (""" + ext("https://cdn2.gopublic.dk/kefm/Media/639305196738146647/energi-og-forsyningspolitisk-redegoerelse-2026.pdf", "KEFM, 2026") + """).</td></tr>
-              <tr><td>Elnettet</td><td class="num">95 mia. kr.</td><td class="num">70–125</td><td>Distributionsselskaberne investerede 5,6 mia. kr. i 2024 (""" + ext("https://www.greenpowerdenmark.dk/nyheder/elnetselskaberne-fordobler-deres-investeringer-lokale-elnet", "Green Power Denmark") + """). Energinet forventede ca. 13 mia. kr. i 2025 (""" + ext("https://www.energinet.dk/media/2andqzbo/energinet-integreret-a-rsrapport-2025-web.pdf", "Energinet, årsrapport 2025") + """).</td></tr>
-              <tr><td>Fjernvarme</td><td class="num">80 mia. kr.</td><td class="num">55–115</td><td>2.218 MW el-baseret varmeproduktion – en tredobling på fem år (""" + ext("https://danskfjernvarme.dk/aktuelt/nyheder/2024/elektrificeringen-tager-fart-i-fjernvarmen", "Dansk Fjernvarme / Energistyrelsen, 2024") + """).</td></tr>
-              <tr><td>Sol</td><td class="num">42 mia. kr.</td><td class="num">32–55</td><td>Pr. 30. september 2026: 175.455 anlæg på 5.468 MW (""" + ext("https://ens.dk/media/8490/download", "Energistyrelsen") + """).</td></tr>
-              <tr><td>Biogas</td><td class="num">28 mia. kr.</td><td class="num">14–40</td><td>""" + ext("https://www.biogas.dk/wp-content/uploads/2025/11/Biogas-Outlook-2025-09-02.pdf", "Biogas Danmark") + """ opgør 12 mia. kr. i anlæg frem til 2024; dertil kommer offentlig støtte.</td></tr>
-              <tr><td>Forskning</td><td class="num">20 mia. kr.</td><td class="num">14–28</td><td>""" + ext("https://eudp.dk/om-eudp", "EUDP") + """ har siden 2007 støttet over 1.300 projekter med 7 mia. kr.</td></tr>
-              <tr><td>Tilskud</td><td class="num">12 mia. kr.</td><td class="num">7–18</td><td>""" + ext("https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/bygningspuljen-opsplittet-i-puljer", "Bygningspuljen") + """, """ + ext("https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/varmepumpepuljen", "Varmepumpepuljen") + """ og grøn """ + ext("https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag", "BoligJobordning") + """.</td></tr>
-              <tr><td>Brint og PtX</td><td class="num">10 mia. kr.</td><td class="num">5–18</td><td>Kun faktisk afholdte og fast besluttede investeringer frem til 2026, bl.a. """ + ext("https://eifo.dk/videnshub/verdens-stoerste-e-metanolanlaeg-i-kassoe", "Kassø") + """.</td></tr>
-              <tr><td>Jordvarme</td><td class="num">8 mia. kr.</td><td class="num">5–13</td><td>Geotermi og private jordvarmeanlæg. Luftvarmepumper er holdt ude.</td></tr>
-              <tr><td>Batterier</td><td class="num">5 mia. kr.</td><td class="num">2–10</td><td>Storskala når ca. 430 MW i 2026 (""" + ext("https://modoenergy.com/research/en/denmark-bess-buildout-2026-co-location-grid-connections-forecast-2030", "Modo Energy") + """). Elbilbatterier er ikke talt med.</td></tr>
+              <tr><td data-label="Område">Vind</td><td class="num" data-label="Udgangspunkt">105 mia. kr.</td><td class="num" data-label="Spænd">80–135</td><td data-label="Officielt anker">Ultimo 2025: 2.636 MW havvind og 4.873 MW landvind (""" + ext("https://cdn2.gopublic.dk/kefm/Media/639305196738146647/energi-og-forsyningspolitisk-redegoerelse-2026.pdf", "KEFM, 2026") + """).</td></tr>
+              <tr><td data-label="Område">Elnettet</td><td class="num" data-label="Udgangspunkt">95 mia. kr.</td><td class="num" data-label="Spænd">70–125</td><td data-label="Officielt anker">Distributionsselskaberne investerede 5,6 mia. kr. i 2024 (""" + ext("https://www.greenpowerdenmark.dk/nyheder/elnetselskaberne-fordobler-deres-investeringer-lokale-elnet", "Green Power Denmark") + """). Energinet investerede 8,5 mia. kr. i 2025 (""" + ext("https://www.energinet.dk/media/2andqzbo/energinet-integreret-a-rsrapport-2025-web.pdf", "Energinet, årsrapport 2025") + """).</td></tr>
+              <tr><td data-label="Område">Fjernvarme</td><td class="num" data-label="Udgangspunkt">80 mia. kr.</td><td class="num" data-label="Spænd">55–115</td><td data-label="Officielt anker">2.218 MW el-baseret varmeproduktion – en tredobling på fem år (""" + ext("https://danskfjernvarme.dk/aktuelt/nyheder/2024/elektrificeringen-tager-fart-i-fjernvarmen", "Dansk Fjernvarme / Energistyrelsen, 2024") + """).</td></tr>
+              <tr><td data-label="Område">Sol</td><td class="num" data-label="Udgangspunkt">42 mia. kr.</td><td class="num" data-label="Spænd">32–55</td><td data-label="Officielt anker">Pr. 30. september 2026: 175.455 anlæg på 5.468 MW (""" + ext("https://ens.dk/media/8490/download", "Energistyrelsen") + """).</td></tr>
+              <tr><td data-label="Område">Biogas</td><td class="num" data-label="Udgangspunkt">28 mia. kr.</td><td class="num" data-label="Spænd">14–40</td><td data-label="Officielt anker">""" + ext("https://www.biogas.dk/wp-content/uploads/2025/11/Biogas-Outlook-2025-09-02.pdf", "Biogas Danmark") + """ opgør 12 mia. kr. i anlæg frem til 2024; dertil kommer offentlig støtte.</td></tr>
+              <tr><td data-label="Område">Forskning</td><td class="num" data-label="Udgangspunkt">20 mia. kr.</td><td class="num" data-label="Spænd">14–28</td><td data-label="Officielt anker">""" + ext("https://eudp.dk/om-eudp", "EUDP") + """ har siden 2007 støttet over 1.300 projekter med 7 mia. kr.</td></tr>
+              <tr><td data-label="Område">Tilskud</td><td class="num" data-label="Udgangspunkt">12 mia. kr.</td><td class="num" data-label="Spænd">7–18</td><td data-label="Officielt anker">""" + ext("https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/bygningspuljen-opsplittet-i-puljer", "Bygningspuljen") + """, """ + ext("https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/varmepumpepuljen", "Varmepumpepuljen") + """ og grøn """ + ext("https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag", "BoligJobordning") + """.</td></tr>
+              <tr><td data-label="Område">Brint og PtX</td><td class="num" data-label="Udgangspunkt">10 mia. kr.</td><td class="num" data-label="Spænd">5–18</td><td data-label="Officielt anker">Kun faktisk afholdte og fast besluttede investeringer frem til 2026, bl.a. """ + ext("https://eifo.dk/videnshub/verdens-stoerste-e-metanolanlaeg-i-kassoe", "Kassø") + """.</td></tr>
+              <tr><td data-label="Område">Jordvarme</td><td class="num" data-label="Udgangspunkt">8 mia. kr.</td><td class="num" data-label="Spænd">5–13</td><td data-label="Officielt anker">Geotermi og private jordvarmeanlæg. Luftvarmepumper er holdt ude.</td></tr>
+              <tr><td data-label="Område">Batterier</td><td class="num" data-label="Udgangspunkt">5 mia. kr.</td><td class="num" data-label="Spænd">2–10</td><td data-label="Officielt anker">Storskala når ca. 430 MW i 2026 (""" + ext("https://modoenergy.com/research/en/denmark-bess-buildout-2026-co-location-grid-connections-forecast-2030", "Modo Energy") + """). Elbilbatterier er ikke talt med.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1166,7 +1166,7 @@ def energi() -> str:
           <article class="card"><h3>CCS-puljer</h3><p class="amount">Ca. 38 mia. kr.</p><p>Driftsstøtte pr. lagret ton CO₂. Øger ikke elnettets kapacitet. Kilde: """ + ext("https://ens.dk/sites/ens.dk/files/aftale_om_styrkede_rammevilkaar_for_ccs_i_danmark_af_20._september_2023.pdf", "CCS-aftalen 2023") + """.</p></article>
           <article class="card"><h3>Lokalt elnet</h3><p class="amount">Ca. 8,5 mia. kr./år</p><p>Fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025, med udsigt til ca. 8,5 mia. kr. årligt. Kilde: """ + ext("https://greenpowerdenmark.dk/nyheder/elnetselskaber-lytter-til-kundernes-behov-investerer-derefter", "Green Power Denmark") + """.</p></article>
         </div>
-        <p>""" + ext("https://www.ae.dk/analyse/2025-09-arbejdskraft-til-groen-omstilling-og-infrastruktur", "COWI, AE og 3F") + """ peger på ca. 36 mia. kr. årligt i grønne energiinvesteringer i 2025–2035, omkring 400 mia. kr. over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.</p>
+        <p>""" + ext("https://borsen.dk/nyheder/virksomheder/radgivere-forsvar-og-oprustning-fylder-ordrebogerne-pa-bekostning-af-gron-omstilling", "Børsen") + """ skriver, med henvisning til AE og COWI, ca. 36 mia. kr. årligt i grønne energiinvesteringer i 2025–2035. Omkring 400 mia. kr. over 11 år er et skøn, som hverken """ + ext("https://www.ae.dk/analyse/2025-09-arbejdskraft-til-groen-omstilling-og-infrastruktur", "AE-analysen") + """ eller Børsen-artiklen skriver. AE-analysen opgør klimasikring til ca. 11 mia. kr./år.</p>
       </div>
     </section>
 
@@ -1199,7 +1199,7 @@ def energi() -> str:
     <section class="section">
       <div class="wrap">
         <h2>Uden for Danmark, holdt adskilt</h2>
-        <p>Årlige grønne bidrag uden for Danmark i 2026 er ca. 12,0 mia. kr.: ca. 6,8 mia. kr. som beregnet grøn andel af EU-bidraget og 5,2 mia. kr. i klimabistand (""" + ext("https://um.dk/media/zombru4z/udviklingspolitiske-prioriteter-2026.pdf", "Udenrigsministeriet") + """). Det svarer til ca. 2.000 kr. pr. dansker om året. Beløbene ligger uden for de 405 mia. kr.</p>
+        <p>Klimabistanden i 2026 er ca. 5,5 mia. kr. (""" + ext("https://um.dk/media/zombru4z/udviklingspolitiske-prioriteter-2026.pdf", "Udenrigsministeriet") + """; FFL26: 5.469,3 mio. kr.). Beløbet ligger uden for de 405 mia. kr.</p>
         <ul class="list-clean">
           <li>Danmark hentede 12,1 mia. kr. hjem fra EU’s genopretningsfond, men er nettobidragyder ved tilbagebetalingen 2028–2058. Kilde: """ + ext("https://fm.dk/nyheder/nyhedsarkiv/2026/juni/danmark-gennemfoerer-genopretningsplan-som-foerste-land-i-eu/", "Finansministeriet") + """.</li>
           <li>Bloktilskuddet til Grønland er 4,5 mia. kr. i 2026. Det er et frit tilskud, ikke øremærket grøn omstilling. Kilde: """ + ext("https://fm.dk/media/andhpdrs/7-finansministeriet.pdf", "Finansloven 2026") + """.</li>
