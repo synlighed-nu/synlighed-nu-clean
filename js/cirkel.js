@@ -47,7 +47,7 @@
     path.setAttribute("class", "share-slice");
     path.setAttribute("tabindex", "0");
     path.setAttribute("role", "button");
-    path.setAttribute("aria-label", button.textContent.trim());
+    path.setAttribute("aria-label", button.getAttribute("data-label") || button.textContent.trim());
     path.dataset.index = String(index);
     svg.appendChild(path);
   });

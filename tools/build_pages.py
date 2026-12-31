@@ -766,7 +766,9 @@ def donut_html(key: str) -> str:
         items.append(
             "<li><button type=\"button\" "
             f"data-value=\"{segment['value']}\" data-color=\"{segment['color']}\" "
-            f"data-detail=\"{escape(detail, quote=True)}\" aria-pressed=\"false\">"
+            f"data-detail=\"{escape(detail, quote=True)}\" "
+            f"data-label=\"{escape(segment['label'] + ', ' + segment['share'], quote=True)}\" "
+            f"aria-pressed=\"false\">"
             f"<span class=\"share-swatch\" style=\"background:{segment['color']}\"></span>"
             f"<span>{segment['label']}</span>"
             f"<span>{segment['share']}</span>"
