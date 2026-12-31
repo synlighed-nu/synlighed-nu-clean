@@ -14,6 +14,7 @@
     { "source": "/natur", "destination": "/natur/index.html" },
     { "source": "/folkestyre", "destination": "/folkestyre/index.html" },
     { "source": "/inspiration", "destination": "/inspiration/index.html" },
-    { "source": "/visioner", "destination": "/visioner/index.html" }
+    { "source": "/visioner", "destination": "/visioner/index.html" },
+    { "source": "/metode", "destination": "/metode/index.html" }
   ]
 }

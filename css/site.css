@@ -1363,6 +1363,46 @@ tr:last-child td {
   }
 }
 
+.update-band {
+  padding-top: 0.4rem;
+  padding-bottom: 0.2rem;
+}
+
+.update-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+}
+
+.update-box summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.update-box p {
+  margin: 0.7rem 0 0;
+}
+
+.update-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.update-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.update-list span {
+  color: var(--muted);
+}
+
 .share-band {
   padding-top: 1.4rem;
   padding-bottom: 0.4rem;

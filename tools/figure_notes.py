@@ -1,0 +1,210 @@
+"""Key figures, years and sources shown in the topic-page update boxes."""
+
+OFF29 = "https://www.statistikbanken.dk/OFF29"
+SHA1 = "https://www.statistikbanken.dk/SHA1"
+FOLK1A = "https://www.statistikbanken.dk/FOLK1A"
+FERT1 = "https://www.statistikbanken.dk/FERT1"
+HISB3 = "https://www.statistikbanken.dk/HISB3"
+EJ56 = "https://www.statistikbanken.dk/EJ56"
+ENS_2025 = "https://ens.dk/media/8794/download"
+ENERGINET_GRID = "https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/"
+
+
+def fig(number, period, definition, source, url=""):
+    return {
+        "number": number,
+        "period": period,
+        "definition": definition,
+        "source": source,
+        "url": url,
+    }
+
+
+FIGURES = {
+    "energi": {
+        "note": (
+            "405 mia. kr. er et samlet skøn for 2006–2026. Siden skriver, at ingen dansk myndighed "
+            "udgiver én samlet 20-årsopgørelse. Beløbet pr. dansker er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("405 mia. kr.", "2006–2026", "Samlet skøn for grønne investeringer i strøm, net og varme. Ikke et årligt budget.", "Energistyrelsen, KEFM, Energinet, Green Power Denmark, Dansk Fjernvarme, Biogas Danmark, EUDP. Siden giver intet samlet link."),
+            fig("Donut: 405 mia. kr.", "2006–2026", "Summen af de seks felter i investeringscirklen: vind 105, elnet 95, fjernvarme 80, sol 42, øvrige 78 og batterier 5 mia. kr.", "Samme kilder som 405 mia. kr. Siden giver intet samlet link."),
+            fig("Ca. 67.500 kr.", "2006–2026", "405 mia. kr. fordelt på ca. 6,0 mio. danskere over 20 år.", "Beregnet af sidens 405 mia. kr. og den afrundede befolkning."),
+            fig("Ca. 270.000 kr.", "2006–2026", "Samme beløb for en familie på 4.", "Beregnet af sidens 405 mia. kr."),
+            fig("Ca. 144 TWh / 143.884 GWh", "2025", "Indenlandsk elforsyning. Donuttens total.", "Energistyrelsen, Energistatistik 2025", ENS_2025),
+            fig("Sol og vind 59,0 %", "2025", "Andel af den indenlandske elforsyning. Øvrige felter: nettoimport 18,6 %, andet VE 16,5 %, affald 2,4 %, kul 1,7 %, gas 1,2 %, olie 0,6 %.", "Energistyrelsen, Energistatistik 2025, figur 17", ENS_2025),
+            fig("2.636 MW havvind og 4.873 MW landvind", "Ultimo 2025", "Installeret vindkapacitet, brugt som anker for vindposten.", "KEFM, 2026. Siden giver intet link."),
+            fig("5,6 mia. kr. og ca. 13 mia. kr.", "2024 og 2025", "Distributionsselskabernes investering i 2024 og Energinets forventede investering i 2025. Anker for elnet, ikke hele 20-årsposten.", "Siden nævner distributionsselskaberne og Energinet uden link."),
+            fig("2.218 MW", "2024", "El-baseret varmeproduktion, en tredobling på fem år.", "Dansk Fjernvarme / Energistyrelsen, 2024. Siden giver intet link."),
+            fig("175.455 anlæg og 5.468 MW", "30. september 2026", "Solcelleanlæg og kapacitet.", "Energistyrelsen. Siden giver intet link."),
+            fig("Ca. 53 %, 36,6 og 78,5 mio. ton", "2024 mod 1990", "Fald i drivhusgasudledning siden 1990.", "Siden nævner tallet uden særskilt kilde i brødteksten. Kildelisten nævner KF26 og Klimarådet."),
+            fig("Op mod 94 mia. kr.", "Frem mod 2036–2041", "Energinets plan for 14 elmotorveje. Ikke med i de 405 mia. kr.", "Energinet", ENERGINET_GRID),
+            fig("60 mia. kr.", "15 år fra 2034", "4 mia. kr. årligt til 2035-målet. Virkemidlerne er ikke konkret besluttet.", "Siden giver ingen særskilt kilde for beløbet."),
+            fig("Ca. 38 mia. kr.", "Ikke angivet", "CCS-puljer, driftsstøtte pr. lagret ton CO₂.", "Siden giver ingen særskilt kilde eller årstal for beløbet."),
+            fig("Ca. 8,5 mia. kr./år", "2022–2025, udsigt frem", "Lokalt elnet: fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025.", "Siden giver ingen særskilt kilde."),
+            fig("Ca. 36 mia. kr. årligt og ca. 400 mia. kr.", "2025–2035", "Skøn for grønne energiinvesteringer over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.", "COWI, AE og 3F. Siden giver intet link."),
+            fig("Ca. 12,0 mia. kr.", "2026", "Grønne bidrag uden for Danmark: ca. 6,8 mia. kr. grøn andel af EU-bidraget og 5,2 mia. kr. klimabistand. Ca. 2.000 kr. pr. dansker. Uden for de 405 mia. kr.", "Kildelisten nævner Finansloven 2026, Udenrigsministeriet og EU-Kommissionen uden link."),
+            fig("12,1 mia. kr., 4,5 mia. kr. og 95 %", "2026 og 2028–2058", "Hjemtag fra EU’s genopretningsfond, bloktilskud til Grønland og statsgaranti ved Nuuk.", "Siden giver ingen særskilt kilde for disse tre tal."),
+        ],
+    },
+    "sundhed": {
+        "note": (
+            "242,6 mia. kr. og 257,8 mia. kr. er ikke samme opgørelse. "
+            "242,6 mia. kr. er offentlige sundhedsudgifter i 2025 efter Danmarks Statistik SHA1 "
+            "(242.614 mio. kr., løbende priser). 257,8 mia. kr. er summen af OFF29-delposterne for "
+            "COFOG-funktionen sundhedsvæsen i 2025. SHA1 følger sundhedsregnskabet. OFF29 følger "
+            "offentlige udgifter efter formål. Beløb pr. dansker på siden er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("242,6 mia. kr.", "2025", "Offentlige sundhedsudgifter. Sidens nøgletal og 83 % af de samlede sundhedsudgifter.", "Danmarks Statistik, SHA1", SHA1),
+            fig("Donut: 257,8 mia. kr.", "2025", "Summen af OFF29-delposterne for sundhedsvæsen, 257.797 mio. kr. Kilden opgiver 257.796 mio. kr.", "Danmarks Statistik, OFF29", OFF29),
+            fig("17,5 %", "2025", "Donuttens andel af alle offentlige udgifter, 1.472.839 mio. kr.", "Danmarks Statistik, OFF29", OFF29),
+            fig("Ca. 40.400 kr.", "2025", "242,6 mia. kr. pr. dansker, regnet med ca. 6,0 mio. danskere.", "Beregnet af SHA1-tallet og den afrundede befolkning."),
+            fig("Ca. 161.700 kr.", "2025", "Samme beløb for en familie på 4.", "Beregnet af sidens 242,6 mia. kr."),
+            fig("2,6 % og 6,3 mia. kr.", "2025", "Sundhedsfremme og forebyggelse, målt på funktion. SHA1 viser 6.335 mio. kr.", "Danmarks Statistik, SHA1", SHA1),
+            fig("293,3 mia. kr. og ca. 48.900 kr.", "2025", "Samlede sundhedsudgifter inkl. egenbetaling og frivillige forsikringer. SHA1 viser 293.285 mio. kr.", "Danmarks Statistik, SHA1", SHA1),
+            fig("80,7 mia. kr. og +49,9 %", "2010–2025", "Stigning i de offentlige sundhedsudgifter.", "Danmarks Statistik, SHA1", SHA1),
+            fig("148,4 mia. kr. og 61,1 %", "2025", "Behandling, målt på funktion.", "Danmarks Statistik, SHA1", SHA1),
+            fig("57,3 mia. kr.", "2025", "Sygepleje og personlig pleje, målt på funktion.", "Danmarks Statistik, SHA1", SHA1),
+            fig("12,1 mia. kr. og 5,0 %", "2025", "Styring, ledelse og administration.", "Danmarks Statistik, SHA1", SHA1),
+            fig("Ca. 42 mia. kr.", "Ikke angivet som ét år", "Ramme for 16 nye sygehusbyggerier. Nyt Hospital Nordsjælland: budget +44 % og 6 års forsinkelse.", "Kildelisten nævner Rigsrevisionen og Sundhedsstrukturkommissionen (2024) uden link til beløbet."),
+            fig("19.700 og 24.600 årsværk", "2019 og 2025", "Ikke-patientrettede årsværk på sygehusene. Stigning 4.900. Sygeplejersker +537.", "Siden giver ingen særskilt kilde for årsværkstallene."),
+            fig("360.636 og 498.981", "2026 og 2040", "Danskere på 80 år og derover. Forskel 138.000.", "Kildelisten nævner Danmarks Statistik FOLK1A og FRDK126 uden at knytte tabellen til fremskrivningen.", FOLK1A),
+            fig("Ca. 80.000", "Ikke angivet", "Voksne danskere med medicinoverforbrugshovedpine.", "Kildelisten nævner Nationalt Videnscenter for Hovedpine uden link eller år."),
+        ],
+    },
+    "forsvar": {
+        "note": (
+            "Donutten og nøgletallet 67,2 mia. kr. følger OFF29 for 2025. "
+            "Tabellen på siden deler de samme 67,2 mia. kr. efter en anden opdeling end cirklens felter. "
+            "92,6 mia. kr. er finanslov 2026, ikke regnskab 2025. Beløb pr. dansker er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("67,2 mia. kr.", "2025", "Offentlige forsvarsudgifter. Donuttens total, afrundet fra 67.211 mio. kr. Kilden opgiver 67.210 mio. kr.", "Danmarks Statistik, OFF29", OFF29),
+            fig("2,0 % og 1.356 mio. kr.", "2025", "Civilforsvarets andel og beløb i OFF29.", "Danmarks Statistik, OFF29", OFF29),
+            fig("Ca. 11.200 kr.", "2025", "67,2 mia. kr. pr. dansker.", "Beregnet af OFF29-tallet og ca. 6,0 mio. danskere."),
+            fig("92,6 mia. kr. og ca. 15.400 kr.", "Finanslov 2026", "Forsvar og beredskab på finansloven, pr. dansker.", "Kildelisten nævner Finansministeriet, FL 2026, uden link."),
+            fig("90,4 mia. kr.", "Finanslov 2026", "§ 12 Forsvarsministeriet.", "Finansministeriet, FL 2026. Siden giver intet link."),
+            fig("2,2 mia. kr. og 1,2 mia. kr.", "2026", "§ 13 Samfundssikkerhed og Beredskab, plus akutpakke til totalberedskab.", "Kildelisten nævner Ministeriet for Samfundssikkerhed og Beredskab uden link."),
+            fig("Ca. 3,5 % af BNP", "2026", "Forsvarsudgift efter NATO’s opgørelse.", "Siden giver ingen særskilt kilde for procenten."),
+            fig("365 mia. kr. og ca. 60.800 kr.", "2024–2033", "Ekstra ramme: forlig 197,5, Accelerationsfonden 121,8, yderligere styrkelse 43,4 og § 35-reserve 2,3 mia. kr.", "Kildelisten nævner Forsvarsministeriet og Finansministeriet uden link."),
+            fig("22,5 mia. kr.", "2015", "Forsvarsudgifter, sammenlignet med 67,2 mia. kr. i 2025.", "Siden angiver ikke tabellen for 2015-tallet."),
+            fig("26,8 / 13,2 / 12,8 / 12,5 / 1,4 / 0,6 mia. kr.", "2025", "Sidens egen opdeling af de 67,2 mia. kr. Den følger ikke donuttens OFF29-felter.", "Siden giver ingen særskilt kilde for denne opdeling."),
+            fig("Ca. 30.400", "2026K2", "Fuldtidsansatte i forsvaret.", "Kildelisten nævner OBESK1 uden at knytte året til tallet."),
+            fig("14,0 mia. kr.", "2026", "Forventet militærhjælp til udlandet.", "Siden giver ingen særskilt kilde."),
+            fig("57,1 og 71,2 mia. kr.", "Ikke angivet som ét år", "Skøn for køb og 30 års drift af F-35, før og efter stigningen.", "Siden giver ingen særskilt kilde."),
+            fig("42.900", "Siden 1992", "Registrerede veteraner. Ca. 1 ud af 10 rammes af svær depression eller PTSD.", "Kildelisten nævner Veterancentret (2026) uden link."),
+        ],
+    },
+    "fremtiden": {
+        "note": (
+            "323,7 mia. kr. og donuttens 313,8 mia. kr. har forskellig afgrænsning. "
+            "Siden skriver selv, at cirklen summer udvalgte OFF29-poster. "
+            "Brødteksten lægger 171,0 mia. kr. til undervisning, 125,3 mia. kr. til familie og børn "
+            "og 27,5 mia. kr. til boligstøtte og boligbyggeri. Donuttens boligfelt er 17.558 mio. kr. "
+            "Beløb pr. dansker er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("323,7 mia. kr.", "2025", "Sidens nøgletal for børn, unge, uddannelse og bolig.", "Kildelisten nævner Danmarks Statistik OFF29. Siden viser ikke den præcise sum bag 323,7.", OFF29),
+            fig("Donut: 313,8 mia. kr.", "2025", "Summen af de viste OFF29-poster, 313.777 mio. kr.", "Danmarks Statistik, OFF29", OFF29),
+            fig("21,3 %", "2025", "Donuttens andel af alle offentlige udgifter.", "Danmarks Statistik, OFF29", OFF29),
+            fig("Ca. 54.000 kr.", "2025", "323,7 mia. kr. pr. dansker.", "Beregnet af sidens nøgletal og ca. 6,0 mio. danskere."),
+            fig("Ca. 215.800 kr.", "2025", "Samme beløb for en familie på 4.", "Beregnet af sidens 323,7 mia. kr."),
+            fig("+27,4 %", "2015–2025", "Stigning i det offentlige beløb.", "Siden giver ingen særskilt kilde for procenten."),
+            fig("171,0 / 125,3 / 27,5 mia. kr.", "2025", "Undervisning, familie og børn, boligstøtte og boligbyggeri.", "Kildelisten nævner OFF29. Boligtallet 27,5 mia. kr. er bredere end donuttens boligfelt.", OFF29),
+            fig("35,5 mia. kr.", "2015", "Videregående uddannelse, sammenlignet med 44,3 mia. kr.", "Siden giver ingen særskilt kilde for 2015-tallet."),
+            fig("43.400", "September 2025", "Unge uden job og uddannelse.", "Siden giver ingen særskilt kilde."),
+            fig("Knap 28 % og ca. 7 %", "Ikke angivet", "Andel af økonomien og af eleverne i specialtilbud i folkeskolen.", "Siden giver ingen særskilt kilde eller år."),
+            fig("2,5 %, 5,4 og 6,1", "Fem år; år ikke angivet", "Stigning i enhedsudgift pr. elev og afgangskarakterer efter støtte til ordblinde.", "Siden giver ingen særskilt kilde."),
+            fig("900.000 kr./år og 30,4 år", "Ikke angivet", "Indkomstkrav for lån til 60 m² i København, og gennemsnitsalder for førstegangsfødende.", "Kildelisten nævner Danmarks Nationalbank og andre uden at knytte dem til tallene."),
+            fig("21,4 % og 35,7 %", "2024/25", "Elever med over 10 % fravær, alle og specialskoler.", "Siden giver ingen særskilt kilde."),
+            fig("+114,1 %, +91,4 %, +84,5 %, +57,9 %", "2015K2–2026K2", "Prisstigning på ejerboliger.", "Danmarks Statistik, EJ56", EJ56),
+            fig("297,7 mio. kr. og 643 mio. kr.", "2025", "Skatteministeriets regning til Kammeradvokaten og statens samlede forbrug.", "Kildelisten nævner Skatteudvalget og Økonomistyrelsen uden link."),
+            fig("1,51", "2025", "Samlet fertilitet. 2024: 1,47. Reproduktionsniveau ca. 2,1. Sidst over 2,1 i 1968.", "Danmarks Statistik, FERT1", FERT1),
+            fig("1.210.680 / 1.096.266 / 114.414 / 492.484", "2006–2025", "Fødte, døde, fødselsoverskud og nettoindvandring.", "Kildelisten nævner HISB3 og FOD11.", HISB3),
+        ],
+    },
+    "natur": {
+        "note": (
+            "Donutten summer til 21,1 mia. kr. i 2025. Siden skriver 14,0 mia. kr. til miljøbeskyttelse "
+            "og 7,1 mia. kr. til landbrug m.v. OFF29 opgiver miljøbeskyttelse til 13.976 mio. kr. "
+            "og landbrug m.v. til 7.142 mio. kr. 14,0 og 7,1 er afrundinger. "
+            "Beløb pr. dansker er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("21,1 mia. kr.", "2025", "Offentlige udgifter til miljøbeskyttelse og landbrug m.v. Donuttens total, 21.117 mio. kr.", "Danmarks Statistik, OFF29", OFF29),
+            fig("1,4 % og 1,43 %", "2025", "Andel af alle offentlige udgifter. Donutten viser 1,4 %. Brødteksten viser 1,43 %.", "Danmarks Statistik, OFF29", OFF29),
+            fig("Ca. 3.520 kr.", "2025", "21,1 mia. kr. pr. dansker.", "Beregnet af OFF29-tallet og ca. 6,0 mio. danskere."),
+            fig("14,0 og 7,1 mia. kr.", "2025", "Miljøbeskyttelse og landbrug, skovbrug, fiskeri og jagt, afrundet.", "Danmarks Statistik, OFF29", OFF29),
+            fig("43 mia. kr.", "Ikke angivet som ét år", "Den Grønne Trepart, afsat til at omlægge jord.", "Kildelisten nævner Ministeriet for Natur og Dyrevelfærd uden link eller år."),
+            fig("1,5 %", "Efter 27 år", "Andel af det sårbare drikkevandsareal, der er beskyttet.", "Siden giver ingen særskilt kilde for procenten."),
+            fig("6.597 kr.", "2026", "Familiens vandregning. Stigning 5 %. Forbrug 97 liter pr. person pr. dag.", "Kildelisten nævner DANVA Vand i tal 2026 uden link."),
+            fig("52,9 %, 15,6 %, 12,2 %, 3,7 %", "1. oktober 2025–30. september 2026", "Pesticidrester, PFAS-fund, pesticider over grænseværdien og PFAS over kravværdien i vandværksindtag. 973 af 1.841 indtag.", "GEUS boringskontrol. Siden giver intet link."),
+            fig("6–18 mia. kr. om året", "Ikke angivet som ét år", "Anslået pris for efterfølgende rensning.", "Miljøministeriet. Siden giver intet link."),
+            fig("Ca. 60 %", "Ikke angivet", "Danmarks areal som dyrket landbrug med årlig EU-støtte.", "Siden giver ingen særskilt kilde eller år."),
+            fig("Godt 2.200 km²", "Sidst i august 2026", "Iltsvind. Kraftigt iltsvind steg fra 16 % i juli til 48 % i august.", "DCE – Aarhus Universitet. Siden giver intet link."),
+            fig("1,18 mia. kr.", "Første runde", "Beløb til de 10 generationsforureninger.", "Kildelisten nævner Danske Regioner uden link eller år."),
+        ],
+    },
+    "folkestyre": {
+        "note": (
+            "178,8 mia. kr. er OFF29 for generelle offentlige tjenester i 2025, 178.787 mio. kr. "
+            "1.472,8 mia. kr. er hele den offentlige sektors udgifter samme år, afrundet fra 1.472.839 mio. kr. "
+            "Beløb pr. dansker er regnet med ca. 6,0 mio. danskere."
+        ),
+        "items": [
+            fig("178,8 mia. kr.", "2025", "Generelle offentlige tjenester. Donuttens total.", "Danmarks Statistik, OFF29", OFF29),
+            fig("12,1 %", "2025", "Andel af alle offentlige udgifter.", "Danmarks Statistik, OFF29", OFF29),
+            fig("Ca. 29.800 kr.", "2025", "178,8 mia. kr. pr. dansker.", "Beregnet af OFF29-tallet og ca. 6,0 mio. danskere."),
+            fig("1.472,8 mia. kr.", "2025", "Hele den offentlige sektors udgifter. Ca. 245.500 kr. pr. dansker.", "Danmarks Statistik, OFF29", OFF29),
+            fig("+25,8 %", "2015K2–2026K2", "Flere fuldtidsbeskæftigede i generelle offentlige tjenester, fra 55.771 til 70.165.", "Kildelisten nævner OBESK1 uden link."),
+            fig("71,4 %", "Ti år", "Vækst i udøvende og lovgivende organer, skat og finans. Tabellen siger fra 30,6 mia. kr. i 2015.", "Siden giver ingen særskilt kilde for 2015-tallet."),
+            fig("230,9 / 797,4 / 124,3 / 1.078,7 / 87,1 / 233,2 mia. kr.", "År ikke angivet", "Løn og bruttoudgifter for kommuner, stat og regioner/sociale kasser.", "Kildelisten nævner OFF3 uden at knytte året til tallene."),
+            fig("786.100 og 58.123", "2. kvartal 2026", "Offentligt fuldtidsbeskæftigede, og flere end i 2015.", "Kildelisten nævner OBESK1 uden link."),
+            fig("+8,0 % og −2,3 %", "2015K2–2026K2", "Vækst i hele den offentlige beskæftigelse, og fald i undervisning.", "Kildelisten nævner OBESK1 uden link."),
+            fig("46,8 % og 44,9 %", "2025 og 2024", "Omgørelsesprocent i Ankestyrelsen på socialområdet.", "Ankestyrelsen. Siden giver intet link."),
+            fig("49 projekter, 11,6 mia. kr., 28,6 %", "År ikke angivet", "Statens It-råds igangværende projekter og andel i forhøjet risiko.", "Statens It-råd. Siden giver intet link eller år."),
+            fig("7.125", "2025", "Sager afsluttet af Ombudsmanden.", "Folketingets Ombudsmand. Siden giver intet link."),
+            fig("4.647 og 2.432", "2001 og 2025", "Byrådsmedlemmer.", "Siden giver ingen særskilt kilde."),
+            fig("+10.000, +80 % og −5.900", "2007–2023", "Flere akademikere i kommunerne, og fald i samlet kommunal beskæftigelse.", "Kildelisten nævner AE / KRL uden link."),
+            fig("24 selskaber", "31. januar 2026", "Selskaber som staten ejer helt eller delvist.", "Siden giver ingen særskilt kilde."),
+            fig("2 af 14 og 4 anbefalinger", "2025 og marts 2026", "GRECO om regeringens topledelse og folketingsmedlemmer.", "GRECO. Siden giver intet link."),
+        ],
+    },
+}
+
+
+def source_html(item: dict) -> str:
+    label = item["source"]
+    if item["url"]:
+        return f'<a href="{item["url"]}" target="_blank" rel="noopener">{label}</a>'
+    return label
+
+
+def figure_box(key: str) -> str:
+    block = FIGURES[key]
+    rows = []
+    for item in block["items"]:
+        rows.append(
+            "<li>"
+            f"<strong>{item['number']}</strong>"
+            f"<span>{item['period']}. {item['definition']}</span>"
+            f"<span>Kilde: {source_html(item)}</span>"
+            "</li>"
+        )
+    items = "\n            ".join(rows)
+    return f"""
+    <section class="section update-band">
+      <div class="wrap">
+        <details class="update-box">
+          <summary>Senest opdateret og definitioner</summary>
+          <p>Senest opdateret: 31. december 2026</p>
+          <p>{block["note"]}</p>
+          <ul class="update-list">
+            {items}
+          </ul>
+          <p><a href="/metode">Metode og kilder</a></p>
+        </details>
+      </div>
+    </section>
+"""
