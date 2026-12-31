@@ -54,6 +54,20 @@
   </header>
   <main id="indhold">
 
+    <section class="listen-band" aria-label="Højtlæsning">
+      <div class="wrap">
+        <div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til siden</button>
+          <div class="listen-meter">
+            <label class="listen-seek-label" for="listen-seek-metode">Fremdrift</label>
+            <input class="listen-seek" id="listen-seek-metode" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
+          </div>
+          <audio class="listen-audio" preload="none" src="/assets/audio/metode.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
     <section class="hero page-hero">
       <div class="wrap">
         <p class="crumb"><a href="/">Synlighed Nu</a> · Metode</p>
@@ -72,7 +86,7 @@
         <h2>Opdatering</h2>
         <p>Siderne er senest opdateret 31. december 2026. Vi retter et tal, når en nyere officiel opgørelse erstatter det tal, siden bruger. Hver emneside har en boks med år og kilde for sidens nøgletal.</p>
         <h2>Fejl</h2>
-        <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:kontakt@synlighed.nu">kontakt@synlighed.nu</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig.</p>
+        <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:kontakt@synlighed.nu">kontakt@synlighed.nu</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig. Når vi eller læsere finder en fejl, retter vi den mod kilden og noterer rettelsen.</p>
       </div>
     </section>
     <section class="section section-alt">
@@ -90,6 +104,7 @@
               <tr><td><a href="https://www.statistikbanken.dk/EJ56" target="_blank" rel="noopener">Danmarks Statistik, EJ56</a></td><td>Priser på ejerboliger.</td></tr>
               <tr><td><a href="https://ens.dk/media/8794/download" target="_blank" rel="noopener">Energistyrelsen, Energistatistik 2025</a></td><td>Indenlandsk elforsyning 2025.</td></tr>
               <tr><td><a href="https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/" target="_blank" rel="noopener">Energinet, 14 elmotorveje</a></td><td>Plan for elnettet efter 2026.</td></tr>
+              <tr><td><a href="https://fm.dk/media/andhpdrs/7-finansministeriet.pdf" target="_blank" rel="noopener">Finansloven 2026</a></td><td>Bloktilskud til Grønland, 4,5 mia. kr. i 2026.</td></tr>
               <tr><td>Øvrige kilder på emnesiderne</td><td>Hvor siden kun nævner en myndighed eller organisation uden link, står det i boksen på den enkelte side.</td></tr>
             </tbody>
           </table>
@@ -139,5 +154,7 @@
       });
     })();
   </script>
+  <script src="/js/lyt.js" defer></script>
+  <script src="/js/film.js" defer></script>
 </body>
 </html>

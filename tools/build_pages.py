@@ -1778,6 +1778,7 @@ def metode() -> str:
         ("Danmarks Statistik, EJ56", "https://www.statistikbanken.dk/EJ56", "Priser på ejerboliger."),
         ("Energistyrelsen, Energistatistik 2025", "https://ens.dk/media/8794/download", "Indenlandsk elforsyning 2025."),
         ("Energinet, 14 elmotorveje", "https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/", "Plan for elnettet efter 2026."),
+        ("Finansloven 2026", "https://fm.dk/media/andhpdrs/7-finansministeriet.pdf", "Bloktilskud til Grønland, 4,5 mia. kr. i 2026."),
         ("Øvrige kilder på emnesiderne", "", "Hvor siden kun nævner en myndighed eller organisation uden link, står det i boksen på den enkelte side."),
     ]
     body_rows = []
@@ -1804,7 +1805,7 @@ def metode() -> str:
         <h2>Opdatering</h2>
         <p>Siderne er senest opdateret 31. december 2026. Vi retter et tal, når en nyere officiel opgørelse erstatter det tal, siden bruger. Hver emneside har en boks med år og kilde for sidens nøgletal.</p>
         <h2>Fejl</h2>
-        <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig.</p>
+        <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig. Når vi eller læsere finder en fejl, retter vi den mod kilden og noterer rettelsen.</p>
       </div>
     </section>
     <section class="section section-alt">
@@ -1828,6 +1829,7 @@ def metode() -> str:
         description="Metode og kilder for Synlighed Nu: officiel statistik først, løbende priser, hvordan beløb pr. dansker er regnet, og kilderne bag alle tallene.",
         canonical=f"{SITE}/metode",
         body=body,
+        audio_slug="metode",
     )
 
 

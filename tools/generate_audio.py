@@ -23,6 +23,7 @@ PAGES = (
     "folkestyre",
     "inspiration",
     "visioner",
+    "metode",
 )
 
 
