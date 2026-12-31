@@ -10,13 +10,46 @@ ENS_2025 = "https://ens.dk/media/8794/download"
 ENERGINET_GRID = "https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/"
 
 
-def fig(number, period, definition, source, url=""):
+KEFM_2026 = "https://cdn2.gopublic.dk/kefm/Media/639305196738146647/energi-og-forsyningspolitisk-redegoerelse-2026.pdf"
+GPD_2024 = "https://www.greenpowerdenmark.dk/nyheder/elnetselskaberne-fordobler-deres-investeringer-lokale-elnet"
+GPD_2025 = "https://greenpowerdenmark.dk/nyheder/elnetselskaber-lytter-til-kundernes-behov-investerer-derefter"
+ENERGINET_AR_2025 = "https://www.energinet.dk/media/2andqzbo/energinet-integreret-a-rsrapport-2025-web.pdf"
+FJERNVARME_2024 = "https://danskfjernvarme.dk/aktuelt/nyheder/2024/elektrificeringen-tager-fart-i-fjernvarmen"
+ENS_SOL = "https://ens.dk/media/8490/download"
+BIOGAS_OUTLOOK = "https://www.biogas.dk/wp-content/uploads/2025/11/Biogas-Outlook-2025-09-02.pdf"
+EUDP_OM = "https://eudp.dk/om-eudp"
+KF26 = "https://cdn2.gopublic.dk/kefm/Media/639247150642297534/KF26_Del1.pdf"
+KLIMARAAD_2026 = "https://klimaraadet.dk/da/rapport/statusrapport-2026"
+MAAL_2035 = "https://www.kefm.dk/aktuelt/nyheder/2025/dec/regeringen-fastsaetter-et-af-verdens-hoejeste-2035-klimamaal"
+CCS_2023 = "https://ens.dk/sites/ens.dk/files/aftale_om_styrkede_rammevilkaar_for_ccs_i_danmark_af_20._september_2023.pdf"
+AE_2025 = "https://www.ae.dk/analyse/2025-09-arbejdskraft-til-groen-omstilling-og-infrastruktur"
+UM_2026 = "https://um.dk/media/zombru4z/udviklingspolitiske-prioriteter-2026.pdf"
+FM_GENOPRETNING = "https://fm.dk/nyheder/nyhedsarkiv/2026/juni/danmark-gennemfoerer-genopretningsplan-som-foerste-land-i-eu/"
+FM_GROENLAND = "https://fm.dk/media/andhpdrs/7-finansministeriet.pdf"
+FM_NUUK = "https://fm.dk/nyheder/nyhedsarkiv/2025/januar/regeringen-og-naalakkersuisut-underskriver-principaftale-om-et-finansieringsbidrag-fra-den-danske-stat-til-vandkraftprojektet-ved-buksefjorden-i-groenland/"
+ENERGINET_SIKKERHED = "https://www.energinet.dk/om-nyheder/nyheder/2025/09/09/energinet-investerer-1-6-mia-kroner-i-oget-sikkerhed-pa-el-og-gasanlaeg/"
+RADAR_BORNHOLM = "https://www.ft.dk/samling/20251/almdel/kef/spm/153/svar/2200196/3132214.pdf"
+FLAADEPLAN = "https://www.fmn.dk/globalassets/fmn/dokumenter/fladeplan/-aftaletekst-delaftale-om-en-flaadeplan-under-forsvarsforliget-2024-2033-.pdf"
+BEREDSKAB = "https://www.kefm.dk/aktuelt/nyheder/2026/feb/yderligere-100-millioner-til-at-goere-beredskabet-i-energi-og-forsyningssektoren-mere-robust"
+AGORA = "https://www.agora-energiewende.de/publikationen/kosteneffizienter-ausbau-des-verteilnetzes"
+MODO_BATTERI = "https://modoenergy.com/research/en/denmark-bess-buildout-2026-co-location-grid-connections-forecast-2030"
+BYGNINGSPULJE = "https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/bygningspuljen-opsplittet-i-puljer"
+VARMEPUMPE = "https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/varmepumpepuljen"
+BOLIGJOB = "https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag"
+KASSOE = "https://eifo.dk/videnshub/verdens-stoerste-e-metanolanlaeg-i-kassoe"
+BIOGAS_ANDEL = "https://www.biogas.dk/biogas-daekker-over-40-procent-af-danmarks-gasforbrug/"
+NETTAB = "https://greenpowerdenmark.dk/nyheder/uundgaaeligt-nettab-koster-elnetselskaber-dyrt"
+RIGSREVISIONEN = "https://www.rigsrevisionen.dk/revisionssager-arkiv/2026/apr/beretning-om-energinets-udbygning-af-elnettet"
+
+
+def fig(number, period, definition, source, url="", links=None):
     return {
         "number": number,
         "period": period,
         "definition": definition,
         "source": source,
         "url": url,
+        "links": links or [],
     }
 
 
@@ -27,24 +60,60 @@ FIGURES = {
             "udgiver én samlet 20-årsopgørelse. Beløbet pr. dansker er regnet med ca. 6,0 mio. danskere."
         ),
         "items": [
-            fig("405 mia. kr.", "2006–2026", "Samlet skøn for grønne investeringer i strøm, net og varme. Ikke et årligt budget.", "Energistyrelsen, KEFM, Energinet, Green Power Denmark, Dansk Fjernvarme, Biogas Danmark, EUDP. Siden giver intet samlet link."),
-            fig("Donut: 405 mia. kr.", "2006–2026", "Summen af de seks felter i investeringscirklen: vind 105, elnet 95, fjernvarme 80, sol 42, øvrige 78 og batterier 5 mia. kr.", "Samme kilder som 405 mia. kr. Siden giver intet samlet link."),
-            fig("Ca. 67.500 kr.", "2006–2026", "405 mia. kr. fordelt på ca. 6,0 mio. danskere over 20 år.", "Beregnet af sidens 405 mia. kr. og den afrundede befolkning."),
+            fig("405 mia. kr.", "2006–2026", "Samlet skøn for grønne investeringer i strøm, net og varme. Ikke et årligt budget. Ingen myndighed udgiver én samlet 20-årsopgørelse.", "Ankre for delposterne, ikke en officiel total.", links=[
+                ("KEFM 2026", KEFM_2026),
+                ("Green Power Denmark", GPD_2024),
+                ("Energinet årsrapport 2025", ENERGINET_AR_2025),
+                ("Dansk Fjernvarme", FJERNVARME_2024),
+                ("Energistyrelsen, sol", ENS_SOL),
+                ("Biogas Danmark", BIOGAS_OUTLOOK),
+                ("EUDP", EUDP_OM),
+            ]),
+            fig("Donut: 405 mia. kr.", "2006–2026", "Summen af de seks felter i investeringscirklen: vind 105, elnet 95, fjernvarme 80, sol 42, øvrige 78 og batterier 5 mia. kr. Delposterne er skøn.", "Samme ankre som 405 mia. kr.", links=[
+                ("KEFM 2026", KEFM_2026),
+                ("Green Power Denmark", GPD_2024),
+                ("Energinet årsrapport 2025", ENERGINET_AR_2025),
+                ("Dansk Fjernvarme", FJERNVARME_2024),
+                ("Energistyrelsen, sol", ENS_SOL),
+                ("Biogas Danmark", BIOGAS_OUTLOOK),
+                ("EUDP", EUDP_OM),
+            ]),
+            fig("Ca. 67.500 kr.", "2006–2026", "405 mia. kr. fordelt på ca. 6,0 mio. danskere over 20 år. Beregnet af sidens 405 mia. kr. og den afrundede befolkning. Folketallet 1. januar 2026 er 6.025.603.", "Danmarks Statistik, FOLK1A", FOLK1A),
             fig("Ca. 270.000 kr.", "2006–2026", "Samme beløb for en familie på 4.", "Beregnet af sidens 405 mia. kr."),
             fig("Ca. 144 TWh / 143.884 GWh", "2025", "Indenlandsk elforsyning. Donuttens total.", "Energistyrelsen, Energistatistik 2025", ENS_2025),
             fig("Sol og vind 59,0 %", "2025", "Andel af den indenlandske elforsyning. Øvrige felter: nettoimport 18,6 %, andet VE 16,5 %, affald 2,4 %, kul 1,7 %, gas 1,2 %, olie 0,6 %.", "Energistyrelsen, Energistatistik 2025, figur 17", ENS_2025),
-            fig("2.636 MW havvind og 4.873 MW landvind", "Ultimo 2025", "Installeret vindkapacitet, brugt som anker for vindposten.", "KEFM, 2026. Siden giver intet link."),
-            fig("5,6 mia. kr. og ca. 13 mia. kr.", "2024 og 2025", "Distributionsselskabernes investering i 2024 og Energinets forventede investering i 2025. Anker for elnet, ikke hele 20-årsposten.", "Siden nævner distributionsselskaberne og Energinet uden link."),
-            fig("2.218 MW", "2024", "El-baseret varmeproduktion, en tredobling på fem år.", "Dansk Fjernvarme / Energistyrelsen, 2024. Siden giver intet link."),
-            fig("175.455 anlæg og 5.468 MW", "30. september 2026", "Solcelleanlæg og kapacitet.", "Energistyrelsen. Siden giver intet link."),
-            fig("Ca. 53 %, 36,6 og 78,5 mio. ton", "2024 mod 1990", "Fald i drivhusgasudledning siden 1990.", "Siden nævner tallet uden særskilt kilde i brødteksten. Kildelisten nævner KF26 og Klimarådet."),
+            fig("2.636 MW havvind og 4.873 MW landvind", "Ultimo 2025", "Installeret vindkapacitet, brugt som anker for vindposten. Beløbet 105 mia. kr. er et skøn.", "KEFM, Energi- og forsyningspolitisk redegørelse 2026", KEFM_2026),
+            fig("5,6 mia. kr. og ca. 13 mia. kr.", "2024 og 2025", "Distributionsselskabernes investering i 2024 og Energinets forventede investering i 2025. Anker for elnet, ikke hele 20-årsposten. Beløbet 95 mia. kr. er et skøn.", "Green Power Denmark og Energinet", links=[
+                ("Green Power Denmark, 5,6 mia. kr. i 2024", GPD_2024),
+                ("Energinet, integreret årsrapport 2025", ENERGINET_AR_2025),
+            ]),
+            fig("2.218 MW", "2024", "El-baseret varmeproduktion, en tredobling på fem år. Beløbet 80 mia. kr. er et skøn.", "Dansk Fjernvarme, på baggrund af tal fra Energistyrelsen", FJERNVARME_2024),
+            fig("175.455 anlæg og 5.468 MW", "30. september 2026", "Solcelleanlæg og kapacitet. Beløbet 42 mia. kr. er et skøn.", "Energistyrelsen, solcelleudbygningen pr. 3. kvartal 2026", ENS_SOL),
+            fig("12 mia. kr.", "Frem til 2024", "Biogas Danmarks opgørelse af investeringer i anlæg. Beløbet 28 mia. kr. er et skøn, der også nævner offentlig støtte.", "Biogas Danmark, Biogas Outlook 2025", BIOGAS_OUTLOOK),
+            fig("Over 1.300 projekter og 7 mia. kr.", "Siden 2007", "EUDP-støtte. Beløbet 20 mia. kr. til forskning er et skøn.", "EUDP", EUDP_OM),
+            fig("Ca. 430 MW", "2026", "Storskala batterier. Beløbet 5 mia. kr. er et skøn. Elbilbatterier er ikke talt med.", "Modo Energy", MODO_BATTERI),
+            fig("Ca. 53 %, 36,6 og 78,5 mio. ton", "2024 mod 1990", "Fald i drivhusgasudledning siden 1990.", "Klimastatus og -fremskrivning 2026", KF26),
             fig("Op mod 94 mia. kr.", "Frem mod 2036–2041", "Energinets plan for 14 elmotorveje. Ikke med i de 405 mia. kr.", "Energinet", ENERGINET_GRID),
-            fig("60 mia. kr.", "15 år fra 2034", "4 mia. kr. årligt til 2035-målet. Virkemidlerne er ikke konkret besluttet.", "Siden giver ingen særskilt kilde for beløbet."),
-            fig("Ca. 38 mia. kr.", "Ikke angivet", "CCS-puljer, driftsstøtte pr. lagret ton CO₂.", "Siden giver ingen særskilt kilde eller årstal for beløbet."),
-            fig("Ca. 8,5 mia. kr./år", "2022–2025, udsigt frem", "Lokalt elnet: fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025.", "Siden giver ingen særskilt kilde."),
-            fig("Ca. 36 mia. kr. årligt og ca. 400 mia. kr.", "2025–2035", "Skøn for grønne energiinvesteringer over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.", "COWI, AE og 3F. Siden giver intet link."),
-            fig("Ca. 12,0 mia. kr.", "2026", "Grønne bidrag uden for Danmark: ca. 6,8 mia. kr. grøn andel af EU-bidraget og 5,2 mia. kr. klimabistand. Ca. 2.000 kr. pr. dansker. Uden for de 405 mia. kr.", "Kildelisten nævner Finansloven 2026, Udenrigsministeriet og EU-Kommissionen uden link."),
-            fig("12,1 mia. kr., 4,5 mia. kr. og 95 %", "2026 og 2028–2058", "Hjemtag fra EU’s genopretningsfond, bloktilskud til Grønland og statsgaranti ved Nuuk.", "Siden giver ingen særskilt kilde for disse tre tal."),
+            fig("60 mia. kr.", "15 år fra 2034", "4 mia. kr. årligt til 2035-målet. Virkemidlerne er ikke konkret besluttet.", "Klima-, Energi- og Forsyningsministeriet", MAAL_2035),
+            fig("Ca. 38 mia. kr.", "Aftaler siden 2020, opgjort 2023", "CCS-puljer, driftsstøtte pr. lagret ton CO₂.", "Aftale om styrkede rammevilkår for CCS, 20. september 2023", CCS_2023),
+            fig("Ca. 8,5 mia. kr./år", "2022–2025, udsigt frem", "Lokalt elnet: fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025.", "Green Power Denmark", GPD_2025),
+            fig("Ca. 36 mia. kr. årligt og ca. 400 mia. kr.", "2025–2035", "Skøn for grønne energiinvesteringer over 11 år, oveni ca. 11,2 mia. kr./år i klimasikring.", "COWI for AE og 3F", AE_2025),
+            fig("Ca. 12,0 mia. kr.", "2026", "Grønne bidrag uden for Danmark: ca. 6,8 mia. kr. grøn andel af EU-bidraget og 5,2 mia. kr. klimabistand. Ca. 2.000 kr. pr. dansker. Uden for de 405 mia. kr. 6,8 mia. kr. er ikke fundet som officiel opgørelse.", "Udenrigsministeriet, klimabistand", UM_2026),
+            fig("12,1 mia. kr., 4,5 mia. kr. og 95 %", "2026 og 2028–2058", "Hjemtag fra EU’s genopretningsfond, bloktilskud til Grønland og statsgaranti ved Nuuk.", "Finansministeriet", links=[
+                ("Genopretningsfonden, 12,1 mia. kr.", FM_GENOPRETNING),
+                ("Finansloven 2026, bloktilskud", FM_GROENLAND),
+                ("Statsgaranti ved Nuuk, 95 %", FM_NUUK),
+            ]),
+            fig("1,6 mia. kr.", "September 2025", "Energinets investering i fysisk og elektronisk sikring af ca. 350 el- og gasanlæg.", "Energinet", ENERGINET_SIKKERHED),
+            fig("Ca. 1,1 mia. kr.", "30 år, oplyst februar 2026", "Afværge af radarforstyrrelser ved Energiø Bornholm.", "Klima-, Energi- og Forsyningsministeriet, svar til Folketinget", RADAR_BORNHOLM),
+            fig("Ca. 4 mia. kr.", "2025–2026", "Flådeplanens ramme, herunder specialskib og undervandsdroner til kritisk undersøisk infrastruktur.", "Forsvarsministeriet, delaftale om flådeplanen", FLAADEPLAN),
+            fig("1,2 mia. kr. og 100 mio. kr.", "2026", "Akutpakke til totalberedskab, heraf 100 mio. kr. til energisektoren.", "Klima-, Energi- og Forsyningsministeriet", BEREDSKAB),
+            fig("Ca. 27 %", "Frem mod 2045", "Agora Energiewendes beregning for det tyske distributionsnet.", "Agora Energiewende", AGORA),
+            fig("Knap 4 % og ca. 70 %", "2022 og april 2026", "Nettab i distributionsnettet, og andelen af Energinets forsinkede projekter.", "Green Power Denmark og Rigsrevisionen", links=[
+                ("Green Power Denmark, nettab", NETTAB),
+                ("Rigsrevisionen, april 2026", RIGSREVISIONEN),
+            ]),
+            fig("Over 40 %", "2025", "Biogas’ andel af det danske gasforbrug.", "Biogas Danmark, med tal fra Energinet", BIOGAS_ANDEL),
         ],
     },
     "sundhed": {
@@ -175,6 +244,13 @@ FIGURES = {
 
 
 def source_html(item: dict) -> str:
+    if item.get("links"):
+        parts = [
+            f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+            for label, url in item["links"]
+        ]
+        prefix = f'{item["source"]} ' if item["source"] else ""
+        return prefix + ", ".join(parts)
     label = item["source"]
     if item["url"]:
         return f'<a href="{item["url"]}" target="_blank" rel="noopener">{label}</a>'
