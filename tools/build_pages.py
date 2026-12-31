@@ -858,6 +858,46 @@ def donut_center(key: str, chart: dict) -> dict:
     }
 
 
+SHORT_LABELS = {
+    "Vind (havvind og landvind)": "Vind",
+    "Udbygning af elnettet": "Elnet",
+    "Fjernvarme (grøn omstilling)": "Fjernvarme",
+    "Sol (solceller, parker og tage)": "Sol",
+    "Øvrige: biogas, forskning, tilskud, PtX og jordvarme": "Øvrige",
+    "Batterier (parker og husstande)": "Batterier",
+    "Nettoimport af el": "Nettoimport",
+    "Andet vedvarende energi": "Andet VE",
+    "Affald, ikke bionedbrydeligt": "Affald",
+    "Kul og koks": "Kul",
+    "Olieprodukter": "Olie",
+    "Hospitalstjenester": "Hospitaler",
+    "Ambulant behandling": "Ambulant",
+    "Sundhedsvæsen i.a.n.": "Sundhed i.a.n.",
+    "Medicinske produkter og udstyr": "Medicin",
+    "F&U inden for sundhed": "F&U sundhed",
+    "Offentligt sundhedsvæsen": "Off. sundhed",
+    "Militært forsvar": "Militært",
+    "Militærhjælp til udlandet": "Militærhjælp",
+    "F&U inden for forsvar": "F&U forsvar",
+    "Folkeskolen og lign.": "Folkeskolen",
+    "Videregående uddannelse": "Videregående",
+    "Undervisning i.a.n.": "Undervisning",
+    "Undervisning uden for niveau": "Uden niveau",
+    "Biodiversitet og landskab": "Biodiversitet",
+    "Landbrug, skovbrug, fiskeri og jagt": "Landbrug m.v.",
+    "Miljøbeskyttelse i.a.n.": "Miljø i.a.n.",
+    "Forureningsbekæmpelse": "Forurening",
+    "Affaldshåndtering": "Affald",
+    "Spildevandshåndtering": "Spildevand",
+    "F&U inden for miljø": "F&U miljø",
+    "Udøvende og lovgivende organer, skat og finans": "Styre og skat",
+    "Generelle offentlige tjenester i.a.n.": "Tjenester i.a.n.",
+    "Økonomisk bistand til udlandet": "Bistand",
+    "Generelle tjenester": "Tjenester",
+    "F&U inden for generelle tjenester": "F&U",
+}
+
+
 def donut_html(key: str) -> str:
     chart = DONUTS[key]
     center = donut_center(key, chart)
@@ -875,11 +915,20 @@ def donut_html(key: str) -> str:
             f"<p>{segment['share']} · {segment['amount']}</p>"
             f"<p>{segment['year']}. {source_html}</p>"
         )
+        center_value = (
+            segment["share"]
+            if str(segment["amount"]).startswith("andel")
+            else segment["amount"]
+        )
+        short = SHORT_LABELS.get(segment["label"], segment["label"])
         items.append(
             "<li><button type=\"button\" "
             f"data-value=\"{segment['value']}\" data-color=\"{segment['color']}\" "
             f"data-detail=\"{escape(detail, quote=True)}\" "
             f"data-label=\"{escape(segment['label'] + ', ' + segment['share'], quote=True)}\" "
+            f"data-center-value=\"{escape(center_value, quote=True)}\" "
+            f"data-center-short=\"{escape(short, quote=True)}\" "
+            f"data-center-share=\"{escape(segment['share'], quote=True)}\" "
             f"aria-pressed=\"false\">"
             f"<span class=\"share-swatch\" style=\"background:{segment['color']}\"></span>"
             f"<span>{segment['label']}</span>"
@@ -896,14 +945,17 @@ def donut_html(key: str) -> str:
           <p>{chart['lead']}</p>
           <p class="muted">{chart['note']}</p>
         </div>
-        <div class="share-donut" data-donut data-center-detail="{escape(center['detail'], quote=True)}">
+        <div class="share-donut" data-donut data-center-detail="{escape(center['detail'], quote=True)}" data-center-label="{escape(center['label'], quote=True)}" data-center-aria="{escape(center['aria'], quote=True)}">
           <svg viewBox="0 0 42 42" role="group" aria-label="{chart['title']}">
             <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e7e1d6" stroke-width="7.2"></circle>
             <g class="share-center" tabindex="0" role="button" aria-pressed="false" aria-label="{escape(center['aria'], quote=True)}">
               <circle cx="21" cy="21" r="12.15"></circle>
-              <text x="21" y="21.35" text-anchor="middle" font-size="2.35">{escape(center['label'])}</text>
+              <text class="share-center-value" x="21" y="21.35" text-anchor="middle" font-size="2.35">{escape(center['label'])}</text>
+              <text class="share-center-short" x="21" y="21.35" text-anchor="middle" font-size="1.85"></text>
+              <text class="share-center-share" x="21" y="21.35" text-anchor="middle" font-size="1.7"></text>
             </g>
           </svg>
+          <p class="share-center-status" aria-live="polite">{escape(center['label'])}</p>
           <div class="share-readout" aria-live="polite"></div>
           <ul class="share-legend">
           {legend}
