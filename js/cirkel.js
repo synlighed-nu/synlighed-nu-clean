@@ -5,6 +5,7 @@
   var svg = root.querySelector("svg");
   var readout = root.querySelector(".share-readout");
   var buttons = Array.prototype.slice.call(root.querySelectorAll(".share-legend button"));
+  var center = root.querySelector(".share-center");
   if (!svg || !readout || !buttons.length) return;
 
   var total = buttons.reduce(function (sum, button) {
@@ -52,16 +53,39 @@
     svg.appendChild(path);
   });
 
+  if (center) svg.appendChild(center);
+
+  function clearSelection() {
+    buttons.forEach(function (item) {
+      item.setAttribute("aria-pressed", "false");
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll(".share-slice"), function (slice) {
+      slice.classList.remove("is-active");
+    });
+    if (center) {
+      center.classList.remove("is-active");
+      center.setAttribute("aria-pressed", "false");
+    }
+  }
+
   function show(index) {
     var button = buttons[index];
     if (!button) return;
-    buttons.forEach(function (item, itemIndex) {
-      item.setAttribute("aria-pressed", itemIndex === index ? "true" : "false");
-    });
+    clearSelection();
+    button.setAttribute("aria-pressed", "true");
     Array.prototype.forEach.call(svg.querySelectorAll(".share-slice"), function (slice) {
       slice.classList.toggle("is-active", slice.dataset.index === String(index));
     });
     readout.innerHTML = button.getAttribute("data-detail");
+  }
+
+  function showTotal() {
+    var detail = root.getAttribute("data-center-detail");
+    if (!center || !detail) return;
+    clearSelection();
+    center.classList.add("is-active");
+    center.setAttribute("aria-pressed", "true");
+    readout.innerHTML = detail;
   }
 
   function indexFromEvent(event) {
@@ -72,12 +96,25 @@
     return -1;
   }
 
+  function isCenterEvent(event) {
+    return Boolean(center && event.target.closest(".share-center"));
+  }
+
   root.addEventListener("click", function (event) {
+    if (isCenterEvent(event)) {
+      showTotal();
+      return;
+    }
     var index = indexFromEvent(event);
     if (index >= 0) show(index);
   });
   root.addEventListener("keydown", function (event) {
     if (event.key !== "Enter" && event.key !== " ") return;
+    if (isCenterEvent(event)) {
+      event.preventDefault();
+      showTotal();
+      return;
+    }
     var index = indexFromEvent(event);
     if (index < 0) return;
     event.preventDefault();

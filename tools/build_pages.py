@@ -637,9 +637,15 @@ def danish_int(value: int) -> str:
     return f"{value:,}".replace(",", ".")
 
 
+def danish_one_decimal(value: float) -> str:
+    return f"{value:.1f}".replace(".", ",")
+
+
 DST_OFF29 = "https://www.statistikbanken.dk/OFF29"
 ENS_STAT = "https://ens.dk/analyser-og-statistik/aarlig-energistatistik"
 ENS_PDF = "https://ens.dk/media/8794/download"
+OFF29_ALL_MIO_2025 = 1_472_839
+ENERGI_GWH_2025 = 143_884
 
 
 def cofog_segment(label: str, mio: int, total: int, color: str) -> dict:
@@ -672,7 +678,7 @@ def pct_segment(label: str, pct: str, color: str) -> dict:
 DONUTS = {
     "energi": {
         "title": "Hvor kommer strømmen fra?",
-        "lead": "Tryk på et felt i cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.",
         "note": "Andelene er Energistyrelsens offentliggjorte procenter. De summer til 100,0 %.",
         "segments": [
             pct_segment("Sol og vind", "59,0", "#1d4ed8"),
@@ -686,7 +692,7 @@ DONUTS = {
     },
     "sundhed": {
         "title": "Sådan fordeler sundhedsudgifterne sig",
-        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter til sundhedsvæsenet i 2025.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter til sundhedsvæsenet i 2025.",
         "note": "Kilden opgiver 257.796 mio. kr. i alt. Delposterne summer til 257.797 mio. kr. Andelen er regnet af totalen.",
         "segments": [
             cofog_segment("Hospitalstjenester", 172966, 257796, "#0f766e"),
@@ -699,7 +705,7 @@ DONUTS = {
     },
     "forsvar": {
         "title": "Sådan fordeler forsvarsudgifterne sig",
-        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter til forsvar i 2025.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter til forsvar i 2025.",
         "note": "Kilden opgiver 67.210 mio. kr. i alt. Delposterne summer til 67.211 mio. kr. Andelen er regnet af totalen.",
         "segments": [
             cofog_segment("Militært forsvar", 52743, 67210, "#334155"),
@@ -711,7 +717,7 @@ DONUTS = {
     },
     "fremtiden": {
         "title": "Uddannelse, familie og bolig",
-        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til undervisning, familie og børn samt bolig.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter i 2025 til undervisning, familie og børn samt bolig.",
         "note": "Cirklen summer de viste OFF29-poster til 313.777 mio. kr. Det er en anden afgrænsning end sidens samlede nøgletal.",
         "segments": [
             cofog_segment("Familie og børn", 125252, 313777, "#b45309"),
@@ -725,7 +731,7 @@ DONUTS = {
     },
     "natur": {
         "title": "Miljøbeskyttelse og landbrug",
-        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til miljøbeskyttelse og til landbrug, skovbrug, fiskeri og jagt.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter i 2025 til miljøbeskyttelse og til landbrug, skovbrug, fiskeri og jagt.",
         "note": "Miljøbeskyttelse er 13.976 mio. kr. Landbrug m.v. er 7.142 mio. kr. Delposterne under miljø summer til 13.975 mio. kr.",
         "segments": [
             cofog_segment("Biodiversitet og landskab", 7953, 21118, "#047857"),
@@ -739,7 +745,7 @@ DONUTS = {
     },
     "folkestyre": {
         "title": "Sådan fordeler de generelle offentlige tjenester sig",
-        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til generelle offentlige tjenester.",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter i 2025 til generelle offentlige tjenester.",
         "note": "Totalen er 178.787 mio. kr. Overførsler af generel art er 0 mio. kr. i 2025 og er ikke tegnet som et felt.",
         "segments": [
             cofog_segment("Udøvende og lovgivende organer, skat og finans", 52367, 178787, "#0e7490"),
@@ -754,8 +760,41 @@ DONUTS = {
 }
 
 
+def donut_center(key: str, chart: dict) -> dict:
+    if key == "energi":
+        twh = round(ENERGI_GWH_2025 / 1000)
+        label = f"ca. {twh} TWh"
+        detail = (
+            "<strong>Indenlandsk elforsyning</strong>"
+            f"<p>{label} · {danish_int(ENERGI_GWH_2025)} GWh</p>"
+            f'<p>2025. Kilde: <a href="{ENS_PDF}" target="_blank" rel="noopener">'
+            "Energistyrelsen, Energistatistik 2025</a></p>"
+        )
+        return {
+            "label": label,
+            "detail": detail,
+            "aria": f"Vis totalen, indenlandsk elforsyning 2025, {label}",
+        }
+
+    total_mio = sum(int(segment["value"]) for segment in chart["segments"])
+    label = f"{danish_one_decimal(total_mio / 1000)} mia. kr."
+    share = danish_one_decimal(total_mio / OFF29_ALL_MIO_2025 * 100)
+    detail = (
+        f"<strong>{label}</strong>"
+        f"<p>{share} % af alle offentlige udgifter</p>"
+        f'<p>2025. Kilde: <a href="{DST_OFF29}" target="_blank" rel="noopener">'
+        "Danmarks Statistik, OFF29</a></p>"
+    )
+    return {
+        "label": label,
+        "detail": detail,
+        "aria": f"Vis totalen, {label}, {share} % af alle offentlige udgifter",
+    }
+
+
 def donut_html(key: str) -> str:
     chart = DONUTS[key]
+    center = donut_center(key, chart)
     items = []
     for segment in chart["segments"]:
         detail = (
@@ -784,9 +823,13 @@ def donut_html(key: str) -> str:
           <p>{chart['lead']}</p>
           <p class="muted">{chart['note']}</p>
         </div>
-        <div class="share-donut" data-donut>
-          <svg viewBox="0 0 42 42" role="img" aria-label="{chart['title']}">
+        <div class="share-donut" data-donut data-center-detail="{escape(center['detail'], quote=True)}">
+          <svg viewBox="0 0 42 42" role="group" aria-label="{chart['title']}">
             <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e7e1d6" stroke-width="7.2"></circle>
+            <g class="share-center" tabindex="0" role="button" aria-pressed="false" aria-label="{escape(center['aria'], quote=True)}">
+              <circle cx="21" cy="21" r="12.15"></circle>
+              <text x="21" y="21.35" text-anchor="middle" font-size="2.35">{escape(center['label'])}</text>
+            </g>
           </svg>
           <div class="share-readout" aria-live="polite"></div>
           <ul class="share-legend">
