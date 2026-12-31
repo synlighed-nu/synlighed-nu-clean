@@ -2,6 +2,7 @@
 """Generate the static Synlighed Nu pages with a shared header and footer."""
 
 import json
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +82,11 @@ def layout(
     extra_script = f'\n  <script src="{page_script}" defer></script>' if page_script else ""
     listen_script = '\n  <script src="/js/lyt.js" defer></script>' if audio_slug else ""
     film_script = '\n  <script src="/js/film.js" defer></script>' if audio_slug else ""
+    donut_script = (
+        '\n  <script src="/js/cirkel.js" defer></script>'
+        if current in {"energi", "sundhed", "forsvar", "fremtiden", "natur", "folkestyre"}
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="da">
 <head>
@@ -163,7 +169,7 @@ def layout(
         if (event.target.closest("a")) toggle.checked = false;
       }});
     }})();
-  </script>{listen_script}{film_script}{extra_script}
+  </script>{listen_script}{film_script}{donut_script}{extra_script}
 </body>
 </html>
 """
@@ -627,6 +633,171 @@ def home() -> str:
     )
 
 
+def danish_int(value: int) -> str:
+    return f"{value:,}".replace(",", ".")
+
+
+DST_OFF29 = "https://www.statistikbanken.dk/OFF29"
+ENS_STAT = "https://ens.dk/analyser-og-statistik/aarlig-energistatistik"
+ENS_PDF = "https://ens.dk/media/8794/download"
+
+
+def cofog_segment(label: str, mio: int, total: int, color: str) -> dict:
+    share = f"{mio / total * 100:.1f}".replace(".", ",") + " %"
+    return {
+        "label": label,
+        "value": mio,
+        "share": share,
+        "amount": f"{danish_int(mio)} mio. kr.",
+        "year": "2025",
+        "source": DST_OFF29,
+        "source_label": "Danmarks Statistik, OFF29",
+        "color": color,
+    }
+
+
+def pct_segment(label: str, pct: str, color: str) -> dict:
+    return {
+        "label": label,
+        "value": float(pct.replace(",", ".")),
+        "share": pct + " %",
+        "amount": "andel af indenlandsk elforsyning",
+        "year": "2025",
+        "source": ENS_PDF,
+        "source_label": "Energistyrelsen, Energistatistik 2025, figur 17",
+        "color": color,
+    }
+
+
+DONUTS = {
+    "energi": {
+        "title": "Hvor kommer strømmen fra?",
+        "lead": "Tryk på et felt i cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.",
+        "note": "Andelene er Energistyrelsens offentliggjorte procenter. De summer til 100,0 %.",
+        "segments": [
+            pct_segment("Sol og vind", "59,0", "#1d4ed8"),
+            pct_segment("Nettoimport af el", "18,6", "#3b82f6"),
+            pct_segment("Andet vedvarende energi", "16,5", "#0f766e"),
+            pct_segment("Affald, ikke bionedbrydeligt", "2,4", "#b45309"),
+            pct_segment("Kul og koks", "1,7", "#334155"),
+            pct_segment("Naturgas", "1,2", "#e07a6a"),
+            pct_segment("Olieprodukter", "0,6", "#64748b"),
+        ],
+    },
+    "sundhed": {
+        "title": "Sådan fordeler sundhedsudgifterne sig",
+        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter til sundhedsvæsenet i 2025.",
+        "note": "Kilden opgiver 257.796 mio. kr. i alt. Delposterne summer til 257.797 mio. kr. Andelen er regnet af totalen.",
+        "segments": [
+            cofog_segment("Hospitalstjenester", 172966, 257796, "#0f766e"),
+            cofog_segment("Ambulant behandling", 44650, 257796, "#14b8a6"),
+            cofog_segment("Sundhedsvæsen i.a.n.", 15947, 257796, "#115e59"),
+            cofog_segment("Medicinske produkter og udstyr", 14953, 257796, "#0e7490"),
+            cofog_segment("F&U inden for sundhed", 5072, 257796, "#5c6b7e"),
+            cofog_segment("Offentligt sundhedsvæsen", 4209, 257796, "#334155"),
+        ],
+    },
+    "forsvar": {
+        "title": "Sådan fordeler forsvarsudgifterne sig",
+        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter til forsvar i 2025.",
+        "note": "Kilden opgiver 67.210 mio. kr. i alt. Delposterne summer til 67.211 mio. kr. Andelen er regnet af totalen.",
+        "segments": [
+            cofog_segment("Militært forsvar", 52743, 67210, "#334155"),
+            cofog_segment("Militærhjælp til udlandet", 12478, 67210, "#64748b"),
+            cofog_segment("Civilforsvar", 1356, 67210, "#0f766e"),
+            cofog_segment("Forsvar i.a.n.", 623, 67210, "#94a3b8"),
+            cofog_segment("F&U inden for forsvar", 11, 67210, "#b45309"),
+        ],
+    },
+    "fremtiden": {
+        "title": "Uddannelse, familie og bolig",
+        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til undervisning, familie og børn samt bolig.",
+        "note": "Cirklen summer de viste OFF29-poster til 313.777 mio. kr. Det er en anden afgrænsning end sidens samlede nøgletal.",
+        "segments": [
+            cofog_segment("Familie og børn", 125252, 313777, "#b45309"),
+            cofog_segment("Folkeskolen og lign.", 77425, 313777, "#d97706"),
+            cofog_segment("Videregående uddannelse", 44338, 313777, "#92400e"),
+            cofog_segment("Ungdomsuddannelser", 40318, 313777, "#c2410c"),
+            cofog_segment("Bolig", 17558, 313777, "#0f766e"),
+            cofog_segment("Undervisning i.a.n.", 5895, 313777, "#5c6b7e"),
+            cofog_segment("Undervisning uden for niveau", 2991, 313777, "#334155"),
+        ],
+    },
+    "natur": {
+        "title": "Miljøbeskyttelse og landbrug",
+        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til miljøbeskyttelse og til landbrug, skovbrug, fiskeri og jagt.",
+        "note": "Miljøbeskyttelse er 13.976 mio. kr. Landbrug m.v. er 7.142 mio. kr. Delposterne under miljø summer til 13.975 mio. kr.",
+        "segments": [
+            cofog_segment("Biodiversitet og landskab", 7953, 21118, "#047857"),
+            cofog_segment("Landbrug, skovbrug, fiskeri og jagt", 7142, 21118, "#65a30d"),
+            cofog_segment("Miljøbeskyttelse i.a.n.", 3741, 21118, "#0f766e"),
+            cofog_segment("Forureningsbekæmpelse", 769, 21118, "#b45309"),
+            cofog_segment("Affaldshåndtering", 519, 21118, "#334155"),
+            cofog_segment("Spildevandshåndtering", 518, 21118, "#0e7490"),
+            cofog_segment("F&U inden for miljø", 475, 21118, "#5c6b7e"),
+        ],
+    },
+    "folkestyre": {
+        "title": "Sådan fordeler de generelle offentlige tjenester sig",
+        "lead": "Tryk på et felt i cirklen. Tallene er offentlige udgifter i 2025 til generelle offentlige tjenester.",
+        "note": "Totalen er 178.787 mio. kr. Overførsler af generel art er 0 mio. kr. i 2025 og er ikke tegnet som et felt.",
+        "segments": [
+            cofog_segment("Udøvende og lovgivende organer, skat og finans", 52367, 178787, "#0e7490"),
+            cofog_segment("Grundforskning", 39994, 178787, "#155e75"),
+            cofog_segment("Generelle offentlige tjenester i.a.n.", 28600, 178787, "#0f766e"),
+            cofog_segment("Offentlig gæld", 24992, 178787, "#334155"),
+            cofog_segment("Økonomisk bistand til udlandet", 22375, 178787, "#1d4ed8"),
+            cofog_segment("Generelle tjenester", 10026, 178787, "#5c6b7e"),
+            cofog_segment("F&U inden for generelle tjenester", 433, 178787, "#b45309"),
+        ],
+    },
+}
+
+
+def donut_html(key: str) -> str:
+    chart = DONUTS[key]
+    items = []
+    for segment in chart["segments"]:
+        detail = (
+            f"<strong>{segment['label']}</strong>"
+            f"<p>{segment['share']} · {segment['amount']}</p>"
+            f"<p>{segment['year']}. Kilde: <a href=\"{segment['source']}\" target=\"_blank\" rel=\"noopener\">{segment['source_label']}</a></p>"
+        )
+        items.append(
+            "<li><button type=\"button\" "
+            f"data-value=\"{segment['value']}\" data-color=\"{segment['color']}\" "
+            f"data-detail=\"{escape(detail, quote=True)}\" "
+            f"data-label=\"{escape(segment['label'] + ', ' + segment['share'], quote=True)}\" "
+            f"aria-pressed=\"false\">"
+            f"<span class=\"share-swatch\" style=\"background:{segment['color']}\"></span>"
+            f"<span>{segment['label']}</span>"
+            f"<span>{segment['share']}</span>"
+            "</button></li>"
+        )
+    legend = "\n          ".join(items)
+    return f"""
+    <section class="section share-band" aria-labelledby="andel-{key}">
+      <div class="wrap share-layout">
+        <div>
+          <p class="kicker">Andele</p>
+          <h2 id="andel-{key}">{chart['title']}</h2>
+          <p>{chart['lead']}</p>
+          <p class="muted">{chart['note']}</p>
+        </div>
+        <div class="share-donut" data-donut>
+          <svg viewBox="0 0 42 42" role="img" aria-label="{chart['title']}">
+            <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e7e1d6" stroke-width="7.2"></circle>
+          </svg>
+          <div class="share-readout" aria-live="polite"></div>
+          <ul class="share-legend">
+          {legend}
+          </ul>
+        </div>
+      </div>
+    </section>
+"""
+
+
 def circle_page(
     *,
     key: str,
@@ -647,6 +818,7 @@ def circle_page(
         <p class="lede">{lead}</p>
       </div>
     </section>
+    {donut_html(key)}
     {film_html(film, "Se filmen", f"Film om {kicker}")}
     {content}
     <section class="section section-alt">
