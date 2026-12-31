@@ -675,7 +675,46 @@ def pct_segment(label: str, pct: str, color: str) -> dict:
     }
 
 
+ENERGI_INVEST_KILDER = (
+    "Energistyrelsen, KEFM, Energinet, Green Power Denmark, "
+    "Dansk Fjernvarme, Biogas Danmark, EUDP"
+)
+
+
+def kroner_segment(label: str, mia: int, total: int, color: str, source_label: str) -> dict:
+    share = danish_one_decimal(mia / total * 100) + " %"
+    return {
+        "label": label,
+        "value": mia,
+        "share": share,
+        "amount": f"{mia} mia. kr.",
+        "year": "2006–2026",
+        "source": "",
+        "source_label": source_label,
+        "color": color,
+    }
+
+
 DONUTS = {
+    "energi-investering": {
+        "title": "Danmarks grønne investeringer 2006-2026",
+        "lead": "Tryk på et felt eller på midten af cirklen. Tallene er det samlede skøn for grønne investeringer i 2006–2026.",
+        "note": "Delposterne summer til 405 mia. kr. Andelene er regnet af den sum.",
+        "segments": [
+            kroner_segment("Vind (havvind og landvind)", 105, 405, "#1d4ed8", "KEFM, 2026"),
+            kroner_segment("Udbygning af elnettet", 95, 405, "#0e7490", "Energinet"),
+            kroner_segment("Fjernvarme (grøn omstilling)", 80, 405, "#b45309", "Dansk Fjernvarme / Energistyrelsen, 2024"),
+            kroner_segment("Sol (solceller, parker og tage)", 42, 405, "#d97706", "Energistyrelsen"),
+            kroner_segment(
+                "Øvrige: biogas, forskning, tilskud, PtX og jordvarme",
+                78,
+                405,
+                "#0f766e",
+                "Biogas Danmark, EUDP, Energistyrelsen",
+            ),
+            kroner_segment("Batterier (parker og husstande)", 5, 405, "#334155", ENERGI_INVEST_KILDER),
+        ],
+    },
     "energi": {
         "title": "Hvor kommer strømmen fra?",
         "lead": "Tryk på et felt eller på midten af cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.",
@@ -761,6 +800,33 @@ DONUTS = {
 
 
 def donut_center(key: str, chart: dict) -> dict:
+    if key == "energi-investering":
+        total = sum(int(segment["value"]) for segment in chart["segments"])
+        central = sum(
+            int(segment["value"])
+            for segment in chart["segments"]
+            if segment["label"] in {
+                "Vind (havvind og landvind)",
+                "Udbygning af elnettet",
+                "Fjernvarme (grøn omstilling)",
+            }
+        )
+        label = f"{total} mia. kr."
+        per_person = danish_int(round(total * 1_000_000_000 / 6_000_000))
+        share = danish_one_decimal(central / total * 100)
+        detail = (
+            f"<strong>{label}</strong>"
+            f"<p>{label} samlet 2006-2026</p>"
+            f"<p>ca. {per_person} kr. pr. dansker</p>"
+            f"<p>{share} % ({central} mia. kr.) går til store centrale anlæg og net: vind, elnet og fjernvarme</p>"
+            f"<p>Kilder: {ENERGI_INVEST_KILDER}</p>"
+        )
+        return {
+            "label": label,
+            "detail": detail,
+            "aria": f"Vis totalen, {label} samlet 2006-2026",
+        }
+
     if key == "energi":
         twh = round(ENERGI_GWH_2025 / 1000)
         label = f"ca. {twh} TWh"
@@ -797,10 +863,17 @@ def donut_html(key: str) -> str:
     center = donut_center(key, chart)
     items = []
     for segment in chart["segments"]:
+        if segment["source"]:
+            source_html = (
+                f"Kilde: <a href=\"{segment['source']}\" target=\"_blank\" rel=\"noopener\">"
+                f"{segment['source_label']}</a>"
+            )
+        else:
+            source_html = f"Kilder: {segment['source_label']}"
         detail = (
             f"<strong>{segment['label']}</strong>"
             f"<p>{segment['share']} · {segment['amount']}</p>"
-            f"<p>{segment['year']}. Kilde: <a href=\"{segment['source']}\" target=\"_blank\" rel=\"noopener\">{segment['source_label']}</a></p>"
+            f"<p>{segment['year']}. {source_html}</p>"
         )
         items.append(
             "<li><button type=\"button\" "
@@ -852,7 +925,9 @@ def circle_page(
     film: str,
     content: str,
     page_script: str = "",
+    donut_key: str = "",
 ) -> str:
+    top_donut = donut_html(donut_key or key)
     body = f"""
     <section class="hero page-hero">
       <div class="wrap">
@@ -861,7 +936,7 @@ def circle_page(
         <p class="lede">{lead}</p>
       </div>
     </section>
-    {donut_html(key)}
+    {top_donut}
     {film_html(film, "Se filmen", f"Film om {kicker}")}
     {content}
     <section class="section section-alt">
@@ -889,7 +964,7 @@ def circle_page(
 
 def energi() -> str:
     compare = (ROOT / "tools" / "energi_sammenlign.html").read_text(encoding="utf-8")
-    content = compare + """
+    content = donut_html("energi") + compare + """
     <section class="section">
       <div class="wrap">
         <h2>Hvad betyder 405 mia. kr. for dig?</h2>
@@ -1027,6 +1102,7 @@ def energi() -> str:
         film="synlighednu-energicirklen-16x9",
         content=content,
         page_script="/js/energi.js",
+        donut_key="energi-investering",
     )
 
 
