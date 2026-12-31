@@ -811,6 +811,14 @@ tr:last-child td {
   font-size: 0.95rem;
 }
 
+.sources p {
+  margin: 0.6rem 0 0;
+}
+
+.sources p a {
+  font-weight: 650;
+}
+
 .guess,
 .frame-grid,
 .solutions-wrap,
