@@ -1211,12 +1211,7 @@ def energi() -> str:
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>""" + ENERGI_INVEST_KILDER + """</li>
-          <li><a href="https://cdn2.gopublic.dk/kefm/Media/639247150642297534/KF26_Del1.pdf" rel="noopener noreferrer">Klimastatus og -fremskrivning 2026 (KF26)</a> og <a href="https://klimaraadet.dk/da/rapport/statusrapport-2026" rel="noopener noreferrer">Klimarådets Statusrapport 2026</a></li>
-          <li><a href="https://fm.dk/media/andhpdrs/7-finansministeriet.pdf" rel="noopener noreferrer">Finansloven 2026</a>, <a href="https://um.dk/media/zombru4z/udviklingspolitiske-prioriteter-2026.pdf" rel="noopener noreferrer">Udenrigsministeriet</a>, <a href="https://www.ae.dk/analyse/2025-09-arbejdskraft-til-groen-omstilling-og-infrastruktur" rel="noopener noreferrer">COWI / AE / 3F</a></li>
-          <li><a href="https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/" rel="noopener noreferrer">Energinet: 14 store projekter skal styrke Danmarks elmotorveje</a></li>
-        </ul>
+        <p>Tallene bygger bl.a. på Energistyrelsen, Energinet og Finansloven. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1310,11 +1305,7 @@ def sundhed() -> str:
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>Danmarks Statistik (SHA1, FOLK1A, FRDK126)</li>
-          <li>Rigsrevisionen, Sundhedsstrukturkommissionen (2024), CEPOS (2026)</li>
-          <li>Sundhedsstyrelsen / SIF, Lægemiddelstyrelsen, Nationalt Videnscenter for Hovedpine</li>
-        </ul>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Rigsrevisionen og Sundhedsstyrelsen. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1406,11 +1397,7 @@ def forsvar() -> str:
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>Danmarks Statistik (OFF25, OFF29, FOLK1A, OBESK1)</li>
-          <li>Forsvarsministeriet, Finansministeriet (FL 2026), Ministeriet for Samfundssikkerhed og Beredskab</li>
-          <li>Rigsrevisionen (2025–2026), Veterancentret (2026), Krigsudredningen (2019)</li>
-        </ul>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Forsvarsministeriet og Finansministeriet. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1536,15 +1523,7 @@ def fremtiden() -> str:
     <section class="section">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>Danmarks Statistik (OFF29, FOLK1A, EJ56, FOD11)</li>
-          <li><a href="https://www.statistikbanken.dk/FERT1" rel="noopener noreferrer">Danmarks Statistik FERT1</a></li>
-          <li><a href="https://www.statistikbanken.dk/HISB3" rel="noopener noreferrer">Danmarks Statistik HISB3</a></li>
-          <li><a href="https://fred.stlouisfed.org/series/SPDYNTFRTINDNK" rel="noopener noreferrer">World Bank fertility data via FRED</a></li>
-          <li>Børne- og Undervisningsministeriet, TALIS (dec. 2025), STIL</li>
-          <li>Arbejderbevægelsens Erhvervsråd, Københavns Kommune, Danmarks Nationalbank</li>
-          <li>Skatteudvalget, Økonomistyrelsen, Trivselskommissionen</li>
-        </ul>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Børne- og Undervisningsministeriet og Danmarks Nationalbank. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1636,11 +1615,7 @@ def natur() -> str:
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>Danmarks Statistik (OFF29, FOLK1A, NYT nr. 194)</li>
-          <li>GEUS boringskontrol, DCE – Aarhus Universitet, DANVA Vand i tal 2026</li>
-          <li>Miljøministeriet, Ministeriet for Natur og Dyrevelfærd, SGAV, Danske Regioner</li>
-        </ul>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, GEUS og DANVA. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1748,11 +1723,7 @@ def folkestyre() -> str:
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <ul class="list-clean">
-          <li>Danmarks Statistik (OFF29, OFF3, OBESK1, FOLK1A)</li>
-          <li>Rigsrevisionen, Statens It-råd, Ankestyrelsen, Folketingets Ombudsmand</li>
-          <li>Finansministeriet, KL, VIVE, AE / KRL, GRECO, EU-Kommissionen</li>
-        </ul>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Ankestyrelsen og Rigsrevisionen. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1779,7 +1750,28 @@ def metode() -> str:
         ("Energistyrelsen, Energistatistik 2025", "https://ens.dk/media/8794/download", "Indenlandsk elforsyning 2025."),
         ("Energinet, 14 elmotorveje", "https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/", "Plan for elnettet efter 2026."),
         ("Finansloven 2026", "https://fm.dk/media/andhpdrs/7-finansministeriet.pdf", "Bloktilskud til Grønland, 4,5 mia. kr. i 2026."),
-        ("Øvrige kilder på emnesiderne", "", "Hvor siden kun nævner en myndighed eller organisation uden link, står det i boksen på den enkelte side."),
+        ("Klimarådet, Statusrapport 2026", "https://klimaraadet.dk/da/rapport/statusrapport-2026", "Vurdering af klimamålene. Nævnt på energisiden."),
+        ("CEPOS", "", "Nævnt på sundhedssiden."),
+        ("Sundhedsstyrelsen / SIF", "", "Nævnt på sundhedssiden."),
+        ("Lægemiddelstyrelsen", "", "Nævnt på sundhedssiden."),
+        ("Danmarks Statistik, OFF25", "", "Nævnt på forsvarssiden."),
+        ("Rigsrevisionen", "", "Nævnt på forsvars- og folkestyresiden."),
+        ("Krigsudredningen", "", "Nævnt på forsvarssiden, 2019."),
+        ("World Bank fertility data via FRED", "https://fred.stlouisfed.org/series/SPDYNTFRTINDNK", "Fertilitet. Nævnt på fremtidssiden."),
+        ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
+        ("TALIS", "", "Nævnt på fremtidssiden, december 2025."),
+        ("STIL", "", "Nævnt på fremtidssiden."),
+        ("Arbejderbevægelsens Erhvervsråd", "", "Nævnt på fremtidssiden."),
+        ("Københavns Kommune", "", "Nævnt på fremtidssiden."),
+        ("Danmarks Nationalbank", "", "Nævnt på fremtidssiden."),
+        ("Trivselskommissionen", "", "Nævnt på fremtidssiden."),
+        ("Danmarks Statistik, NYT nr. 194", "", "Nævnt på natursiden."),
+        ("SGAV", "", "Nævnt på natursiden."),
+        ("Finansministeriet", "", "Nævnt på folkestyresiden."),
+        ("KL", "", "Nævnt på folkestyresiden."),
+        ("VIVE", "", "Nævnt på folkestyresiden."),
+        ("EU-Kommissionen", "", "Nævnt på folkestyresiden."),
+        ("Øvrige kilder på emnesiderne", "", "År og kilde for sidens nøgletal står i boksen Senest opdateret og definitioner."),
     ]
     body_rows = []
     for name, url, use in rows:
@@ -1819,7 +1811,7 @@ def metode() -> str:
             </tbody>
           </table>
         </div>
-        <p>Den fulde liste for hver emneside står nederst på siden og i boksen Senest opdateret og definitioner.</p>
+        <p>Hver emneside nævner de vigtigste kilder. År og kilde for nøgletal står i boksen Senest opdateret og definitioner.</p>
       </div>
     </section>
 """
