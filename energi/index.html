@@ -99,12 +99,16 @@
         <div>
           <p class="kicker">Andele</p>
           <h2 id="andel-energi">Hvor kommer strømmen fra?</h2>
-          <p>Tryk på et felt i cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.</p>
+          <p>Tryk på et felt eller på midten af cirklen. Figuren viser, hvordan den indenlandske elforsyning fordelte sig i 2025.</p>
           <p class="muted">Andelene er Energistyrelsens offentliggjorte procenter. De summer til 100,0 %.</p>
         </div>
-        <div class="share-donut" data-donut>
-          <svg viewBox="0 0 42 42" role="img" aria-label="Hvor kommer strømmen fra?">
+        <div class="share-donut" data-donut data-center-detail="&lt;strong&gt;Indenlandsk elforsyning&lt;/strong&gt;&lt;p&gt;ca. 144 TWh · 143.884 GWh&lt;/p&gt;&lt;p&gt;2025. Kilde: &lt;a href=&quot;https://ens.dk/media/8794/download&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Energistyrelsen, Energistatistik 2025&lt;/a&gt;&lt;/p&gt;">
+          <svg viewBox="0 0 42 42" role="group" aria-label="Hvor kommer strømmen fra?">
             <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e7e1d6" stroke-width="7.2"></circle>
+            <g class="share-center" tabindex="0" role="button" aria-pressed="false" aria-label="Vis totalen, indenlandsk elforsyning 2025, ca. 144 TWh">
+              <circle cx="21" cy="21" r="12.15"></circle>
+              <text x="21" y="21.35" text-anchor="middle" font-size="2.35">ca. 144 TWh</text>
+            </g>
           </svg>
           <div class="share-readout" aria-live="polite"></div>
           <ul class="share-legend">

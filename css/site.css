@@ -1395,13 +1395,39 @@ tr:last-child td {
   stroke-width: 8.4;
 }
 
+.share-slice:focus,
+.share-center:focus {
+  outline: none;
+}
+
 .share-slice:focus-visible {
   outline: none;
   stroke-width: 8.6;
 }
 
+.share-center {
+  cursor: pointer;
+}
+
+.share-center circle {
+  fill: var(--paper);
+}
+
+.share-center text {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.share-center.is-active circle,
+.share-center:focus-visible circle {
+  stroke: var(--navy);
+  stroke-width: 0.45;
+}
+
 .share-readout {
-  min-height: 6.2rem;
+  min-height: 7.1rem;
   width: min(100%, 28rem);
   padding: 0.9rem 1rem;
   background: #fff;
