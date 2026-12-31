@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static Synlighed Nu pages with a shared header and footer."""
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,28 +169,122 @@ def layout(
 """
 
 
-HOME_LD = """  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Synlighed Nu",
-      "url": "https://www.synlighed.nu",
-      "logo": "https://www.synlighed.nu/assets/logo/synlighednu-eye-800.png",
-      "email": "kontakt@synlighed.nu",
-      "description": "Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
-      "sameAs": [
-        "https://x.com/SynlighedNu",
-        "https://www.youtube.com/@SynlighedNu",
-        "https://www.instagram.com/synlighednu/"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Synlighed Nu",
-      "url": "https://www.synlighed.nu"
+def video_object(
+    *,
+    video_id: str,
+    name: str,
+    description: str,
+    upload_date: str,
+    duration: str,
+) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": name,
+        "description": description,
+        "thumbnailUrl": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        "uploadDate": upload_date,
+        "duration": duration,
+        "embedUrl": f"https://www.youtube.com/embed/{video_id}",
+        "contentUrl": f"https://www.youtube.com/watch?v={video_id}",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Synlighed Nu",
+            "url": SITE,
+        },
     }
-  ]"""
+
+
+VIDEOS = {
+    "synlighednu-pindsvin-16x9": video_object(
+        video_id="ENbpjJuvII4",
+        name="Hvad hvis målet var borgeren? | Synlighed Nu",
+        description="Et lille pindsvin går i ring i mørket og bruger masser af kræfter. Når nogen tænder lyset, kan det se stien. Det, der mangler, er et synligt mål.",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT32S",
+    ),
+    "synlighednu-industrimoenstret-16x9": video_object(
+        video_id="qMS4h-185Pg",
+        name="Mønstret på 40 sekunder | Synlighed Nu",
+        description="Mange af vores systemer blev bygget til industrisamfundets opgaver og har aldrig fået et nyt mål. Se mønstret på 40 sekunder.",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT48S",
+    ),
+    "synlighednu-energicirklen-16x9": video_object(
+        video_id="pJmomewhEac",
+        name="Energicirklen: energi og grønne investeringer | Synlighed Nu",
+        description="Hvor går de offentlige milliarder til energi og grøn omstilling hen, og findes der en hurtigere, bedre og billigere vej med lokal energi?",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT53S",
+    ),
+    "synlighednu-sundhedscirklen-16x9": video_object(
+        video_id="UcNrn5vBgbQ",
+        name="Sundhedscirklen: sundhed og forebyggelse | Synlighed Nu",
+        description="Hvad hvis målet i sundhedsvæsenet var borgerens sundhed og ikke kun behandlingen?",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT51S",
+    ),
+    "synlighednu-forsvarscirklen-16x9": video_object(
+        video_id="Xb6ZhcRXbCE",
+        name="Forsvarscirklen: forsvar og beredskab | Synlighed Nu",
+        description="Forsvar og beredskab i den teknologiske tidsalder: hvad giver mest tryghed for pengene?",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT56S",
+    ),
+    "synlighednu-fremtidscirklen-16x9": video_object(
+        video_id="DlgNVQ8yKDg",
+        name="Fremtidscirklen: børn, unge, uddannelse og bolig | Synlighed Nu",
+        description="Hvad skal der ligge i penalhuset, når vi giver samfundet videre til de næste generationer? Børn, unge, uddannelse og bolig.",
+        upload_date="2026-12-30T12:08:18+00:00",
+        duration="PT1M16S",
+    ),
+    "synlighednu-naturcirklen-16x9": video_object(
+        video_id="-CZLD5H94vs",
+        name="Naturcirklen: natur, landbrug og grundvand | Synlighed Nu",
+        description="Rent drikkevand, natur og landbrug: hvordan beskytter vi grundvandet for de næste generationer?",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT56S",
+    ),
+    "synlighednu-folkestyrecirklen-16x9": video_object(
+        video_id="PJzwqRUAgD4",
+        name="Folkestyrecirklen: kommuner og forvaltning | Synlighed Nu",
+        description="Kommuner og forvaltning: hvordan bliver det lettere for borgerne at se, forstå og være med?",
+        upload_date="2026-12-30T11:20:01+00:00",
+        duration="PT1M12S",
+    ),
+}
+
+
+def dumps_ld(data: object) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+HOME_LD = dumps_ld(
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Synlighed Nu",
+            "url": "https://www.synlighed.nu",
+            "logo": "https://www.synlighed.nu/assets/logo/synlighednu-eye-800.png",
+            "email": "kontakt@synlighed.nu",
+            "description": "Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
+            "sameAs": [
+                "https://x.com/SynlighedNu",
+                "https://www.youtube.com/@SynlighedNu",
+                "https://www.instagram.com/synlighednu/",
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Synlighed Nu",
+            "url": "https://www.synlighed.nu",
+        },
+        VIDEOS["synlighednu-pindsvin-16x9"],
+        VIDEOS["synlighednu-industrimoenstret-16x9"],
+    ]
+)
 
 
 AUDIO_SLUG = {
@@ -523,8 +618,8 @@ def home() -> str:
 """
     return layout(
         current="home",
-        title="Synlighed Nu – Hurtigere. Bedre. Billigere.",
-        description="Synlighed Nu (SynlighedNu) er en uafhængig borgerbevægelse. Vi gør offentlige tal synlige og spørger: Hvad hvis målet var borgeren? Hurtigere. Bedre. Billigere.",
+        title="Hvad hvis målet var borgeren? | Synlighed Nu",
+        description="Synlighed Nu samler offentlige tal pr. borger om energi, sundhed, forsvar, fremtid, natur og folkestyre. Hvad hvis målet var borgeren? Uden partifarve.",
         canonical=f"{SITE}/",
         body=body,
         json_ld=HOME_LD,
@@ -571,6 +666,7 @@ def circle_page(
         description=description,
         canonical=f"{SITE}/{key}",
         body=body,
+        json_ld=dumps_ld(VIDEOS[film]),
         page_script=page_script,
         audio_slug=AUDIO_SLUG[key],
     )
@@ -708,8 +804,8 @@ def energi() -> str:
 """
     return circle_page(
         key="energi",
-        title="Synlighed Nu · Energi og grønne investeringer",
-        description="Synlighed Nu om Danmarks grønne energiinvesteringer 2006–2026: 405 mia. kr., klimamål og den skjulte sikringsregning. SynlighedNu spørger, hvad målet er for borgeren.",
+        title="Elpris, elafgift, solceller og elnet | Synlighed Nu",
+        description="Elpris, elafgift, solceller og elnet: se hvad Danmarks grønne energiinvesteringer koster pr. borger, og hvad målet er for den, der betaler regningen.",
         kicker="Energi",
         h1="Synlighed Nu · Energi",
         lead="405 mia. kr. i grønne investeringer over 20 år. Hvad hvis vi lærte af de første 20 år, før de næste hundreder af milliarder bindes?",
@@ -805,8 +901,8 @@ def sundhed() -> str:
 """
     return circle_page(
         key="sundhed",
-        title="Synlighed Nu · Sundhed",
-        description="Synlighed Nu om Danmarks offentlige sundhedsudgifter: 242,6 mia. kr. i 2025, kun 2,6 % til forebyggelse. SynlighedNu spørger, hvad borgeren får for pengene.",
+        title="Ventetid og sundhedsvæsenet | Synlighed Nu",
+        description="Ventetid og sundhedsvæsen: se de offentlige sundhedsudgifter pr. borger, hvor lidt der går til forebyggelse, og hvad borgeren får for pengene.",
         kicker="Sundhed",
         h1="Synlighed Nu · Sundhed",
         lead="242,6 mia. kr. om året. Kun 2,6 % går til forebyggelse. Hvad hvis målet var borgeren, før sygdommen eskalerer?",
@@ -901,8 +997,8 @@ def forsvar() -> str:
 """
     return circle_page(
         key="forsvar",
-        title="Synlighed Nu · Forsvar og beredskab",
-        description="Synlighed Nu om forsvar og beredskab: 67,2 mia. kr. i 2025 og 92,6 mia. kr. på finansloven 2026. Kun 2,0 % gik til civilforsvar. SynlighedNu spørger, hvad der giver reel tryghed.",
+        title="Forsvar, beredskab og civilforsvar | Synlighed Nu",
+        description="Forsvar og beredskab: se hvad Danmark bruger på forsvaret, hvor lidt der går til civilforsvar, og hvad der giver reel tryghed for borgeren i hverdagen.",
         kicker="Forsvar",
         h1="Synlighed Nu · Forsvar",
         lead="Danmark opruster hurtigt. Civilforsvaret fik 2,0 % i 2025. Hvad hvis målet var reel tryghed for borgeren?",
@@ -1035,8 +1131,8 @@ def fremtiden() -> str:
 """
     return circle_page(
         key="fremtiden",
-        title="Synlighed Nu · Fremtiden: børn, unge, uddannelse og bolig",
-        description="Synlighed Nu om de 323,7 mia. kr. Danmark bruger på børn, unge, uddannelse og bolig. SynlighedNu spørger, hvad der sker, når målet igen bliver barnet og den unge.",
+        title="Børn, unge familier og fremtid | Synlighed Nu",
+        description="Unge familier, børn og fremtid: se Danmarks udgifter til børn, unge, uddannelse og bolig, og hvorfor fertilitet er et vigtigt målepunkt for fremtiden.",
         kicker="Fremtiden",
         h1="Synlighed Nu · Fremtiden",
         lead="323,7 mia. kr. om året til børn, unge, uddannelse og bolig. Hvad hvis målet var barnet og den unge?",
@@ -1131,8 +1227,8 @@ def natur() -> str:
 """
     return circle_page(
         key="natur",
-        title="Synlighed Nu · Natur, landbrug og grundvand",
-        description="Synlighed Nu om natur, landbrug og grundvand: 21,1 mia. kr. om året, 43 mia. kr. i Den Grønne Trepart og pesticidrester i 52,9 % af vandværksindtag. SynlighedNu spørger, hvorfor vi renser bagefter.",
+        title="Drikkevand, pesticider og natur | Synlighed Nu",
+        description="Drikkevand, pesticider og natur: se hvor lidt af det sårbare drikkevand der er beskyttet, og hvad det kan koste familien at rense vandet bagefter.",
         kicker="Natur",
         h1="Synlighed Nu · Natur",
         lead="Kun 1,5 % af det sårbare drikkevandsareal er beskyttet efter 27 år. Hvad hvis målet var rent vand i hanen?",
@@ -1243,8 +1339,8 @@ def folkestyre() -> str:
 """
     return circle_page(
         key="folkestyre",
-        title="Synlighed Nu · Folkestyre, kommuner og forvaltning",
-        description="Synlighed Nu om folkestyre og forvaltning: 178,8 mia. kr. om året, 46,8 % omgjorte klagesager og voksende administration. SynlighedNu spørger, hvordan styresystemet kan tjene borgeren.",
+        title="Borgerinddragelse, høringer og kommune | Synlighed Nu",
+        description="Borgerinddragelse, høringer og kommune: se forvaltningens udgifter, de omgjorte klagesager, og hvordan styret kan tjene borgeren bedre og hurtigere.",
         kicker="Folkestyre",
         h1="Synlighed Nu · Folkestyre",
         lead="178,8 mia. kr. om året til generelle offentlige tjenester. Hvad hvis forvaltningen blev målt på borgerens tid og resultat?",
@@ -1368,8 +1464,8 @@ def inspiration() -> str:
 """
     return open_page(
         key="inspiration",
-        title="Synlighed Nu · Inspiration: Det kan lade sig gøre",
-        description="Synlighed Nu samler lyspunkter fra Danmark og udlandet, hvor noget er gjort hurtigere, bedre eller billigere. Hvert eksempel har en kilde.",
+        title="Inspiration: det kan lade sig gøre | Synlighed Nu",
+        description="Inspiration og lyspunkter fra Danmark og udlandet, hvor noget er gjort hurtigere, bedre eller billigere. Hvert eksempel har en kilde, vi kan efterprøve.",
         kicker="Inspiration",
         h1="Det kan lade sig gøre",
         lead="Vi leder efter det, der allerede virker. Ikke for at kopiere blindt, men for at se, hvad vi kan lære.",
@@ -1419,8 +1515,8 @@ def visioner() -> str:
 """
     return open_page(
         key="visioner",
-        title="Synlighed Nu · Visioner: Hvad hvis",
-        description="Synlighed Nu spørger, hvad vi giver videre: et penalhus med redskaber, unge familier uden unødigt pres og systemer med et nyt mål pr. borger.",
+        title="Visioner for unge familier og børn | Synlighed Nu",
+        description="Visioner for fremtiden: unge familier, børn og et samfund målt pr. borger. Åbne spørgsmål om det, vi giver videre til den næste generation i Danmark.",
         kicker="Visioner",
         h1="Hvad hvis ...",
         lead="Vi tænker højt om det, vi giver videre. Åbent, uden partifarve, og med borgeren som mål.",
