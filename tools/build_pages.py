@@ -5,6 +5,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from figure_notes import figure_box
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.synlighed.nu"
 X_URL = "https://x.com/SynlighedNu"
@@ -155,6 +157,7 @@ def layout(
           <a href="/folkestyre">Folkestyre</a>
           <a href="/inspiration">Inspiration</a>
           <a href="/visioner">Visioner</a>
+          <a href="/metode">Metode og kilder</a>
           <a href="/#om">Om os</a>
         </nav>
       </div>
@@ -988,6 +991,7 @@ def circle_page(
         <p class="lede">{lead}</p>
       </div>
     </section>
+    {figure_box(key)}
     {top_donut}
     {film_html(film, "Se filmen", f"Film om {kicker}")}
     {content}
@@ -1692,6 +1696,69 @@ def folkestyre() -> str:
     )
 
 
+def metode() -> str:
+    rows = [
+        ("Danmarks Statistik, OFF29", "https://www.statistikbanken.dk/OFF29", "Offentlige udgifter efter formål, 2025. Donuts og flere nøgletal."),
+        ("Danmarks Statistik, SHA1", "https://www.statistikbanken.dk/SHA1", "Sundhedsudgifter, 2025. Sidens 242,6 mia. kr."),
+        ("Danmarks Statistik, FOLK1A", "https://www.statistikbanken.dk/FOLK1A", "Folketal. 1. januar 2026: 6.025.603. Sidens beløb pr. dansker bruger ca. 6,0 mio."),
+        ("Danmarks Statistik, FERT1", "https://www.statistikbanken.dk/FERT1", "Samlet fertilitet."),
+        ("Danmarks Statistik, HISB3", "https://www.statistikbanken.dk/HISB3", "Fødte og døde."),
+        ("Danmarks Statistik, EJ56", "https://www.statistikbanken.dk/EJ56", "Priser på ejerboliger."),
+        ("Energistyrelsen, Energistatistik 2025", "https://ens.dk/media/8794/download", "Indenlandsk elforsyning 2025."),
+        ("Energinet, 14 elmotorveje", "https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/", "Plan for elnettet efter 2026."),
+        ("Øvrige kilder på emnesiderne", "", "Hvor siden kun nævner en myndighed eller organisation uden link, står det i boksen på den enkelte side."),
+    ]
+    body_rows = []
+    for name, url, use in rows:
+        label = f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' if url else name
+        body_rows.append(f"<tr><td>{label}</td><td>{use}</td></tr>")
+    table = "\n              ".join(body_rows)
+    body = f"""
+    <section class="hero page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · Metode</p>
+        <h1>Metode og kilder</h1>
+        <p class="lede">Her står, hvordan tallene er valgt, hvilket år de dækker, og hvor du kan efterprøve dem.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Sådan vælger vi kilder</h2>
+        <p>Vi bruger officiel statistik først. Danmarks Statistik, Energistyrelsen og andre myndigheder går forud for branchetal og skøn. Når en side bruger et skøn, står det ved tallet.</p>
+        <h2>Priser og år</h2>
+        <p>Beløb er i løbende priser, medmindre siden siger noget andet. Hvert nøgletal har sit eget år. Et tal fra 2024, 2025 eller 2026 skal ikke læses som samme år som et andet tal på siden.</p>
+        <h2>Beløb pr. dansker</h2>
+        <p>Sitet regner beløb pr. dansker med ca. 6,0 mio. danskere og en familie på 4. Det står også i sidefoden. Danmarks Statistik FOLK1A opgør befolkningen 1. januar 2026 til 6.025.603. De afrundede beløb pr. dansker er ikke genberegnet med det præcise folketal.</p>
+        <h2>Opdatering</h2>
+        <p>Siderne er senest opdateret 31. december 2026. Vi retter et tal, når en nyere officiel opgørelse erstatter det tal, siden bruger. Hver emneside har en boks med år og kilde for sidens nøgletal.</p>
+        <h2>Fejl</h2>
+        <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig.</p>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Kilder brugt på sitet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kilde</th><th>Brugt til</th></tr></thead>
+            <tbody>
+              {table}
+            </tbody>
+          </table>
+        </div>
+        <p>Den fulde liste for hver emneside står nederst på siden og i boksen Senest opdateret og definitioner.</p>
+      </div>
+    </section>
+"""
+    return layout(
+        current="metode",
+        title="Metode og kilder | Synlighed Nu",
+        description="Metode og kilder for Synlighed Nu: officiel statistik først, løbende priser, hvordan beløb pr. dansker er regnet, og kilderne bag alle tallene.",
+        canonical=f"{SITE}/metode",
+        body=body,
+    )
+
+
 def not_found() -> str:
     body = """
     <section class="hero page-hero">
@@ -1877,6 +1944,7 @@ def main() -> None:
     write(ROOT / "folkestyre" / "index.html", folkestyre())
     write(ROOT / "inspiration" / "index.html", inspiration())
     write(ROOT / "visioner" / "index.html", visioner())
+    write(ROOT / "metode" / "index.html", metode())
     write(ROOT / "404.html", not_found())
 
 
