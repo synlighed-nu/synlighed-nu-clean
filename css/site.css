@@ -1036,6 +1036,47 @@ tr:last-child td {
     text-transform: uppercase;
   }
 
+  .stack-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .stack-table thead { display: none; }
+
+  .stack-table tr {
+    margin-top: 0.75rem;
+    padding: 0.85rem 0.95rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .stack-table td {
+    padding: 0.3rem 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .stack-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
   .solutions-wrap {
     overflow: visible;
     border: 0;
