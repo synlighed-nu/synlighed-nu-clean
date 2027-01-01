@@ -794,6 +794,10 @@ tr:last-child td {
   padding-bottom: 2.4rem;
 }
 
+.page-hero a {
+  color: #fff;
+}
+
 .bars {
   display: grid;
   gap: 0.7rem;
