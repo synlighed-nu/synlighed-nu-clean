@@ -378,6 +378,13 @@ h3 {
   color: var(--muted);
 }
 
+.donut-note {
+  margin: 0.7rem 0 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .listen-band {
   background: var(--paper-2);
   border-bottom: 1px solid var(--line);

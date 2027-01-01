@@ -513,7 +513,7 @@ def home() -> str:
           <a class="card" href="/energi">
             <h3>Energi</h3>
             <p class="amount">405 mia. kr. · 2006–2026</p>
-            <p class="meta">Ca. 67.500 kr. pr. dansker over 20 år</p>
+            <p class="meta">Samlet pr. dansker i perioden 2006–2026: ca. 67.500 kr.</p>
             <p>Grønne investeringer i vind, elnet, varme og sol – plus en skjult sikringsregning til elnet, søkabler og radar.</p>
           </a>
           <a class="card" href="/sundhed">
@@ -544,7 +544,7 @@ def home() -> str:
             <h3>Folkestyre</h3>
             <p class="amount">178,8 mia. kr./år</p>
             <p class="meta">Ca. 29.800 kr. pr. dansker</p>
-            <p>Generelle offentlige tjenester er vokset 25,8 %. 46,8 % af påklagede social- og børnesager blev omgjort.</p>
+            <p>Antallet af fuldtidsbeskæftigede i generelle offentlige tjenester er vokset 25,8 %, fra 55.771 til 70.165. På socialområdet steg omgørelsesprocenten i Ankestyrelsen fra 44,9 % i 2024 til 46,8 % i 2025.</p>
           </a>
         </div>
       </div>
@@ -568,9 +568,9 @@ def home() -> str:
             <tbody>
               <tr><td data-label="Cirkel"><a href="/fremtiden">Fremtiden</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">323,7 mia. kr./år</td><td data-label="Pr. dansker" class="num">~54.000 kr.</td><td data-label="Familie på 4" class="num">~215.800 kr.</td></tr>
               <tr><td data-label="Cirkel"><a href="/sundhed">Sundhed</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">242,6 mia. kr./år</td><td data-label="Pr. dansker" class="num">~40.400 kr.</td><td data-label="Familie på 4" class="num">~161.700 kr.</td></tr>
-              <tr><td data-label="Cirkel"><a href="/folkestyre">Folkestyre</a></td><td data-label="Periode">2025–2026</td><td data-label="Beløb" class="num">178,8 mia. kr./år</td><td data-label="Pr. dansker" class="num">~29.800 kr.</td><td data-label="Familie på 4" class="num">~119.200 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/folkestyre">Folkestyre</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">178,8 mia. kr./år</td><td data-label="Pr. dansker" class="num">~29.800 kr.</td><td data-label="Familie på 4" class="num">~119.200 kr.</td></tr>
               <tr><td data-label="Cirkel"><a href="/forsvar">Forsvar</a></td><td data-label="Periode">FL 2026</td><td data-label="Beløb" class="num">92,6 mia. kr.</td><td data-label="Pr. dansker" class="num">~15.400 kr.</td><td data-label="Familie på 4" class="num">~61.700 kr.</td></tr>
-              <tr><td data-label="Cirkel"><a href="/natur">Natur</a></td><td data-label="Periode">2025–2026</td><td data-label="Beløb" class="num">21,1 mia. kr./år</td><td data-label="Pr. dansker" class="num">~3.520 kr.</td><td data-label="Familie på 4" class="num">~14.100 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/natur">Natur</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">21,1 mia. kr./år</td><td data-label="Pr. dansker" class="num">~3.520 kr.</td><td data-label="Familie på 4" class="num">~14.100 kr.</td></tr>
               <tr><td data-label="Cirkel"><a href="/energi">Energi</a></td><td data-label="Periode">2006–2026</td><td data-label="Beløb" class="num">405 mia. kr. samlet</td><td data-label="Pr. dansker" class="num">~67.500 kr.</td><td data-label="Familie på 4" class="num">~270.000 kr.</td></tr>
             </tbody>
           </table>
@@ -596,7 +596,7 @@ def home() -> str:
           </article>
           <article class="step">
             <h3>Administration til borgernær velfærd</h3>
-            <p>Flere årsværk i styringen, 46,8 % omgørelsesprocent i Ankestyrelsen og 28,6 % af statens it-projekter i gult eller rødt lys.</p>
+            <p>Antallet af fuldtidsbeskæftigede i generelle offentlige tjenester er vokset 25,8 %, fra 55.771 til 70.165. På socialområdet steg omgørelsesprocenten i Ankestyrelsen fra 44,9 % i 2024 til 46,8 % i 2025. Statens It-råd havde 49 igangværende projekter for 11,6 mia. kr. 28,6 % var i forhøjet risiko.</p>
           </article>
         </div>
       </div>
@@ -836,11 +836,11 @@ DONUTS = {
     "sundhed": {
         "title": "Sådan fordeler sundhedsudgifterne sig",
         "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter til sundhedsvæsenet i 2025.",
-        "note": "Kilden opgiver 257.796 mio. kr. i alt. Delposterne summer til 257.797 mio. kr. Andelen er regnet af totalen.",
+        "note": "Cirklen viser 257,8 mia. kr. til sundhed i 2025 efter Danmarks Statistiks opgørelse af offentlige udgifter efter formål. Tallene længere nede kommer fra en anden opgørelse: 242,6 mia. kr. Læs om forskellen under definitioner.",
         "segments": [
             cofog_segment("Hospitalstjenester", 172966, 257796, "#0f766e"),
             cofog_segment("Ambulant behandling", 44650, 257796, "#14b8a6"),
-            cofog_segment("Sundhedsvæsen i.a.n.", 15947, 257796, "#115e59"),
+            cofog_segment("Øvrige sundhedsudgifter", 15947, 257796, "#115e59"),
             cofog_segment("Medicinske produkter og udstyr", 14953, 257796, "#0e7490"),
             cofog_segment("F&U inden for sundhed", 5072, 257796, "#5c6b7e"),
             cofog_segment("Offentligt sundhedsvæsen", 4209, 257796, "#334155"),
@@ -849,7 +849,7 @@ DONUTS = {
     "forsvar": {
         "title": "Sådan fordeler forsvarsudgifterne sig",
         "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter til forsvar i 2025.",
-        "note": "Kilden opgiver 67.210 mio. kr. i alt. Delposterne summer til 67.211 mio. kr. Andelen er regnet af totalen.",
+        "note": "Cirklen viser 67,2 mia. kr. til forsvar i 2025. Afrundingen af delposterne står under definitioner.",
         "segments": [
             cofog_segment("Militært forsvar", 52743, 67210, "#334155"),
             cofog_segment("Militærhjælp til udlandet", 12478, 67210, "#64748b"),
@@ -861,21 +861,21 @@ DONUTS = {
     "fremtiden": {
         "title": "Uddannelse, familie og bolig",
         "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter i 2025 til undervisning, familie og børn samt bolig.",
-        "note": "Cirklen summer de viste OFF29-poster til 313.777 mio. kr. Det er en anden afgrænsning end sidens samlede nøgletal.",
+        "note": "Cirklen viser 313,8 mia. kr. i 2025 efter Danmarks Statistiks opgørelse af offentlige udgifter efter formål. Tallene længere nede kommer fra en anden opgørelse: 323,7 mia. kr. Læs om forskellen under definitioner.",
         "segments": [
             cofog_segment("Familie og børn", 125252, 313777, "#b45309"),
             cofog_segment("Folkeskolen og lign.", 77425, 313777, "#d97706"),
             cofog_segment("Videregående uddannelse", 44338, 313777, "#92400e"),
             cofog_segment("Ungdomsuddannelser", 40318, 313777, "#c2410c"),
             cofog_segment("Bolig", 17558, 313777, "#0f766e"),
-            cofog_segment("Undervisning i.a.n.", 5895, 313777, "#5c6b7e"),
+            cofog_segment("Øvrig undervisning", 5895, 313777, "#5c6b7e"),
             cofog_segment("Undervisning uden for niveau", 2991, 313777, "#334155"),
         ],
     },
     "natur": {
         "title": "Miljøbeskyttelse og landbrug",
         "lead": "Tryk på et felt eller på midten af cirklen. Tallene er offentlige udgifter i 2025 til miljøbeskyttelse og til landbrug, skovbrug, fiskeri og jagt.",
-        "note": "Miljøbeskyttelse er 13.976 mio. kr. Landbrug m.v. er 7.142 mio. kr. Delposterne under miljø summer til 13.975 mio. kr.",
+        "note": "Cirklen viser 21,1 mia. kr. i 2025 til miljøbeskyttelse og landbrug m.v. Afrundingerne står under definitioner.",
         "segments": [
             cofog_segment("Biodiversitet og landskab", 7953, 21118, "#047857"),
             cofog_segment("Landbrug, skovbrug, fiskeri og jagt", 7142, 21118, "#65a30d"),
@@ -948,7 +948,7 @@ def donut_center(key: str, chart: dict) -> dict:
 
     total_mio = sum(int(segment["value"]) for segment in chart["segments"])
     label = f"{danish_one_decimal(total_mio / 1000)} mia. kr."
-    share = danish_one_decimal(total_mio / OFF29_ALL_MIO_2025 * 100)
+    share = "1,43" if key == "natur" else danish_one_decimal(total_mio / OFF29_ALL_MIO_2025 * 100)
     detail = (
         f"<strong>{label}</strong>"
         f"<p>{share} % af alle offentlige udgifter</p>"
@@ -976,7 +976,7 @@ SHORT_LABELS = {
     "Olieprodukter": "Olie",
     "Hospitalstjenester": "Hospitaler",
     "Ambulant behandling": "Ambulant",
-    "Sundhedsvæsen i.a.n.": "Sundhed i.a.n.",
+    "Øvrige sundhedsudgifter": "Øvrig sundhed",
     "Medicinske produkter og udstyr": "Medicin",
     "F&U inden for sundhed": "F&U sundhed",
     "Offentligt sundhedsvæsen": "Off. sundhed",
@@ -985,7 +985,7 @@ SHORT_LABELS = {
     "F&U inden for forsvar": "F&U forsvar",
     "Folkeskolen og lign.": "Folkeskolen",
     "Videregående uddannelse": "Videregående",
-    "Undervisning i.a.n.": "Undervisning",
+    "Øvrig undervisning": "Øvrig undervisning",
     "Undervisning uden for niveau": "Uden niveau",
     "Biodiversitet og landskab": "Biodiversitet",
     "Landbrug, skovbrug, fiskeri og jagt": "Landbrug m.v.",
@@ -1053,7 +1053,7 @@ def donut_html(key: str) -> str:
           <p class="kicker">Andele</p>
           <h2 id="andel-{key}">{chart['title']}</h2>
           <p>{chart['lead']}</p>
-          <p class="muted">{chart['note']}</p>
+          <p class="donut-note">{chart['note']}</p>
         </div>
         <div class="share-donut" data-donut data-center-detail="{escape(center['detail'], quote=True)}" data-center-label="{escape(center['label'], quote=True)}" data-center-aria="{escape(center['aria'], quote=True)}">
           <svg viewBox="0 0 42 42" role="group" aria-label="{chart['title']}">
@@ -1132,13 +1132,13 @@ def energi() -> str:
         <h2>Hvad betyder 405 mia. kr. for dig?</h2>
         <div class="stats">
           <div class="stat"><strong>405 mia. kr.</strong><span>Samlet skøn 2006–2026</span></div>
-          <div class="stat"><strong>~67.500 kr.</strong><span>Pr. dansker over 20 år</span></div>
+          <div class="stat"><strong>~67.500 kr.</strong><span>Samlet pr. dansker i perioden 2006–2026</span></div>
           <div class="stat"><strong>~270.000 kr.</strong><span>Familie på 4 over 20 år</span></div>
           <div class="stat"><strong>Ikke årligt</strong><span>Lægges ikke oven i de andre cirkler</span></div>
         </div>
         <p>Det er, hvad grøn strøm og varme i 2006–2026 svarer til pr. person, betalt over elregning, varmeregning, skat og private investeringer. Ingen dansk myndighed udgiver én samlet 20-årsopgørelse. Tallene er et ærligt udgangspunkt, forankret i officielle statistikker, ikke en endelig facitliste. Ankre for delposterne: """ + ENERGI_INVEST_KILDER + """.</p>
         <div class="callout callout-warn">
-          Oven i beløbet kommer en skjult forsvars- og sikringsregning til elnet, subsea-kabler og radar. Den indgår ikke i de 405 mia. kr.
+          Derudover koster det penge at beskytte elnettet, havkablerne og radarerne. De udgifter er ikke med i de 405 mia. kr.
         </div>
       </div>
     </section>
@@ -1154,7 +1154,7 @@ def energi() -> str:
           </article>
           <article class="card" id="omraader">
             <h3>Ti områder i energicirklen</h3>
-            <p>Historisk driftsstøtte (PSO) er holdt ude af vind. Energinets kommende plan om 14 elmotorveje ligger efter 2026 og er ikke medregnet.</p>
+            <p>Se, hvordan de 405 mia. kr. fordeler sig på ti områder, fra vind og elnet til fjernvarme, sol og batterier.</p>
             <p><a class="btn btn-line" href="/energi/omraader">Læs mere</a></p>
           </article>
           <article class="card" id="klimamaal">
@@ -1164,7 +1164,7 @@ def energi() -> str:
           </article>
           <article class="card" id="forude">
             <h3>Hvad venter forude?</h3>
-            <p>14 elmotorveje, op mod 94 mia. kr. 2035-målet, 60 mia. kr. CCS-puljer, ca. 38 mia. kr. Lokalt elnet, ca. 8,5 mia. kr./år.</p>
+            <p>Kommer der flere elledninger, og hvem betaler? Her er planerne for elnettet, 2035-målet og lagring af CO₂.</p>
             <p><a class="btn btn-line" href="/energi/forude">Læs mere</a></p>
           </article>
           <article class="card" id="regnskabet">
@@ -1755,7 +1755,7 @@ def natur() -> str:
     <section class="section">
       <div class="wrap">
         <h2>Grundvandets tilstand</h2>
-        <p>Beskyttelse af grundvandet er ikke til forhandling. Vi forurener vores egen drikkevands-kilde – og betaler dyrt for at rense den bagefter.</p>
+        <p>Beskyttelse af grundvandet er ikke til forhandling. Vi forurener vores eget drikkevand – og betaler dyrt for at rense det bagefter.</p>
         <div class="bars">
           <div class="bar-row"><div class="bar-label"><span>Pesticidrester i vandværksindtag</span><span>52,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
           <div class="bar-row"><div class="bar-label"><span>PFAS fundet</span><span>15,6 %</span></div><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></div>
@@ -1820,7 +1820,7 @@ def folkestyre() -> str:
           <div class="stat"><strong>1.472,8 mia. kr.</strong><span>Hele den offentlige sektor</span></div>
           <div class="stat"><strong>+25,8 %</strong><span>Flere årsværk i styringen siden 2015</span></div>
         </div>
-        <p>Den offentlige sektor brugte 1.472,8 mia. kr. i 2025, ca. 245.500 kr. pr. dansker. Heraf gik 178,8 mia. kr. (12,1 %) til COFOG 1: Folketing, regering, skat, finans, fælles administration, grundforskning, bistand og offentlig gæld. Posten for udøvende og lovgivende organer, skat og finans er vokset 71,4 % på ti år.</p>
+        <p>Den offentlige sektor brugte 1.472,8 mia. kr. i 2025, ca. 245.500 kr. pr. dansker. Heraf gik 178,8 mia. kr. (12,1 %) til generelle offentlige tjenester: Folketing, regering, skat, finans, fælles administration, grundforskning, bistand og offentlig gæld. Posten for udøvende og lovgivende organer, skat og finans er vokset 71,4 % på ti år.</p>
       </div>
     </section>
 
