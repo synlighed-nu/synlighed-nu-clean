@@ -311,7 +311,7 @@ AUDIO_SLUG = {
 
 
 def listen_player(slug: str, label: str = "Lyt til siden") -> str:
-    version = "?v=3" if slug == "forside" else "?v=2" if slug in {"fremtiden", "energi"} else ""
+    version = "?v=4" if slug == "forside" else "?v=2" if slug in {"fremtiden", "energi"} else ""
     src = f"/assets/audio/{slug}.mp3{version}"
     return f"""<div class="listen-player">
           <button class="listen-toggle" type="button" aria-pressed="false">{label}</button>
@@ -515,7 +515,7 @@ def home() -> str:
             <h3>Fremtiden</h3>
             <p class="amount">323,7 mia. kr./år</p>
             <p class="meta">Ca. 54.000 kr. pr. dansker</p>
-            <p>28 % af folkeskolens økonomi går til specialundervisning. 43.400 unge står uden job og uddannelse.</p>
+            <p>Knap 28 % af folkeskolens økonomi går til specialundervisning. 43.400 unge står uden job og uddannelse.</p>
           </a>
           <a class="card" href="/natur">
             <h3>Natur</h3>
@@ -553,7 +553,7 @@ def home() -> str:
               <tr><td><a href="/sundhed">Sundhed</a></td><td>2025</td><td class="num">242,6 mia. kr./år</td><td class="num">~40.400 kr.</td><td class="num">~161.700 kr.</td></tr>
               <tr><td><a href="/folkestyre">Folkestyre</a></td><td>2025–2026</td><td class="num">178,8 mia. kr./år</td><td class="num">~29.800 kr.</td><td class="num">~119.200 kr.</td></tr>
               <tr><td><a href="/forsvar">Forsvar</a></td><td>FL 2026</td><td class="num">92,6 mia. kr.</td><td class="num">~15.400 kr.</td><td class="num">~61.700 kr.</td></tr>
-              <tr><td><a href="/natur">Natur</a></td><td>2025–2026</td><td class="num">21,1 mia. kr./år</td><td class="num">~3.520 kr.</td><td class="num">~14.079 kr.</td></tr>
+              <tr><td><a href="/natur">Natur</a></td><td>2025–2026</td><td class="num">21,1 mia. kr./år</td><td class="num">~3.520 kr.</td><td class="num">~14.100 kr.</td></tr>
               <tr><td><a href="/energi">Energi</a></td><td>2006–2026</td><td class="num">405 mia. kr. samlet</td><td class="num">~67.500 kr.</td><td class="num">~270.000 kr.</td></tr>
             </tbody>
           </table>
@@ -575,7 +575,7 @@ def home() -> str:
           </article>
           <article class="step">
             <h3>Skole og bolig til specialområdet</h3>
-            <p>Når almenområdet presses, vokser de dyre indsatser. 28 % af folkeskolens økonomi går til ca. 7 % af eleverne.</p>
+            <p>Når almenområdet presses, vokser de dyre indsatser. Knap 28 % af folkeskolens økonomi går til ca. 7 % af eleverne.</p>
           </article>
           <article class="step">
             <h3>Administration til borgernær velfærd</h3>
@@ -802,7 +802,7 @@ DONUTS = {
         "segments": [
             pct_segment("Sol og vind", "59,0", "#1d4ed8"),
             pct_segment("Nettoimport af el", "18,6", "#3b82f6"),
-            pct_segment("Andet vedvarende energi", "16,5", "#0f766e"),
+            pct_segment("Anden vedvarende energi", "16,5", "#0f766e"),
             pct_segment("Affald, ikke bionedbrydeligt", "2,4", "#b45309"),
             pct_segment("Kul og koks", "1,7", "#334155"),
             pct_segment("Naturgas", "1,2", "#e07a6a"),
@@ -946,7 +946,7 @@ SHORT_LABELS = {
     "Øvrige: biogas, forskning, tilskud, PtX og jordvarme": "Øvrige",
     "Batterier (parker og husstande)": "Batterier",
     "Nettoimport af el": "Nettoimport",
-    "Andet vedvarende energi": "Andet VE",
+    "Anden vedvarende energi": "Andet VE",
     "Affald, ikke bionedbrydeligt": "Affald",
     "Kul og koks": "Kul",
     "Olieprodukter": "Olie",
@@ -1674,7 +1674,7 @@ def fremtiden() -> str:
         <p>I 2025 blev 6.336 børn født efter fertilitetsbehandling. Det er cirka hvert niende barn, cirka 11 procent. I 2020 var tallet 5.410 børn, cirka 9 procent. Kilde: <a href="https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling" rel="noopener noreferrer">Sundhedsdatastyrelsen via DR</a>.</p>
         <p>Siden 2024 er der samlet afsat og tilført 230 mio. kr. til et forbedret behandlingstilbud på landets 9 offentlige fertilitetsklinikker. Tilbuddet giver op til seks forsøg til første og andet barn. Barn nummer to er gratis fra 1. december 2024. Kilde: <a href="https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf" rel="noopener noreferrer">svar om fertilitetsbehandling</a>.</p>
         <p>En ny undersøgelse, omtalt af Politiken, peger på boligmarkedet som en mulig årsag til, at danskerne får færre børn. Kilde: <a href="https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt" rel="noopener noreferrer">Politiken</a>.</p>
-        <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 <a href="/vi-har-spurgt">spurgt Sundhedsministeriet</a> og opdaterer, når svaret kommer.</p>
+        <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 <a href="/vi-har-spurgt">spurgt Sundheds- og Kirkeministeriet</a> og opdaterer, når svaret kommer.</p>
         <p class="question-inline">Hvad hvis vi målte, hvad dyre boliger til unge koster os i sundhedsvæsenet?</p>
       </div>
     </section>
@@ -1962,7 +1962,7 @@ def metode() -> str:
         <h2>Beløb pr. dansker</h2>
         <p>Sitet regner beløb pr. dansker med ca. 6,0 mio. danskere og en familie på 4. Det står også i sidefoden. Danmarks Statistik FOLK1A opgør befolkningen 1. januar 2026 til 6.025.603. De afrundede beløb pr. dansker er ikke genberegnet med det præcise folketal.</p>
         <h2>Opdatering</h2>
-        <p>Siderne er senest opdateret 31. december 2026. Vi retter et tal, når en nyere officiel opgørelse erstatter det tal, siden bruger. Hver emneside har en boks med år og kilde for sidens nøgletal.</p>
+        <p>Siderne er senest opdateret 1. januar 2027. Vi retter et tal, når en nyere officiel opgørelse erstatter det tal, siden bruger. Hver emneside har en boks med år og kilde for sidens nøgletal.</p>
         <h2>Fejl</h2>
         <p>Hvis et tal, et år eller en kilde er forkert, så skriv til <a href="mailto:{EMAIL}">{EMAIL}</a>. Skriv gerne siden, tallet og den kilde, du mener er rigtig. Når vi eller læsere finder en fejl, retter vi den mod kilden og noterer rettelsen.</p>
       </div>
