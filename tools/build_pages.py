@@ -532,8 +532,8 @@ def home() -> str:
       <div class="wrap">
         <h2>Nøgletal på samme målestok</h2>
         <p class="muted">De fem årlige cirkler kan sammenlignes. Energi er en flerårig sum og står for sig.</p>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead>
               <tr>
                 <th>Cirkel</th>
@@ -544,12 +544,12 @@ def home() -> str:
               </tr>
             </thead>
             <tbody>
-              <tr><td><a href="/fremtiden">Fremtiden</a></td><td>2025</td><td class="num">323,7 mia. kr./år</td><td class="num">~54.000 kr.</td><td class="num">~215.800 kr.</td></tr>
-              <tr><td><a href="/sundhed">Sundhed</a></td><td>2025</td><td class="num">242,6 mia. kr./år</td><td class="num">~40.400 kr.</td><td class="num">~161.700 kr.</td></tr>
-              <tr><td><a href="/folkestyre">Folkestyre</a></td><td>2025–2026</td><td class="num">178,8 mia. kr./år</td><td class="num">~29.800 kr.</td><td class="num">~119.200 kr.</td></tr>
-              <tr><td><a href="/forsvar">Forsvar</a></td><td>FL 2026</td><td class="num">92,6 mia. kr.</td><td class="num">~15.400 kr.</td><td class="num">~61.700 kr.</td></tr>
-              <tr><td><a href="/natur">Natur</a></td><td>2025–2026</td><td class="num">21,1 mia. kr./år</td><td class="num">~3.520 kr.</td><td class="num">~14.100 kr.</td></tr>
-              <tr><td><a href="/energi">Energi</a></td><td>2006–2026</td><td class="num">405 mia. kr. samlet</td><td class="num">~67.500 kr.</td><td class="num">~270.000 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/fremtiden">Fremtiden</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">323,7 mia. kr./år</td><td data-label="Pr. dansker" class="num">~54.000 kr.</td><td data-label="Familie på 4" class="num">~215.800 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/sundhed">Sundhed</a></td><td data-label="Periode">2025</td><td data-label="Beløb" class="num">242,6 mia. kr./år</td><td data-label="Pr. dansker" class="num">~40.400 kr.</td><td data-label="Familie på 4" class="num">~161.700 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/folkestyre">Folkestyre</a></td><td data-label="Periode">2025–2026</td><td data-label="Beløb" class="num">178,8 mia. kr./år</td><td data-label="Pr. dansker" class="num">~29.800 kr.</td><td data-label="Familie på 4" class="num">~119.200 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/forsvar">Forsvar</a></td><td data-label="Periode">FL 2026</td><td data-label="Beløb" class="num">92,6 mia. kr.</td><td data-label="Pr. dansker" class="num">~15.400 kr.</td><td data-label="Familie på 4" class="num">~61.700 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/natur">Natur</a></td><td data-label="Periode">2025–2026</td><td data-label="Beløb" class="num">21,1 mia. kr./år</td><td data-label="Pr. dansker" class="num">~3.520 kr.</td><td data-label="Familie på 4" class="num">~14.100 kr.</td></tr>
+              <tr><td data-label="Cirkel"><a href="/energi">Energi</a></td><td data-label="Periode">2006–2026</td><td data-label="Beløb" class="num">405 mia. kr. samlet</td><td data-label="Pr. dansker" class="num">~67.500 kr.</td><td data-label="Familie på 4" class="num">~270.000 kr.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1182,7 +1182,7 @@ def energi() -> str:
         title="Elpris, elafgift, solceller og elnet | Synlighed Nu",
         description="Elpris, elafgift, solceller og elnet: se hvad Danmarks grønne energiinvesteringer koster pr. borger, og hvad målet er for den, der betaler regningen.",
         kicker="Energi",
-        h1="Synlighed Nu · Energi",
+        h1="Energi",
         lead="405 mia. kr. i grønne investeringer over 20 år. Hvad hvis vi lærte af de første 20 år, før de næste hundreder af milliarder bindes?",
         film="synlighednu-energicirklen-16x9",
         content=content,
@@ -1244,7 +1244,6 @@ def energi_omraader() -> str:
         content="""
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Ti områder i energicirklen</h2>
         <div class="table-wrap anker-wrap">
           <table class="anker-table">
             <thead>
@@ -1281,7 +1280,6 @@ def energi_klimamaal() -> str:
         content="""
     <section class="section">
       <div class="wrap">
-        <h2>Hvor langt er vi i klimamålene?</h2>
         <p>Danmark var i 2024 nået ca. 53 % ned i drivhusgasudledning siden 1990 (36,6 mio. ton mod 78,5 mio. ton). Kilde: """ + ext("https://cdn2.gopublic.dk/kefm/Media/639247150642297534/KF26_Del1.pdf", "Klimastatus og -fremskrivning 2026") + """. De nemmeste procenter er taget. Den største og dyreste del ligger stadig foran os.</p>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
@@ -1314,7 +1312,6 @@ def energi_forude() -> str:
         content="""
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Hvad venter forude?</h2>
         <div class="cards">
           <article class="card"><h3>14 elmotorveje</h3><p class="amount">Op mod 94 mia. kr.</p><p>""" + ext("https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/", "Energinets plan") + """ for 400 kV-nettet frem mod 2036–2041. Betales over elforbrugernes tariffer.</p></article>
           <article class="card"><h3>2035-målet</h3><p class="amount">60 mia. kr.</p><p>4 mia. kr. årligt i 15 år fra 2034. Virkemidlerne er endnu ikke konkret besluttet. Kilde: """ + ext("https://www.kefm.dk/aktuelt/nyheder/2025/dec/regeringen-fastsaetter-et-af-verdens-hoejeste-2035-klimamaal", "Klima-, Energi- og Forsyningsministeriet") + """.</p></article>
@@ -1338,7 +1335,6 @@ def energi_regnskabet() -> str:
         content="""
     <section class="section">
       <div class="wrap">
-        <h2>Det der ikke står i energiregnskabet</h2>
         <p>Ingen opgør samlet, hvad beskyttelsen af centraliseret energiinfrastruktur koster på tværs af forsvar, beredskab og elregningen.</p>
         <ul class="list-clean">
           <li><strong>""" + ext("https://www.energinet.dk/om-nyheder/nyheder/2025/09/09/energinet-investerer-1-6-mia-kroner-i-oget-sikkerhed-pa-el-og-gasanlaeg/", "Energinet (sep. 2025)") + """:</strong> 1,6 mia. kr. til fysisk og elektronisk sikring af ca. 350 el- og gasanlæg.</li>
@@ -1362,7 +1358,6 @@ def energi_agilt() -> str:
         content="""
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Hvad hvis vi byggede mere agilt?</h2>
         <p>Vi har ikke brug for flere subsidier til det gamle system. Vi har brug for synlighed, lokale løsninger og ærlige regnestykker.</p>
         <div class="steps">
           <article class="step"><h3>Smartere regler før mere kobber</h3><p>Fjern tarif- og regelbarrierer, der straffer lokale batterier, overskudsstrøm og fleksibelt forbrug.</p></article>
@@ -1394,17 +1389,17 @@ def sundhed() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Sådan fordeler de 242,6 mia. kr. sig</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Hvad tallet dækker</th></tr></thead>
             <tbody>
-              <tr><td>Somatiske hospitaler</td><td class="num">111,6</td><td class="num">46,0 %</td><td>Indlæggelser, operationer, akut og ambulant behandling.</td></tr>
-              <tr><td>Pleje og hjemmepleje</td><td class="num">57,5</td><td class="num">23,7 %</td><td>Kommunal sygepleje, hjemmepleje, plejehjem og botilbud.</td></tr>
-              <tr><td>Praksis og klinikker</td><td class="num">30,2</td><td class="num">12,4 %</td><td>Almen praksis, speciallæger, terapeuter og tandpleje.</td></tr>
-              <tr><td>Medicin og hjælpemidler</td><td class="num">13,4</td><td class="num">5,5 %</td><td>Offentligt tilskud via apoteker og detailhandel.</td></tr>
-              <tr><td>Psykiatri</td><td class="num">13,4</td><td class="num">5,5 %</td><td>Psykiatriske hospitaler og ambulante forløb.</td></tr>
-              <tr><td>Styring og administration</td><td class="num">12,1</td><td class="num">5,0 %</td><td>Næsten dobbelt så meget som forebyggelse.</td></tr>
-              <tr><td>Forebyggelse m.v.</td><td class="num">4,5</td><td class="num">1,9 %</td><td>Særskilte aktører. Målt på funktion er forebyggelse 6,3 mia. kr. (2,6 %).</td></tr>
+              <tr><td data-label="Område">Somatiske hospitaler</td><td data-label="Mia. kr." class="num">111,6</td><td data-label="Andel" class="num">46,0 %</td><td data-label="Hvad tallet dækker">Indlæggelser, operationer, akut og ambulant behandling.</td></tr>
+              <tr><td data-label="Område">Pleje og hjemmepleje</td><td data-label="Mia. kr." class="num">57,5</td><td data-label="Andel" class="num">23,7 %</td><td data-label="Hvad tallet dækker">Kommunal sygepleje, hjemmepleje, plejehjem og botilbud.</td></tr>
+              <tr><td data-label="Område">Praksis og klinikker</td><td data-label="Mia. kr." class="num">30,2</td><td data-label="Andel" class="num">12,4 %</td><td data-label="Hvad tallet dækker">Almen praksis, speciallæger, terapeuter og tandpleje.</td></tr>
+              <tr><td data-label="Område">Medicin og hjælpemidler</td><td data-label="Mia. kr." class="num">13,4</td><td data-label="Andel" class="num">5,5 %</td><td data-label="Hvad tallet dækker">Offentligt tilskud via apoteker og detailhandel.</td></tr>
+              <tr><td data-label="Område">Psykiatri</td><td data-label="Mia. kr." class="num">13,4</td><td data-label="Andel" class="num">5,5 %</td><td data-label="Hvad tallet dækker">Psykiatriske hospitaler og ambulante forløb.</td></tr>
+              <tr><td data-label="Område">Styring og administration</td><td data-label="Mia. kr." class="num">12,1</td><td data-label="Andel" class="num">5,0 %</td><td data-label="Hvad tallet dækker">Næsten dobbelt så meget som forebyggelse.</td></tr>
+              <tr><td data-label="Område">Forebyggelse m.v.</td><td data-label="Mia. kr." class="num">4,5</td><td data-label="Andel" class="num">1,9 %</td><td data-label="Hvad tallet dækker">Særskilte aktører. Målt på funktion er forebyggelse 6,3 mia. kr. (2,6 %).</td></tr>
             </tbody>
           </table>
         </div>
@@ -1461,7 +1456,7 @@ def sundhed() -> str:
         title="Ventetid og sundhedsvæsenet | Synlighed Nu",
         description="Ventetid og sundhedsvæsen: se de offentlige sundhedsudgifter pr. borger, hvor lidt der går til forebyggelse, og hvad borgeren får for pengene.",
         kicker="Sundhed",
-        h1="Synlighed Nu · Sundhed",
+        h1="Sundhed",
         lead="242,6 mia. kr. om året. Kun 2,6 % går til forebyggelse. Hvad hvis målet var borgeren, før sygdommen eskalerer?",
         film="synlighednu-sundhedscirklen-16x9",
         content=content,
@@ -1486,16 +1481,16 @@ def forsvar() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Forsvarscirklen 2025: 67,2 mia. kr.</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
             <tbody>
-              <tr><td>Materiel, indkøb og drift</td><td class="num">26,8</td><td class="num">39,9 %</td><td>Rigsrevisionen vurderer, at der manglede overblik over 27 typer væsentligt materiel.</td></tr>
-              <tr><td>Løn og personel</td><td class="num">13,2</td><td class="num">19,6 %</td><td>Ca. 30.400 fuldtidsansatte i forsvaret i 2026K2.</td></tr>
-              <tr><td>Investeringer og anlæg</td><td class="num">12,8</td><td class="num">19,0 %</td><td>Stiger kraftigt i 2026 med Accelerationsfonden.</td></tr>
-              <tr><td>Militærhjælp til udlandet</td><td class="num">12,5</td><td class="num">18,6 %</td><td>Helt overvejende støtte til Ukraine. I 2026 ventes 14,0 mia. kr.</td></tr>
-              <tr><td>Civilforsvar</td><td class="num">1,4</td><td class="num">2,0 %</td><td>Ca. 230 kr. pr. dansker. Parallel til 2,6 % forebyggelse i sundhed.</td></tr>
-              <tr><td>F&amp;U og øvrigt</td><td class="num">0,6</td><td class="num">0,9 %</td><td>Heraf kun 11 mio. kr. til egentlig forsvarsforskning.</td></tr>
+              <tr><td data-label="Område">Materiel, indkøb og drift</td><td data-label="Mia. kr." class="num">26,8</td><td data-label="Andel" class="num">39,9 %</td><td data-label="Note">Rigsrevisionen vurderer, at der manglede overblik over 27 typer væsentligt materiel.</td></tr>
+              <tr><td data-label="Område">Løn og personel</td><td data-label="Mia. kr." class="num">13,2</td><td data-label="Andel" class="num">19,6 %</td><td data-label="Note">Ca. 30.400 fuldtidsansatte i forsvaret i 2026K2.</td></tr>
+              <tr><td data-label="Område">Investeringer og anlæg</td><td data-label="Mia. kr." class="num">12,8</td><td data-label="Andel" class="num">19,0 %</td><td data-label="Note">Stiger kraftigt i 2026 med Accelerationsfonden.</td></tr>
+              <tr><td data-label="Område">Militærhjælp til udlandet</td><td data-label="Mia. kr." class="num">12,5</td><td data-label="Andel" class="num">18,6 %</td><td data-label="Note">Helt overvejende støtte til Ukraine. I 2026 ventes 14,0 mia. kr.</td></tr>
+              <tr><td data-label="Område">Civilforsvar</td><td data-label="Mia. kr." class="num">1,4</td><td data-label="Andel" class="num">2,0 %</td><td data-label="Note">Ca. 230 kr. pr. dansker. Parallel til 2,6 % forebyggelse i sundhed.</td></tr>
+              <tr><td data-label="Område">F&amp;U og øvrigt</td><td data-label="Mia. kr." class="num">0,6</td><td data-label="Andel" class="num">0,9 %</td><td data-label="Note">Heraf kun 11 mio. kr. til egentlig forsvarsforskning.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1553,7 +1548,7 @@ def forsvar() -> str:
         title="Forsvar, beredskab og civilforsvar | Synlighed Nu",
         description="Forsvar og beredskab: se hvad Danmark bruger på forsvaret, hvor lidt der går til civilforsvar, og hvad der giver reel tryghed for borgeren i hverdagen.",
         kicker="Forsvar",
-        h1="Synlighed Nu · Forsvar",
+        h1="Forsvar",
         lead="Danmark opruster hurtigt. Civilforsvaret fik 2,0 % i 2025. Hvad hvis målet var reel tryghed for borgeren?",
         film="synlighednu-forsvarscirklen-16x9",
         content=content,
@@ -1578,16 +1573,16 @@ def fremtiden() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Fremtidscirklen 2025</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Nøgletal</th></tr></thead>
             <tbody>
-              <tr><td>Familie og børn</td><td class="num">125,3</td><td class="num">38,7 %</td><td>Tre ud af fire dagtilbudsledere siger, at mangel på kvalificeret personale begrænser kvaliteten.</td></tr>
-              <tr><td>Folkeskolen</td><td class="num">77,4</td><td class="num">23,9 %</td><td>Knap 28 % af økonomien går til ca. 7 % af eleverne i specialtilbud.</td></tr>
-              <tr><td>Videregående uddannelse</td><td class="num">44,3</td><td class="num">13,7 %</td><td>Op fra 35,5 mia. kr. i 2015.</td></tr>
-              <tr><td>Ungdomsuddannelser</td><td class="num">40,3</td><td class="num">12,5 %</td><td>43.400 unge stod uden job og uddannelse i september 2025.</td></tr>
-              <tr><td>Bolig og støtte</td><td class="num">27,5</td><td class="num">8,5 %</td><td>Ejerlejligheder i København er steget 114,1 % siden 2015.</td></tr>
-              <tr><td>Øvrig undervisning</td><td class="num">8,9</td><td class="num">2,7 %</td><td>AMU, folkeoplysning, sprogskoler og øvrig styring.</td></tr>
+              <tr><td data-label="Område">Familie og børn</td><td data-label="Mia. kr." class="num">125,3</td><td data-label="Andel" class="num">38,7 %</td><td data-label="Nøgletal">Tre ud af fire dagtilbudsledere siger, at mangel på kvalificeret personale begrænser kvaliteten.</td></tr>
+              <tr><td data-label="Område">Folkeskolen</td><td data-label="Mia. kr." class="num">77,4</td><td data-label="Andel" class="num">23,9 %</td><td data-label="Nøgletal">Knap 28 % af økonomien går til ca. 7 % af eleverne i specialtilbud.</td></tr>
+              <tr><td data-label="Område">Videregående uddannelse</td><td data-label="Mia. kr." class="num">44,3</td><td data-label="Andel" class="num">13,7 %</td><td data-label="Nøgletal">Op fra 35,5 mia. kr. i 2015.</td></tr>
+              <tr><td data-label="Område">Ungdomsuddannelser</td><td data-label="Mia. kr." class="num">40,3</td><td data-label="Andel" class="num">12,5 %</td><td data-label="Nøgletal">43.400 unge stod uden job og uddannelse i september 2025.</td></tr>
+              <tr><td data-label="Område">Bolig og støtte</td><td data-label="Mia. kr." class="num">27,5</td><td data-label="Andel" class="num">8,5 %</td><td data-label="Nøgletal">Ejerlejligheder i København er steget 114,1 % siden 2015.</td></tr>
+              <tr><td data-label="Område">Øvrig undervisning</td><td data-label="Mia. kr." class="num">8,9</td><td data-label="Andel" class="num">2,7 %</td><td data-label="Nøgletal">AMU, folkeoplysning, sprogskoler og øvrig styring.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1637,15 +1632,15 @@ def fremtiden() -> str:
       <div class="wrap">
         <h2 id="faerre-boern">Færre børn: vores vigtigste målepunkt</h2>
         <p>For at befolkningen kan holde sig selv uden ind- og udvandring, skal hver kvinde i gennemsnit få cirka 2,1 barn. Det er reproduktionsniveauet. Danmark lå sidst over 2,1 i 1968 (2,12). Siden 1969 har vi ligget under.</p>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>År</th><th class="num">Samlet fertilitet</th><th>Note</th></tr></thead>
             <tbody>
-              <tr><td>1963</td><td class="num">2,67</td><td>Top</td></tr>
-              <tr><td>1983</td><td class="num">1,38</td><td>Bund</td></tr>
-              <tr><td>2008</td><td class="num">1,89</td><td></td></tr>
-              <tr><td>2024</td><td class="num">1,47</td><td></td></tr>
-              <tr><td>2025</td><td class="num">1,51</td><td></td></tr>
+              <tr><td data-label="År">1963</td><td data-label="Samlet fertilitet" class="num">2,67</td><td data-label="Note">Top</td></tr>
+              <tr><td data-label="År">1983</td><td data-label="Samlet fertilitet" class="num">1,38</td><td data-label="Note">Bund</td></tr>
+              <tr><td data-label="År">2008</td><td data-label="Samlet fertilitet" class="num">1,89</td><td data-label="Note"></td></tr>
+              <tr><td data-label="År">2024</td><td data-label="Samlet fertilitet" class="num">1,47</td><td data-label="Note"></td></tr>
+              <tr><td data-label="År">2025</td><td data-label="Samlet fertilitet" class="num">1,51</td><td data-label="Note"></td></tr>
             </tbody>
           </table>
         </div>
@@ -1692,7 +1687,7 @@ def fremtiden() -> str:
         title="Børn, unge familier og fremtid | Synlighed Nu",
         description="Unge familier, børn og fremtid: se Danmarks udgifter til børn, unge, uddannelse og bolig, og hvorfor fertilitet er et vigtigt målepunkt for fremtiden.",
         kicker="Fremtiden",
-        h1="Synlighed Nu · Fremtiden",
+        h1="Fremtiden",
         lead="323,7 mia. kr. om året til børn, unge, uddannelse og bolig. Hvad hvis målet var barnet og den unge?",
         film="synlighednu-fremtidscirklen-16x9",
         content=content,
@@ -1717,17 +1712,17 @@ def natur() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Naturcirklen 2025</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
             <tbody>
-              <tr><td>Biodiversitet og landskab</td><td class="num">8,0</td><td class="num">37,7 %</td><td>Fordoblet siden 2015.</td></tr>
-              <tr><td>Landbrug m.v.</td><td class="num">7,1</td><td class="num">33,8 %</td><td>Nationale udgifter. EU-støtten kommer oveni.</td></tr>
-              <tr><td>Miljøadministration</td><td class="num">3,7</td><td class="num">17,7 %</td><td>Steget knap 60 % siden 2015.</td></tr>
-              <tr><td>Forureningsbekæmpelse</td><td class="num">0,8</td><td class="num">3,6 %</td><td>Lavere end i 2015, trods 10 generationsforureninger.</td></tr>
-              <tr><td>Affald</td><td class="num">0,5</td><td class="num">2,5 %</td><td>Det meste betales via kommunale takster.</td></tr>
-              <tr><td>Spildevand</td><td class="num">0,5</td><td class="num">2,5 %</td><td>Mere end tredoblet siden 2015.</td></tr>
-              <tr><td>Miljø-F&amp;U</td><td class="num">0,5</td><td class="num">2,2 %</td><td>Mindre end én procent af den mulige årlige renseregning.</td></tr>
+              <tr><td data-label="Område">Biodiversitet og landskab</td><td data-label="Mia. kr." class="num">8,0</td><td data-label="Andel" class="num">37,7 %</td><td data-label="Note">Fordoblet siden 2015.</td></tr>
+              <tr><td data-label="Område">Landbrug m.v.</td><td data-label="Mia. kr." class="num">7,1</td><td data-label="Andel" class="num">33,8 %</td><td data-label="Note">Nationale udgifter. EU-støtten kommer oveni.</td></tr>
+              <tr><td data-label="Område">Miljøadministration</td><td data-label="Mia. kr." class="num">3,7</td><td data-label="Andel" class="num">17,7 %</td><td data-label="Note">Steget knap 60 % siden 2015.</td></tr>
+              <tr><td data-label="Område">Forureningsbekæmpelse</td><td data-label="Mia. kr." class="num">0,8</td><td data-label="Andel" class="num">3,6 %</td><td data-label="Note">Lavere end i 2015, trods 10 generationsforureninger.</td></tr>
+              <tr><td data-label="Område">Affald</td><td data-label="Mia. kr." class="num">0,5</td><td data-label="Andel" class="num">2,5 %</td><td data-label="Note">Det meste betales via kommunale takster.</td></tr>
+              <tr><td data-label="Område">Spildevand</td><td data-label="Mia. kr." class="num">0,5</td><td data-label="Andel" class="num">2,5 %</td><td data-label="Note">Mere end tredoblet siden 2015.</td></tr>
+              <tr><td data-label="Område">Miljø-F&amp;U</td><td data-label="Mia. kr." class="num">0,5</td><td data-label="Andel" class="num">2,2 %</td><td data-label="Note">Mindre end én procent af den mulige årlige renseregning.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1784,7 +1779,7 @@ def natur() -> str:
         title="Drikkevand, pesticider og natur | Synlighed Nu",
         description="Drikkevand, pesticider og natur: se hvor lidt af det sårbare drikkevand der er beskyttet, og hvad det kan koste familien at rense vandet bagefter.",
         kicker="Natur",
-        h1="Synlighed Nu · Natur",
+        h1="Natur",
         lead="Kun 1,5 % af det sårbare drikkevandsareal er beskyttet efter 27 år. Hvad hvis målet var rent vand i hanen?",
         film="synlighednu-naturcirklen-16x9",
         content=content,
@@ -1809,17 +1804,17 @@ def folkestyre() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Folkestyrecirklen 2025</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
             <tbody>
-              <tr><td>Lovgivning, skat og finans</td><td class="num">52,4</td><td class="num">29,3 %</td><td>Fra 30,6 mia. kr. i 2015.</td></tr>
-              <tr><td>Grundforskning</td><td class="num">40,0</td><td class="num">22,4 %</td><td>Universiteter og forskningsfonde.</td></tr>
-              <tr><td>Generelle tjenester i.a.n.</td><td class="num">28,6</td><td class="num">16,0 %</td><td>Bl.a. EU-bidrag, valg og tværgående poster.</td></tr>
-              <tr><td>Offentlig gæld</td><td class="num">25,0</td><td class="num">14,0 %</td><td>Renter m.v. Steget igen fra 12,1 mia. kr. i 2020.</td></tr>
-              <tr><td>Udviklingsbistand</td><td class="num">22,4</td><td class="num">12,5 %</td><td>Steget 28,2 % siden 2015.</td></tr>
-              <tr><td>Fælles tjenester</td><td class="num">10,0</td><td class="num">5,6 %</td><td>Personale, indkøb, it og statistik.</td></tr>
-              <tr><td>F&amp;U generelt</td><td class="num">0,4</td><td class="num">0,2 %</td><td>Den mindste delpost.</td></tr>
+              <tr><td data-label="Område">Lovgivning, skat og finans</td><td data-label="Mia. kr." class="num">52,4</td><td data-label="Andel" class="num">29,3 %</td><td data-label="Note">Fra 30,6 mia. kr. i 2015.</td></tr>
+              <tr><td data-label="Område">Grundforskning</td><td data-label="Mia. kr." class="num">40,0</td><td data-label="Andel" class="num">22,4 %</td><td data-label="Note">Universiteter og forskningsfonde.</td></tr>
+              <tr><td data-label="Område">Generelle tjenester i.a.n.</td><td data-label="Mia. kr." class="num">28,6</td><td data-label="Andel" class="num">16,0 %</td><td data-label="Note">Bl.a. EU-bidrag, valg og tværgående poster.</td></tr>
+              <tr><td data-label="Område">Offentlig gæld</td><td data-label="Mia. kr." class="num">25,0</td><td data-label="Andel" class="num">14,0 %</td><td data-label="Note">Renter m.v. Steget igen fra 12,1 mia. kr. i 2020.</td></tr>
+              <tr><td data-label="Område">Udviklingsbistand</td><td data-label="Mia. kr." class="num">22,4</td><td data-label="Andel" class="num">12,5 %</td><td data-label="Note">Steget 28,2 % siden 2015.</td></tr>
+              <tr><td data-label="Område">Fælles tjenester</td><td data-label="Mia. kr." class="num">10,0</td><td data-label="Andel" class="num">5,6 %</td><td data-label="Note">Personale, indkøb, it og statistik.</td></tr>
+              <tr><td data-label="Område">F&amp;U generelt</td><td data-label="Mia. kr." class="num">0,4</td><td data-label="Andel" class="num">0,2 %</td><td data-label="Note">Den mindste delpost.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1892,7 +1887,7 @@ def folkestyre() -> str:
         title="Borgerinddragelse, høringer og kommune | Synlighed Nu",
         description="Borgerinddragelse, høringer og kommune: se forvaltningens udgifter, de omgjorte klagesager, og hvordan styret kan tjene borgeren bedre og hurtigere.",
         kicker="Folkestyre",
-        h1="Synlighed Nu · Folkestyre",
+        h1="Folkestyre",
         lead="178,8 mia. kr. om året til generelle offentlige tjenester. Hvad hvis forvaltningen blev målt på borgerens tid og resultat?",
         film="synlighednu-folkestyrecirklen-16x9",
         content=content,
@@ -2135,7 +2130,6 @@ def inspiration() -> str:
     content = f"""
     <section class="section open-section">
       <div class="wrap">
-        <h2>Det kan lade sig gøre</h2>
         <p>Vi samler lyspunkter fra Danmark og udlandet, hvor noget er gjort hurtigere, bedre eller billigere. Hvert kort har en kilde. Vi tager kun eksempler med, som vi kan efterprøve.</p>
         <div class="glow-grid">
 {inspiration_cards_html()}

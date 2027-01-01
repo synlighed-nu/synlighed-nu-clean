@@ -213,6 +213,10 @@ a:hover {
 
 .kicker {
   margin: 0 0 0.7rem;
+  color: #8d3b30;
+}
+
+.hero .kicker {
   color: var(--coral);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -788,6 +792,9 @@ tr:last-child td {
 
 .crumb a {
   color: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .page-hero {
@@ -796,6 +803,12 @@ tr:last-child td {
 
 .page-hero a {
   color: #fff;
+}
+
+.page-hero p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .bars {
@@ -865,7 +878,7 @@ tr:last-child td {
 
 .guess-kicker {
   margin: 0 0 0.35rem;
-  color: var(--coral-deep);
+  color: #8d3b30;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1089,6 +1102,10 @@ tr:last-child td {
     overflow-wrap: anywhere;
   }
 
+  .stack-table td.num {
+    text-align: left;
+  }
+
   .stack-table td::before {
     content: attr(data-label);
     display: block;
@@ -1154,6 +1171,13 @@ tr:last-child td {
   color: #fff;
 }
 
+.footer-nav a,
+.site-footer p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .footer-grid {
   display: grid;
   gap: 1.2rem;
@@ -1177,8 +1201,8 @@ tr:last-child td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.375rem;
-  height: 2.375rem;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   border-radius: 50%;
   color: #f4f7fb;
@@ -1226,7 +1250,7 @@ tr:last-child td {
 }
 
 .unfold-band .kicker {
-  color: #b86a2a;
+  color: #6e3d12;
 }
 
 .unfold-band h2 {
@@ -1299,6 +1323,7 @@ tr:last-child td {
 
   .hero .kicker {
     margin-bottom: 0.4rem;
+    color: var(--coral);
   }
 
   .hero h1 {
@@ -1344,7 +1369,7 @@ tr:last-child td {
   }
 
   .hero .btn {
-    min-height: 2.6rem;
+    min-height: 44px;
     padding: 0.45rem 0.95rem;
   }
 
