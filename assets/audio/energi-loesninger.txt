@@ -22,4 +22,8 @@ Atomkraft giver stabil strøm uden vind. Konventionel byggetid er cirka ti år. 
 
 Hvad koster det at få strømmen ind i hele elsystemet? Landvind går fra seksogtyve øre til en samlet nettoomkostning på seksogtredive til niogtredive øre. Havvind fra otteogfyrre til fireoghalvtreds til syvoghalvtreds. Marksolceller fra niogtyve til femoghalvtreds til tres. SMR fra otteogfirs til firs til enogfirs øre pr. kilowatt-time.
 
-Lokalt og centralt hænger sammen. Nettabet i distributionsnettet er knap fire procent. Rigsrevisionen vurderede i april to tusind og seksogtyve, at cirka halvfjerds procent af Energinets projekter var forsinkede.
+Lokalt: Solceller på tage, lokale batterier, landvind og fjernvarme leverer energi tæt på forbruget. Det mindsker tabet af strøm i nettet. Det lokale net taber knap fire procent ifølge Green Power Denmark. Lokale løsninger gør også forsyningen mere robust, hvis en storm eller en fejl rammer et stort kabel, et kraftværk eller det overordnede elnet.
+
+Centralt hænger sammen med det lokale. Rigsrevisionen vurderede i april to tusind og seksogtyve, at cirka halvfjerds procent af Energinets projekter var forsinkede.
+
+Vælg et svar, og se med det samme, om du gættede rigtigt.

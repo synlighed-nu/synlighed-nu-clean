@@ -315,7 +315,18 @@ AUDIO_SLUG = {
 
 
 def listen_player(slug: str, label: str = "Lyt til siden") -> str:
-    version = "?v=4" if slug == "forside" else "?v=2" if slug in {"fremtiden", "energi"} else ""
+    versions = {
+        "forside": "?v=5",
+        "om": "?v=2",
+        "energi": "?v=3",
+        "fremtiden": "?v=3",
+        "sundhed": "?v=2",
+        "natur": "?v=2",
+        "folkestyre": "?v=2",
+        "forsvar": "?v=2",
+        "energi-loesninger": "?v=2",
+    }
+    version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
     return f"""<div class="listen-player">
           <button class="listen-toggle" type="button" aria-pressed="false">{label}</button>
@@ -2195,6 +2206,7 @@ def vi_har_spurgt() -> str:
         title="Vi har spurgt: vores spørgsmål til myndigheder | Synlighed Nu",
         description="Se hvilke spørgsmål vi har sendt til myndigheder, hvornår vi sendte dem, og om vi har fået svar. Svar og tal lægger vi ind, når de kommer.",
         canonical=f"{SITE}/vi-har-spurgt",
+        audio_slug="vi-har-spurgt",
         body=body,
     )
 
