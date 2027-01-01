@@ -311,7 +311,7 @@ AUDIO_SLUG = {
 
 
 def listen_player(slug: str, label: str = "Lyt til siden") -> str:
-    version = "?v=2" if slug in {"fremtiden", "forside"} else ""
+    version = "?v=3" if slug == "forside" else "?v=2" if slug == "fremtiden" else ""
     src = f"/assets/audio/{slug}.mp3{version}"
     return f"""<div class="listen-player">
           <button class="listen-toggle" type="button" aria-pressed="false">{label}</button>
