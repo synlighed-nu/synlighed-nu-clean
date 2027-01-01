@@ -1521,9 +1521,22 @@ def fremtiden() -> str:
     </section>
 
     <section class="section">
+      <div class="wrap">
+        <h2 id="bolig-alder-fertilitet">Bolig, alder og fertilitet</h2>
+        <p>Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Faldet bliver mere stejlt fra midten af 30’erne. Kilde: <a href="https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/" rel="noopener noreferrer">Videnskab.dk, 16. januar 2023</a>.</p>
+        <p>Gennemsnitsalderen for førstegangsfødende kvinder var 30,3 år i 2024 mod 28,8 år i 2008. Kun 11 procent af førstegangsfødende var under 25 år i 2024, mod 21 procent i 2008. Kilde: <a href="https://www.dst.dk/nyt/51009" rel="noopener noreferrer">Danmarks Statistik, 11. februar 2025</a>.</p>
+        <p>I 2025 blev 6.336 børn født efter fertilitetsbehandling. Det er cirka hvert niende barn, cirka 11 procent. I 2020 var tallet 5.410 børn, cirka 9 procent. Kilde: <a href="https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling" rel="noopener noreferrer">Sundhedsdatastyrelsen via DR</a>.</p>
+        <p>Siden 2024 er der samlet afsat og tilført 230 mio. kr. til et forbedret behandlingstilbud på landets 9 offentlige fertilitetsklinikker. Tilbuddet giver op til seks forsøg til første og andet barn. Barn nummer to er gratis fra 1. december 2024. Kilde: <a href="https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf" rel="noopener noreferrer">svar om fertilitetsbehandling</a>.</p>
+        <p>En ny undersøgelse, omtalt af Politiken, peger på boligmarkedet som en mulig årsag til, at danskerne får færre børn. Kilde: <a href="https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt" rel="noopener noreferrer">Politiken</a>.</p>
+        <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 spurgt Sundhedsministeriet og opdaterer, når svaret kommer.</p>
+        <p class="question-inline">Hvad hvis vi målte, hvad dyre boliger til unge koster os i sundhedsvæsenet?</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
-        <p>Tallene bygger bl.a. på Danmarks Statistik, Børne- og Undervisningsministeriet og Danmarks Nationalbank. <a href="/metode">Se alle kilder og metode</a></p>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Sundhedsdatastyrelsen og Danmarks Nationalbank. <a href="/metode">Se alle kilder og metode</a></p>
       </div>
     </section>
 """
@@ -1758,6 +1771,11 @@ def metode() -> str:
         ("Rigsrevisionen", "", "Nævnt på forsvars- og folkestyresiden."),
         ("Krigsudredningen", "", "Nævnt på forsvarssiden, 2019."),
         ("World Bank fertility data via FRED", "https://fred.stlouisfed.org/series/SPDYNTFRTINDNK", "Fertilitet. Nævnt på fremtidssiden."),
+        ("Sundhedsdatastyrelsen via DR", "https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling", "Børn født efter fertilitetsbehandling, 2025 og 2020. Nævnt på fremtidssiden."),
+        ("Svar om fertilitetsbehandling", "https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf", "230 mio. kr. til de 9 offentlige fertilitetsklinikker. Nævnt på fremtidssiden."),
+        ("Politiken", "https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt", "Undersøgelse om boligmarkedet og færre børn, 31. december 2026. Nævnt på fremtidssiden."),
+        ("Videnskab.dk", "https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/", "Kvinders frugtbarhed efter alder, 16. januar 2023. Nævnt på fremtidssiden."),
+        ("Danmarks Statistik, NYT 11. februar 2025", "https://www.dst.dk/nyt/51009", "Gennemsnitsalder for førstegangsfødende, 2024 og 2008. Nævnt på fremtidssiden."),
         ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
         ("TALIS", "", "Nævnt på fremtidssiden, december 2025."),
         ("STIL", "", "Nævnt på fremtidssiden."),

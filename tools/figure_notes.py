@@ -194,6 +194,10 @@ FIGURES = {
             fig("297,7 mio. kr. og 643 mio. kr.", "2025", "Skatteministeriets regning til Kammeradvokaten og statens samlede forbrug.", "Kildelisten nævner Skatteudvalget og Økonomistyrelsen uden link."),
             fig("1,51", "2025", "Samlet fertilitet. 2024: 1,47. Reproduktionsniveau ca. 2,1. Sidst over 2,1 i 1968.", "Danmarks Statistik, FERT1", FERT1),
             fig("1.210.680 / 1.096.266 / 114.414 / 492.484", "2006–2025", "Fødte, døde, fødselsoverskud og nettoindvandring.", "Kildelisten nævner HISB3 og FOD11.", HISB3),
+            fig("Omkring 30 år", "Ikke et enkelt år", "Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Faldet bliver mere stejlt fra midten af 30’erne.", "Videnskab.dk, 16. januar 2023", "https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/"),
+            fig("30,3 år og 11 %", "2024", "Gennemsnitsalder for førstegangsfødende kvinder. 2008: 28,8 år. Andel af førstegangsfødende under 25 år. 2008: 21 %.", "Danmarks Statistik, NYT 11. februar 2025", "https://www.dst.dk/nyt/51009"),
+            fig("6.336 børn og ca. 11 %", "2025", "Børn født efter fertilitetsbehandling. Cirka hvert niende barn. I 2020: 5.410 børn, cirka 9 %.", "Sundhedsdatastyrelsen via DR", "https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling"),
+            fig("230 mio. kr.", "Siden 2024", "Samlet afsat og tilført til et forbedret tilbud på landets 9 offentlige fertilitetsklinikker. Op til seks forsøg til første og andet barn. Barn nummer to gratis fra 1. december 2024.", "Svar om fertilitetsbehandling, 3. november 2026", "https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf"),
         ],
     },
     "natur": {
