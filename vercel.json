@@ -8,6 +8,12 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/energi", "destination": "/energi/index.html" },
+    { "source": "/energi/loesninger", "destination": "/energi/loesninger/index.html" },
+    { "source": "/energi/omraader", "destination": "/energi/omraader/index.html" },
+    { "source": "/energi/klimamaal", "destination": "/energi/klimamaal/index.html" },
+    { "source": "/energi/forude", "destination": "/energi/forude/index.html" },
+    { "source": "/energi/regnskabet", "destination": "/energi/regnskabet/index.html" },
+    { "source": "/energi/agilt", "destination": "/energi/agilt/index.html" },
     { "source": "/sundhed", "destination": "/sundhed/index.html" },
     { "source": "/forsvar", "destination": "/forsvar/index.html" },
     { "source": "/fremtiden", "destination": "/fremtiden/index.html" },
