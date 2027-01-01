@@ -25,6 +25,12 @@ PAGES = (
     "visioner",
     "metode",
     "om",
+    "energi-loesninger",
+    "energi-omraader",
+    "energi-klimamaal",
+    "energi-forude",
+    "energi-regnskabet",
+    "energi-agilt",
 )
 
 

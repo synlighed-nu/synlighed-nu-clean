@@ -81,7 +81,7 @@
             <input class="listen-seek" id="listen-seek-energi" type="range" min="0" max="1000" value="0" step="1" disabled>
             <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
           </div>
-          <audio class="listen-audio" preload="none" src="/assets/audio/energi.mp3"></audio>
+          <audio class="listen-audio" preload="none" src="/assets/audio/energi.mp3?v=2"></audio>
         </div>
       </div>
     </section>
@@ -220,231 +220,6 @@
         </div>
       </div>
     </section>
-    <section class="section section-alt" id="sammenlign">
-      <div class="wrap">
-        <h2>Ni energiløsninger</h2>
-        <p>Et nøgternt overblik over ni måder at skaffe strøm, balance, varme og lagring. Vi udpeger ikke én vinder. Tallene står åbent, og kilderne står nederst.</p>
-
-        <div class="guess" id="gaet">
-          <h3>Hvad tror du? – Gæt før du ser tallene</h3>
-          <p class="muted">Tre korte spørgsmål. Du kan gætte med det samme og se det rigtige svar.</p>
-          <p class="guess-status" id="gaet-status">Afstemningen åbner snart.</p>
-
-          <article class="guess-card" data-question="hurtigere" data-correct="A">
-            <p class="guess-kicker">Hurtigere</p>
-            <h4>Hvor lang tid tager det typisk at bygge en stor solcellepark i Danmark, når den endelige investeringsbeslutning er taget?</h4>
-            <div class="guess-choices">
-              <button type="button" class="guess-choice" data-choice="A">A: Omkring et halvt år</button>
-              <button type="button" class="guess-choice" data-choice="B">B: Omkring 2 år</button>
-              <button type="button" class="guess-choice" data-choice="C">C: Omkring 5 år</button>
-              <button type="button" class="guess-choice" data-choice="D">D: Omkring 10 år</button>
-            </div>
-            <div class="guess-result" hidden>
-              <p class="guess-verdict"></p>
-              <p><strong>Fakta.</strong> Energistyrelsen angiver 0,5 års byggetid for marksolceller (2025-data). Planlægning, tilladelser og nettilslutning kommer oveni. Den generelle frist for myndighedernes behandling af tilladelser på land er 2 år – og planproces og nettilslutning tæller ikke med.</p>
-              <div class="guess-bars" aria-label="Fordeling af svar" hidden>
-                <div class="guess-bar" data-choice="A"><span>A</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="B"><span>B</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="C"><span>C</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="D"><span>D</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-              </div>
-              <p class="guess-total">Afstemningen åbner snart.</p>
-              <p class="guess-note" hidden>Du er blandt de første, der har svaret.</p>
-            </div>
-          </article>
-
-          <article class="guess-card" data-question="billigere" data-correct="A">
-            <p class="guess-kicker">Billigere</p>
-            <h4>Hvad koster det ifølge en beregning fra december 2026 at producere én kWh strøm fra landvind og fra havvind i Danmark i 2035?</h4>
-            <div class="guess-choices">
-              <button type="button" class="guess-choice" data-choice="A">A: Landvind ca. 26 øre og havvind ca. 48 øre</button>
-              <button type="button" class="guess-choice" data-choice="B">B: Landvind ca. 48 øre og havvind ca. 26 øre</button>
-              <button type="button" class="guess-choice" data-choice="C">C: Begge ca. 80 øre</button>
-              <button type="button" class="guess-choice" data-choice="D">D: Landvind ca. 10 øre og havvind ca. 15 øre</button>
-            </div>
-            <div class="guess-result" hidden>
-              <p class="guess-verdict"></p>
-              <p><strong>Fakta.</strong> Ea Energianalyse (for Green Power Denmark, dec. 2026) beregner 26 øre/kWh for landvind og 48 øre/kWh for havvind. Regnes systemomkostninger med, bliver nettoomkostningen 36–39 øre/kWh for landvind og 54–57 øre/kWh for havvind.</p>
-              <div class="guess-bars" aria-label="Fordeling af svar" hidden>
-                <div class="guess-bar" data-choice="A"><span>A</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="B"><span>B</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="C"><span>C</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="D"><span>D</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-              </div>
-              <p class="guess-total">Afstemningen åbner snart.</p>
-              <p class="guess-note" hidden>Du er blandt de første, der har svaret.</p>
-            </div>
-          </article>
-
-          <article class="guess-card" data-question="regler" data-correct="C">
-            <p class="guess-kicker">Regler og elnet</p>
-            <h4>I november 2026 fordelte Energinet plads i det overordnede elnet. Hvor mange af 90 tilslutningsparate produktionsprojekter i kategori 2 var der plads til på elnettets »motorveje«?</h4>
-            <div class="guess-choices">
-              <button type="button" class="guess-choice" data-choice="A">A: Alle 90</button>
-              <button type="button" class="guess-choice" data-choice="B">B: 75</button>
-              <button type="button" class="guess-choice" data-choice="C">C: 48</button>
-              <button type="button" class="guess-choice" data-choice="D">D: 10</button>
-            </div>
-            <div class="guess-result" hidden>
-              <p class="guess-verdict"></p>
-              <p><strong>Fakta.</strong> Der var plads til 48 af 90. Samtidig oplyste Energinet, at der ikke var ledig kapacitet til nye selvstændige batterianlæg og datacentre.</p>
-              <div class="guess-bars" aria-label="Fordeling af svar" hidden>
-                <div class="guess-bar" data-choice="A"><span>A</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="B"><span>B</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="C"><span>C</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-                <div class="guess-bar" data-choice="D"><span>D</span><span class="guess-bar-track"><span class="guess-bar-fill"></span></span><span class="guess-bar-value">–</span></div>
-              </div>
-              <p class="guess-total">Afstemningen åbner snart.</p>
-              <p class="guess-note" hidden>Du er blandt de første, der har svaret.</p>
-            </div>
-          </article>
-        </div>
-
-        <h3>Rammen, der styrer farten, prisen og robustheden</h3>
-        <div class="frame-grid">
-          <article class="frame-card">
-            <h4>Regler – tilladelser, nettilslutning og tariffer</h4>
-            <p>Et anlæg kan ofte bygges hurtigere, end det kan få tilladelser og blive koblet på elnettet. Energistyrelsens byggetider regnes som udgangspunkt fra investeringsbeslutningen, når finansiering og tilladelser er på plads.</p>
-            <p>Den generelle sagsbehandlingsfrist er 2 år for VE på land og 3 år på havet. Planproces, nettilslutning og klager ligger uden for fristen.</p>
-            <p>Den 30. november 2026 oplyste Energinet, at der ikke kunne indgås nye aftaler for selvstændige batterier og datacentre. Ved fordelingen 13. november var der plads på transmissionsnettets »motorveje« til 48 af 90 tilslutningsparate projekter i kategori 2.</p>
-          </article>
-          <article class="frame-card">
-            <h4>Lokal over for central – og robusthed</h4>
-            <p><strong>Lokalt:</strong> Solceller på tage, lokale batterier, landvind og fjernvarme leverer energi tæt på forbruget, mindsker nettab (knap 4 % i distributionsnettet ifølge <a href="https://greenpowerdenmark.dk/nyheder/uundgaaeligt-nettab-koster-elnetselskaber-dyrt" target="_blank" rel="noopener noreferrer">Green Power Denmark</a>) og gør forsyningen mere robust, hvis et stort kabel, et kraftværk eller det overordnede net rammes af storm, fejl eller afbrydelser.</p>
-            <p><strong>Centralt:</strong> Havvind, centrale værker og udlandsforbindelser samler og fordeler strøm mellem landsdele og nabolande, men kræver store netudbygninger. <a href="https://www.rigsrevisionen.dk/revisionssager-arkiv/2026/apr/beretning-om-energinets-udbygning-af-elnettet" target="_blank" rel="noopener noreferrer">Rigsrevisionen</a> vurderede i april 2026, at ca. 70 % af Energinets projekter var forsinkede.</p>
-            <p><strong>Sammen:</strong> Lokale og centrale løsninger er afhængige af hinanden. Batterier kan stadig tilsluttes sammen med sol- eller vindparker inden for anlæggets eksisterende stik.</p>
-          </article>
-        </div>
-
-        <h3>Sammenlign de ni løsninger</h3>
-        <div class="sort-bar" role="group" aria-label="Visning af energiløsninger">
-          <button type="button" class="sort-btn is-active" data-sort="alle" aria-pressed="true">Alle 9</button>
-          <button type="button" class="sort-btn" data-sort="hurtigere" aria-pressed="false">Hurtigere</button>
-          <button type="button" class="sort-btn" data-sort="billigere" aria-pressed="false">Billigere</button>
-          <button type="button" class="sort-btn" data-sort="bedre" aria-pressed="false">Bedre (efter opgave)</button>
-        </div>
-        <div class="sort-bar task-bar" id="opgave-filtre" role="group" aria-label="Filtrer efter opgave" hidden>
-          <button type="button" class="sort-btn" data-task="Strøm her og nu" aria-pressed="false">Strøm her og nu</button>
-          <button type="button" class="sort-btn" data-task="Balance over timer" aria-pressed="false">Balance over timer</button>
-          <button type="button" class="sort-btn" data-task="Stabil strøm uden vind" aria-pressed="false">Stabil strøm uden vind</button>
-          <button type="button" class="sort-btn" data-task="Varme" aria-pressed="false">Varme</button>
-          <button type="button" class="sort-btn" data-task="Langtidslagring" aria-pressed="false">Langtidslagring</button>
-        </div>
-        <p class="muted" id="sortering-note">Alle ni løsninger, i den rækkefølge de er beskrevet.</p>
-
-        <div class="callout">
-          <strong>Sådan læses tallene.</strong> Byggetid er efter investeringsbeslutning. Alle priser er i øre/kWh (100 øre = 1 kr.). Danske tal er brugt, hvor de findes. Udenlandske tal er mærket. Ingen enkelt dansk kilde dækker alle ni teknologier.
-        </div>
-
-        <div class="table-wrap solutions-wrap">
-          <table class="solutions" id="loesninger">
-            <thead>
-              <tr>
-                <th>Løsning</th>
-                <th>Hurtigere</th>
-                <th>Billigere</th>
-                <th>Bedre</th>
-                <th>Flaskehals</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-order="1" data-speed="0" data-price="29" data-price-group="0" data-tasks="Strøm her og nu">
-                <td data-label="Løsning"><strong>Solceller (mark / tag)</strong><span class="task-tags">Strøm her og nu</span></td>
-                <td data-label="Hurtigere">Mark 0,5 år. Tag er sat til 0 år i Energistyrelsens beregninger. Tilladelser og net kommer oveni.</td>
-                <td data-label="Billigere">Mark 29 øre/kWh el (DK 2035, Ea/GPD). Tag ca. 55 privat / ca. 38 erhverv, beregnet på ENS 2025-data, ekskl. moms.</td>
-                <td data-label="Bedre">Strøm, når solen skinner. Tage udnytter eksisterende bygninger tæt på forbruget.</td>
-                <td data-label="Flaskehals">Elnet, arealer og lave priser i soltimer.</td>
-              </tr>
-              <tr data-order="2" data-speed="0.25" data-price="147" data-price-group="1" data-tasks="Balance over timer">
-                <td data-label="Løsning"><strong>Batterier (storskala / lokalt lager)</strong><span class="task-tags">Balance over timer</span></td>
-                <td data-label="Hurtigere">0,25 år til selve anlægget. Nettilslutning kunne i 2024 forsinke op til 18 måneder.</td>
-                <td data-label="Billigere">147–204 øre/kWh fra 4-timers lager inkl. opladning (USA, Lazard 2026). Ingen sammenlignelig dansk lagringspris.</td>
-                <td data-label="Bedre">Flytter strøm over få timer og balancerer nettet (ca. 91 % virkningsgrad).</td>
-                <td data-label="Flaskehals">Ingen ledig netkapacitet til nye selvstændige batterier (nov. 2026).</td>
-              </tr>
-              <tr data-order="3" data-speed="1.5" data-price="26" data-price-group="0" data-tasks="Strøm her og nu">
-                <td data-label="Løsning"><strong>Vind (landvind / havvind)</strong><span class="task-tags">Strøm her og nu</span></td>
-                <td data-label="Hurtigere">Land: 2–3 års planlægning + 1,5 års bygning. Hav: 3,5 års bygning.</td>
-                <td data-label="Billigere">Land 26 øre/kWh el. Hav 48 øre/kWh el (DK 2035, Ea/GPD).</td>
-                <td data-label="Bedre">Store mængder strøm, når det blæser. Havvind har flere fuldlasttimer.</td>
-                <td data-label="Flaskehals">Planlægning, tilladelser og nettilslutning.</td>
-              </tr>
-              <tr data-order="4" data-speed="0" data-price="33" data-price-group="0" data-tasks="Balance over timer|Stabil strøm uden vind">
-                <td data-label="Løsning"><strong>Vand (nordisk vandkraft via kabler)</strong><span class="task-tags">Balance over timer · Stabil strøm uden vind</span></td>
-                <td data-label="Hurtigere">Eksisterende kabler til Norge (1.632 MW) og Sverige (2.015 MW) bruges nu.</td>
-                <td data-label="Billigere">33–34 øre/kWh for ny norsk vandkraft (NVE 2026) – ikke dansk importpris.</td>
-                <td data-label="Bedre">Fleksibel strøm fra nordiske vandmagasiner, når vind og sol mangler.</td>
-                <td data-label="Flaskehals">Begrænset kabelkapacitet og fornyelse af ældre forbindelser.</td>
-              </tr>
-              <tr data-order="5" data-speed="0.5" data-price="94" data-price-group="1" data-tasks="Varme|Langtidslagring">
-                <td data-label="Løsning"><strong>Fjernvarme (varmepumper, overskudsvarme, varmelager)</strong><span class="task-tags">Varme · Langtidslagring</span></td>
-                <td data-label="Hurtigere">Store varmepumper 0,5–0,7 år. Varmelagre 1–2 år. Rør kommer oveni.</td>
-                <td data-label="Billigere">Ca. 94 øre/kWh varme (dansk forbrugerpris inkl. moms, aug. 2026, Forsyningstilsynet).</td>
-                <td data-label="Bedre">Varme til mange boliger og lagring fra timer til sæsoner.</td>
-                <td data-label="Flaskehals">Kræver fjernvarmerør og supplerende varme på de koldeste dage.</td>
-              </tr>
-              <tr data-order="6" data-speed="1" data-price="115" data-price-group="0" data-tasks="Stabil strøm uden vind">
-                <td data-label="Løsning"><strong>Gas (naturgas / biogas til reservekraft)</strong><span class="task-tags">Stabil strøm uden vind</span></td>
-                <td data-label="Hurtigere">Gasmotor 1 år. Gasturbine 1,5–2,5 år. Nyt biogasanlæg 2 år.</td>
-                <td data-label="Billigere">Gasturbine 115–208 øre/kWh el afhængigt af driftstimer (DK 2050). Biogas ca. 140 øre/kWh el alene for brændslet.</td>
-                <td data-label="Bedre">Regulerbar reservekraft, når sol, vind og lagre ikke er nok. <a href="https://www.biogas.dk/biogas-daekker-over-40-procent-af-danmarks-gasforbrug/" target="_blank" rel="noopener noreferrer">Biogas</a> dækkede &gt;40 % af DK's gasforbrug i 2025.</td>
-                <td data-label="Flaskehals">Brændsels- og CO₂-pris samt begrænset biogas.</td>
-              </tr>
-              <tr data-order="7" data-speed="1" data-price="999" data-price-group="1" data-tasks="Stabil strøm uden vind|Varme">
-                <td data-label="Løsning"><strong>Gasbrændselsceller (SOFC)</strong><span class="task-tags">Stabil strøm uden vind · Varme</span></td>
-                <td data-label="Hurtigere">1 års byggetid (ældre dataark).</td>
-                <td data-label="Billigere">Ingen aktuel sammenlignelig pris – ældre datagrundlag fra 2018.</td>
-                <td data-label="Bedre">Omdanner gas til el uden forbrænding med høj elvirkningsgrad (ca. 60 %) plus lokal varme.</td>
-                <td data-label="Flaskehals">Dyr nicheteknologi og gammelt datagrundlag.</td>
-              </tr>
-              <tr data-order="8" data-speed="2.25" data-price="103" data-price-group="1" data-tasks="Langtidslagring">
-                <td data-label="Løsning"><strong>Brint (elektrolyse og lagring / Power-to-X)</strong><span class="task-tags">Langtidslagring</span></td>
-                <td data-label="Hurtigere">2,25–2,75 år for 100 MW elektrolyse.</td>
-                <td data-label="Billigere">Ca. 103–120 øre/kWh brint (34–40 kr./kg, DK 2025, EU Hydrogen Observatory) – brint, ikke el tilbage.</td>
-                <td data-label="Bedre">Langtidslagring, industri og brændstoffer, hvor direkte el er vanskelig (ca. 60–61 % virkningsgrad).</td>
-                <td data-label="Flaskehals">Pris, manglende købere samt el- og brintinfrastruktur.</td>
-              </tr>
-              <tr data-order="9" data-speed="4" data-price="88" data-price-group="0" data-tasks="Stabil strøm uden vind">
-                <td data-label="Løsning"><strong>Atomkraft (konventionel / SMR)</strong><span class="task-tags">Stabil strøm uden vind</span></td>
-                <td data-label="Hurtigere">Konventionel ca. 10 år (NVE). SMR 4 års bygning, men næppe i drift i Danmark før efter 2040.</td>
-                <td data-label="Billigere">SMR 88 øre/kWh el (DK 2035, Ea/GPD; 75 øre i 2040 i ENS-analyse). Konventionel 136 øre/kWh (Norge 2026).</td>
-                <td data-label="Bedre">Stabil strøm uafhængigt af vind og sol, evt. med fjernvarme.</td>
-                <td data-label="Flaskehals">Lovgivning, regulering, placering, affald og usikre investeringer.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout system-cost">
-          <strong>Hvad koster det at få strømmen ind i hele elsystemet?</strong>
-          <p>Ea Energianalyse har i december 2026 beregnet både produktionspris og samlet nettoomkostning. Analysen er bestilt af brancheorganisationen Green Power Denmark.</p>
-          <ul class="list-clean">
-            <li>Landvind: produktion 26 øre/kWh → samlet nettoomkostning 36–39 øre/kWh</li>
-            <li>Havvind: 48 → 54–57 øre/kWh</li>
-            <li>Marksolceller: 29 → 55–60 øre/kWh</li>
-            <li>SMR: 88 → 80–81 øre/kWh</li>
-          </ul>
-        </div>
-
-        <div class="sources">
-          <h3>Kilder</h3>
-          <ul class="list-clean">
-            <li><a href="https://ens.dk/analyser-og-statistik/teknologikatalog-produktion-af-el-og-fjernvarme" target="_blank" rel="noopener noreferrer">Energistyrelsen: Teknologikatalog for produktion af el og fjernvarme</a></li>
-            <li><a href="https://ens.dk/analyser-og-statistik/teknologikatalog-energilagring" target="_blank" rel="noopener noreferrer">Energistyrelsen: Teknologikatalog for energilagring</a></li>
-            <li><a href="https://ens.dk/analyser-og-statistik/teknologikatalog-fornybare-braendstoffer" target="_blank" rel="noopener noreferrer">Energistyrelsen: Teknologikatalog for fornybare brændstoffer</a></li>
-            <li><a href="https://ens.dk/energikilder/opstilling-af-vedvarende-energi/tidsfrister" target="_blank" rel="noopener noreferrer">Energistyrelsen: Tidsfrister for tilladelser til vedvarende energi</a></li>
-            <li><a href="https://greenpowerdenmark.dk/files/media/document/OmkostningerElproduktionDanmark_0.pdf" target="_blank" rel="noopener noreferrer">Ea Energianalyse for Green Power Denmark, dec. 2026</a></li>
-            <li><a href="https://via.ritzau.dk/pressemeddelelse/15320214/ingen-kapacitet-til-fordeling-i-kategori-3-og-4-alle-veje-skal-afsoges-for-at-batterier-kan-tilsluttes-og-datacentre-fa-strom?publisherId=10304728&amp;lang=da" target="_blank" rel="noopener noreferrer">Energinet: Nettilslutning i kategori 2–4, 30. nov. 2026</a></li>
-            <li><a href="https://www.rigsrevisionen.dk/revisionssager-arkiv/2026/apr/beretning-om-energinets-udbygning-af-elnettet" target="_blank" rel="noopener noreferrer">Rigsrevisionen om Energinets udbygning af elnettet, april 2026</a></li>
-            <li><a href="https://forsyningstilsynet.dk/analyser-og-tal/forbrugerpriser/fjernvarmepriser" target="_blank" rel="noopener noreferrer">Forsyningstilsynet: Fjernvarmepriser</a></li>
-            <li><a href="https://www.nve.no/nytt-fra-nve/nyheter-energi/nve-publiserer-oppdaterte-energikostnader-for-ulike-typer-kraftproduksjon/" target="_blank" rel="noopener noreferrer">NVE (Norge), okt. 2026</a></li>
-            <li><a href="https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf" target="_blank" rel="noopener noreferrer">Lazard LCOE+ 2026</a></li>
-            <li><a href="https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20costs%202025.xlsx" target="_blank" rel="noopener noreferrer">European Hydrogen Observatory</a></li>
-            <li><a href="https://ens.dk/media/8417/download" target="_blank" rel="noopener noreferrer">Ea Energianalyse og VTT for Energistyrelsen: SMR-analyse, feb. 2026</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
     <section class="section">
       <div class="wrap">
@@ -462,90 +237,41 @@
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="sammenlign">
       <div class="wrap">
-        <h2>Ti områder i energicirklen</h2>
-        <div class="table-wrap anker-wrap">
-          <table class="anker-table">
-            <thead>
-              <tr><th>Område</th><th class="num">Udgangspunkt</th><th class="num">Spænd</th><th>Officielt anker</th></tr>
-            </thead>
-            <tbody>
-              <tr><td data-label="Område">Vind</td><td class="num" data-label="Udgangspunkt">105 mia. kr.</td><td class="num" data-label="Spænd">80–135</td><td data-label="Officielt anker">Ultimo 2025: 2.636 MW havvind og 4.873 MW landvind (<a href="https://cdn2.gopublic.dk/kefm/Media/639305196738146647/energi-og-forsyningspolitisk-redegoerelse-2026.pdf" target="_blank" rel="noopener noreferrer">KEFM, 2026</a>).</td></tr>
-              <tr><td data-label="Område">Elnettet</td><td class="num" data-label="Udgangspunkt">95 mia. kr.</td><td class="num" data-label="Spænd">70–125</td><td data-label="Officielt anker">Distributionsselskaberne investerede 5,6 mia. kr. i 2024 (<a href="https://www.greenpowerdenmark.dk/nyheder/elnetselskaberne-fordobler-deres-investeringer-lokale-elnet" target="_blank" rel="noopener noreferrer">Green Power Denmark</a>). Energinet investerede 8,5 mia. kr. i 2025 (<a href="https://www.energinet.dk/media/2andqzbo/energinet-integreret-a-rsrapport-2025-web.pdf" target="_blank" rel="noopener noreferrer">Energinet, årsrapport 2025</a>).</td></tr>
-              <tr><td data-label="Område">Fjernvarme</td><td class="num" data-label="Udgangspunkt">80 mia. kr.</td><td class="num" data-label="Spænd">55–115</td><td data-label="Officielt anker">2.218 MW el-baseret varmeproduktion – en tredobling på fem år (<a href="https://danskfjernvarme.dk/aktuelt/nyheder/2024/elektrificeringen-tager-fart-i-fjernvarmen" target="_blank" rel="noopener noreferrer">Dansk Fjernvarme / Energistyrelsen, 2024</a>).</td></tr>
-              <tr><td data-label="Område">Sol</td><td class="num" data-label="Udgangspunkt">42 mia. kr.</td><td class="num" data-label="Spænd">32–55</td><td data-label="Officielt anker">Pr. 30. september 2026: 175.455 anlæg på 5.468 MW (<a href="https://ens.dk/media/8490/download" target="_blank" rel="noopener noreferrer">Energistyrelsen</a>).</td></tr>
-              <tr><td data-label="Område">Biogas</td><td class="num" data-label="Udgangspunkt">28 mia. kr.</td><td class="num" data-label="Spænd">14–40</td><td data-label="Officielt anker"><a href="https://www.biogas.dk/wp-content/uploads/2025/11/Biogas-Outlook-2025-09-02.pdf" target="_blank" rel="noopener noreferrer">Biogas Danmark</a> opgør 12 mia. kr. i anlæg frem til 2024; dertil kommer offentlig støtte.</td></tr>
-              <tr><td data-label="Område">Forskning</td><td class="num" data-label="Udgangspunkt">20 mia. kr.</td><td class="num" data-label="Spænd">14–28</td><td data-label="Officielt anker"><a href="https://eudp.dk/om-eudp" target="_blank" rel="noopener noreferrer">EUDP</a> har siden 2007 støttet over 1.300 projekter med 7 mia. kr.</td></tr>
-              <tr><td data-label="Område">Tilskud</td><td class="num" data-label="Udgangspunkt">12 mia. kr.</td><td class="num" data-label="Spænd">7–18</td><td data-label="Officielt anker"><a href="https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/bygningspuljen-opsplittet-i-puljer" target="_blank" rel="noopener noreferrer">Bygningspuljen</a>, <a href="https://ens.dk/tilskud-og-puljer/tilskuds-stoetteordninger/varmepumpepuljen" target="_blank" rel="noopener noreferrer">Varmepumpepuljen</a> og grøn <a href="https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag" target="_blank" rel="noopener noreferrer">BoligJobordning</a>.</td></tr>
-              <tr><td data-label="Område">Brint og PtX</td><td class="num" data-label="Udgangspunkt">10 mia. kr.</td><td class="num" data-label="Spænd">5–18</td><td data-label="Officielt anker">Kun faktisk afholdte og fast besluttede investeringer frem til 2026, bl.a. <a href="https://eifo.dk/videnshub/verdens-stoerste-e-metanolanlaeg-i-kassoe" target="_blank" rel="noopener noreferrer">Kassø</a>.</td></tr>
-              <tr><td data-label="Område">Jordvarme</td><td class="num" data-label="Udgangspunkt">8 mia. kr.</td><td class="num" data-label="Spænd">5–13</td><td data-label="Officielt anker">Geotermi og private jordvarmeanlæg. Luftvarmepumper er holdt ude.</td></tr>
-              <tr><td data-label="Område">Batterier</td><td class="num" data-label="Udgangspunkt">5 mia. kr.</td><td class="num" data-label="Spænd">2–10</td><td data-label="Officielt anker">Storskala når ca. 430 MW i 2026 (<a href="https://modoenergy.com/research/en/denmark-bess-buildout-2026-co-location-grid-connections-forecast-2030" target="_blank" rel="noopener noreferrer">Modo Energy</a>). Elbilbatterier er ikke talt med.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">Historisk driftsstøtte (PSO) er holdt ude af vind. Energinets kommende plan om 14 elmotorveje ligger efter 2026 og er ikke medregnet.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>Hvor langt er vi i klimamålene?</h2>
-        <p>Danmark var i 2024 nået ca. 53 % ned i drivhusgasudledning siden 1990 (36,6 mio. ton mod 78,5 mio. ton). Kilde: <a href="https://cdn2.gopublic.dk/kefm/Media/639247150642297534/KF26_Del1.pdf" target="_blank" rel="noopener noreferrer">Klimastatus og -fremskrivning 2026</a>. De nemmeste procenter er taget. Den største og dyreste del ligger stadig foran os.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>År</th><th>Mål</th><th>KF26-skøn</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>2025</td><td>50–54 %</td><td>ca. 57 %</td><td>Skønnes opfyldt</td></tr>
-              <tr><td>2030</td><td>70 %</td><td>ca. 70 %</td><td>Klimarådet: ikke anskueliggjort</td></tr>
-              <tr><td>2035</td><td>82 %</td><td>ca. 80 %</td><td>Manko på 1,9 mio. ton</td></tr>
-              <tr><td>2045</td><td>100 %</td><td>ca. 87 %</td><td>Manko på 10,1 mio. ton</td></tr>
-              <tr><td>2050</td><td>100 % / 110 %</td><td>ca. 89 %</td><td>Manko på 8,9 / 16,7 mio. ton</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><a href="https://cdn2.gopublic.dk/kefm/Media/639247150642297534/KF26_Del1.pdf" target="_blank" rel="noopener noreferrer">KF26</a> skønner en snæver margen på 0,4 mio. ton til 2030-målet. <a href="https://klimaraadet.dk/da/rapport/statusrapport-2026" target="_blank" rel="noopener noreferrer">Klimarådet</a> vurderer i Statusrapport 2026, at målet ikke længere er anskueliggjort. Det er på ingen måde for sent at tænke mere agilt, netop fordi de største investeringer stadig venter.</p>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="wrap">
-        <h2>Hvad venter forude?</h2>
+        <h2>Læs videre om energi</h2>
         <div class="cards">
-          <article class="card"><h3>14 elmotorveje</h3><p class="amount">Op mod 94 mia. kr.</p><p><a href="https://www.energinet.dk/om-nyheder/nyheder/2026/12/16/14-store-projekter-skal-styrke-danmarks-elmotorveje/" target="_blank" rel="noopener noreferrer">Energinets plan</a> for 400 kV-nettet frem mod 2036–2041. Betales over elforbrugernes tariffer.</p></article>
-          <article class="card"><h3>2035-målet</h3><p class="amount">60 mia. kr.</p><p>4 mia. kr. årligt i 15 år fra 2034. Virkemidlerne er endnu ikke konkret besluttet. Kilde: <a href="https://www.kefm.dk/aktuelt/nyheder/2025/dec/regeringen-fastsaetter-et-af-verdens-hoejeste-2035-klimamaal" target="_blank" rel="noopener noreferrer">Klima-, Energi- og Forsyningsministeriet</a>.</p></article>
-          <article class="card"><h3>CCS-puljer</h3><p class="amount">Ca. 38 mia. kr.</p><p>Driftsstøtte pr. lagret ton CO₂. Øger ikke elnettets kapacitet. Kilde: <a href="https://ens.dk/sites/ens.dk/files/aftale_om_styrkede_rammevilkaar_for_ccs_i_danmark_af_20._september_2023.pdf" target="_blank" rel="noopener noreferrer">CCS-aftalen 2023</a>.</p></article>
-          <article class="card"><h3>Lokalt elnet</h3><p class="amount">Ca. 8,5 mia. kr./år</p><p>Fra 3,5 mia. kr. i 2022 til 7 mia. kr. i 2025, med udsigt til ca. 8,5 mia. kr. årligt. Kilde: <a href="https://greenpowerdenmark.dk/nyheder/elnetselskaber-lytter-til-kundernes-behov-investerer-derefter" target="_blank" rel="noopener noreferrer">Green Power Denmark</a>.</p></article>
+          <article class="card">
+            <h3>Ni energiløsninger</h3>
+            <p>Et nøgternt overblik over ni måder at skaffe strøm, balance, varme og lagring. Vi udpeger ikke én vinder. Tallene står åbent, og kilderne står nederst.</p>
+            <p><a class="btn btn-line" href="/energi/loesninger">Læs mere</a></p>
+          </article>
+          <article class="card" id="omraader">
+            <h3>Ti områder i energicirklen</h3>
+            <p>Historisk driftsstøtte (PSO) er holdt ude af vind. Energinets kommende plan om 14 elmotorveje ligger efter 2026 og er ikke medregnet.</p>
+            <p><a class="btn btn-line" href="/energi/omraader">Læs mere</a></p>
+          </article>
+          <article class="card" id="klimamaal">
+            <h3>Hvor langt er vi i klimamålene?</h3>
+            <p>Danmark var i 2024 nået ca. 53 % ned i drivhusgasudledning siden 1990 (36,6 mio. ton mod 78,5 mio. ton). De nemmeste procenter er taget. Den største og dyreste del ligger stadig foran os.</p>
+            <p><a class="btn btn-line" href="/energi/klimamaal">Læs mere</a></p>
+          </article>
+          <article class="card" id="forude">
+            <h3>Hvad venter forude?</h3>
+            <p>14 elmotorveje, op mod 94 mia. kr. 2035-målet, 60 mia. kr. CCS-puljer, ca. 38 mia. kr. Lokalt elnet, ca. 8,5 mia. kr./år.</p>
+            <p><a class="btn btn-line" href="/energi/forude">Læs mere</a></p>
+          </article>
+          <article class="card" id="regnskabet">
+            <h3>Det der ikke står i energiregnskabet</h3>
+            <p>Ingen opgør samlet, hvad beskyttelsen af centraliseret energiinfrastruktur koster på tværs af forsvar, beredskab og elregningen.</p>
+            <p><a class="btn btn-line" href="/energi/regnskabet">Læs mere</a></p>
+          </article>
+          <article class="card" id="agilt">
+            <h3>Hvad hvis vi byggede mere agilt?</h3>
+            <p>Vi har ikke brug for flere subsidier til det gamle system. Vi har brug for synlighed, lokale løsninger og ærlige regnestykker.</p>
+            <p><a class="btn btn-line" href="/energi/agilt">Læs mere</a></p>
+          </article>
         </div>
-        <p><a href="https://borsen.dk/nyheder/virksomheder/radgivere-forsvar-og-oprustning-fylder-ordrebogerne-pa-bekostning-af-gron-omstilling" target="_blank" rel="noopener noreferrer">Børsen</a> skriver, med henvisning til AE og COWI, ca. 36 mia. kr. årligt i grønne energiinvesteringer i 2025–2035. Omkring 400 mia. kr. over 11 år er et skøn, som hverken <a href="https://www.ae.dk/analyse/2025-09-arbejdskraft-til-groen-omstilling-og-infrastruktur" target="_blank" rel="noopener noreferrer">AE-analysen</a> eller Børsen-artiklen skriver. AE-analysen opgør klimasikring til ca. 11 mia. kr./år.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>Det der ikke står i energiregnskabet</h2>
-        <p>Ingen opgør samlet, hvad beskyttelsen af centraliseret energiinfrastruktur koster på tværs af forsvar, beredskab og elregningen.</p>
-        <ul class="list-clean">
-          <li><strong><a href="https://www.energinet.dk/om-nyheder/nyheder/2025/09/09/energinet-investerer-1-6-mia-kroner-i-oget-sikkerhed-pa-el-og-gasanlaeg/" target="_blank" rel="noopener noreferrer">Energinet (sep. 2025)</a>:</strong> 1,6 mia. kr. til fysisk og elektronisk sikring af ca. 350 el- og gasanlæg.</li>
-          <li><strong><a href="https://www.ft.dk/samling/20251/almdel/kef/spm/153/svar/2200196/3132214.pdf" target="_blank" rel="noopener noreferrer">Energiø Bornholm (feb. 2026)</a>:</strong> ca. 1,1 mia. kr. over 30 år til afværge af radarforstyrrelser.</li>
-          <li><strong><a href="https://www.fmn.dk/globalassets/fmn/dokumenter/fladeplan/-aftaletekst-delaftale-om-en-flaadeplan-under-forsvarsforliget-2024-2033-.pdf" target="_blank" rel="noopener noreferrer">Flådeplan og overvågning (2025–2026)</a>:</strong> ca. 4 mia. kr. til bl.a. specialskib og undervandsdroner til kritisk undersøisk infrastruktur.</li>
-          <li><strong><a href="https://www.kefm.dk/aktuelt/nyheder/2026/feb/yderligere-100-millioner-til-at-goere-beredskabet-i-energi-og-forsyningssektoren-mere-robust" target="_blank" rel="noopener noreferrer">Totalberedskab (2026)</a>:</strong> 1,2 mia. kr. i akutpakke, heraf 100 mio. kr. direkte til energisektoren.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="wrap">
-        <h2>Hvad hvis vi byggede mere agilt?</h2>
-        <p>Vi har ikke brug for flere subsidier til det gamle system. Vi har brug for synlighed, lokale løsninger og ærlige regnestykker.</p>
-        <div class="steps">
-          <article class="step"><h3>Smartere regler før mere kobber</h3><p>Fjern tarif- og regelbarrierer, der straffer lokale batterier, overskudsstrøm og fleksibelt forbrug.</p></article>
-          <article class="step"><h3>Batterier som fast alternativ</h3><p>Sammenlign større netudbygning med lokale batterier, varmepumper og lagring, før der gives tilladelse.</p></article>
-          <article class="step"><h3>Åbne regnestykker</h3><p>Offentliggør anlægsomkostninger, hvem der betaler, og hvilke alternativer der er vurderet, før beslutningen træffes.</p></article>
-        </div>
-        <p>Udenlandske pejlemærker peger på, at fleksibilitet kan spare en del af netudbygningen. <a href="https://www.agora-energiewende.de/publikationen/kosteneffizienter-ausbau-des-verteilnetzes" target="_blank" rel="noopener noreferrer">Agora Energiewende</a> beregner ca. 27 % i det tyske distributionsnet. Der findes endnu intet samlet dansk facit.</p>
       </div>
     </section>
 
@@ -624,6 +350,5 @@
   <script src="/js/lyt.js" defer></script>
   <script src="/js/film.js" defer></script>
   <script src="/js/cirkel.js" defer></script>
-  <script src="/js/energi.js" defer></script>
 </body>
 </html>
