@@ -66,6 +66,10 @@ def nav_html(current: str) -> str:
     for href, label, key in NAV:
         current_attr = ' aria-current="page"' if key == current else ""
         items.append(f'<li><a href="{href}"{current_attr}>{label}</a></li>')
+    items.append('<li><a href="/#om">Om os</a></li>')
+    items.append('<li><a href="/vi-har-spurgt">Vi har spurgt</a></li>')
+    items.append('<li><a href="/metode">Metode og kilder</a></li>')
+    items.append(f'<li><a href="mailto:{EMAIL}">Kontakt</a></li>')
     return "\n          ".join(items)
 
 
@@ -371,6 +375,31 @@ def write(path: Path, html: str) -> None:
 
 def home() -> str:
     body = """
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Borgerbevægelsen SynlighedNu</p>
+          <h1>Synlighed Nu</h1>
+          <p class="motto">Hurtigere. Bedre. Billigere.</p>
+          <p class="lede">Synlighed Nu er en upartisk borgerbevægelse. Vi gør offentlige tal om bolig, uddannelse, sundhed og energi lette at forstå. Se, hvad tallene betyder for dig.</p>
+          <p class="question">Hvad hvis målet var borgeren?</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cirkler">Se de seks cirkler</a>
+            <a class="btn btn-ghost" href="https://x.com/SynlighedNu" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
+          </div>
+          <div class="shortcut-row">
+            <a class="btn btn-ghost" href="/fremtiden#boligprisernes-kaploeb">Bolig og at stifte familie</a>
+            <a class="btn btn-ghost" href="/fremtiden#andel-fremtiden">Uddannelse og unge</a>
+            <a class="btn btn-ghost" href="/energi">Klima og energi</a>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <p>Vi står ved en skillevej. Det er nu, vi skal lære af fortiden, når vi skal bygge fremtiden.</p>
+          <footer>Synlighed Nu</footer>
+        </blockquote>
+      </div>
+    </section>
+""" + listen_html("forside") + """
     <section class="film-band film-band-lead">
       <div class="wrap">
         <h2>Se filmen</h2>
@@ -379,29 +408,6 @@ def home() -> str:
         "/assets/video/synlighednu-pindsvin-poster.jpg",
         "Film: Hvad hvis målet var borgeren?",
     ) + """
-      </div>
-    </section>
-""" + listen_html("forside") + """
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Borgerbevægelsen SynlighedNu</p>
-          <h1>Synlighed Nu</h1>
-          <p class="motto">Hurtigere. Bedre. Billigere.</p>
-          <p class="motto-note">Hvis noget kun bliver bedre på én parameter, mens de to andre forværres, er det sjældent en reel forbedring – det er blot en forskydning af problemet.</p>
-          <p class="lede">Synlighed først. Problemet er ikke mangel på data – problemet er mangel på overblik.</p>
-          <p class="lede">Vi står ved en skillevej. Det er nu, vi skal lære af fortiden, når vi skal bygge fremtiden.</p>
-          <p class="question">Hvad hvis målet var borgeren?</p>
-          <p class="lede">Hvis man bliver ved med at stille det forkerte spørgsmål, udelukker man det rigtige svar.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://x.com/SynlighedNu" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
-            <a class="btn btn-ghost" href="#cirkler">Se de seks cirkler</a>
-          </div>
-        </div>
-        <blockquote class="quote">
-          <p>Vi står ved en skillevej. Det er nu, vi skal lære af fortiden, når vi skal bygge fremtiden.</p>
-          <footer>Synlighed Nu</footer>
-        </blockquote>
       </div>
     </section>
 """ + film_html(
@@ -466,23 +472,12 @@ def home() -> str:
       <div class="wrap unfold-inner">
         <div>
           <p class="kicker">Uden for cirklerne</p>
-          <h2>Udfold dig: Inspiration og Visioner</h2>
+          <h2>Lyspunkter og visioner for fremtiden</h2>
           <p>Lyspunkter, der viser, at det kan lade sig gøre. Og åbne spørgsmål om, hvad vi giver videre.</p>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="/inspiration">Inspiration</a>
           <a class="btn btn-line" href="/visioner">Visioner</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap prose">
-        <h2>Hvem er vi?</h2>
-        <p>Synlighed Nu er en uafhængig, partineutral og faktabaseret bevægelse uden partifarve eller fondspenge. Vi samler officielle tal, så de kan forstås på få minutter: kroner pr. dansker og pr. familie på 4.</p>
-        <p>Vi spørger, før vi konkluderer. Når systemer er bygget til en industriel tidsalder, måler de sig ofte på regler, kontrol og budgetrammer. Vi måler på resultatet for borgeren.</p>
-        <div class="callout">
-          <strong>Samme målestok i alle seks cirkler.</strong> Ca. 6,0 mio. danskere. En familie på 4. Energi holdes for sig, fordi 405 mia. kr. er en 20-årig investeringssum, ikke et årligt budget.
         </div>
       </div>
     </section>
@@ -588,6 +583,7 @@ def home() -> str:
     <section class="section">
       <div class="wrap">
         <h2>Fire principper</h2>
+        <p>Hvis noget kun bliver bedre på én parameter, mens de to andre forværres, er det sjældent en reel forbedring – det er blot en forskydning af problemet.</p>
         <p>Hvad hvis målet var borgeren? Fire enkle principper samler trådene på tværs af cirklerne.</p>
         <div class="steps">
           <article class="step">
@@ -625,6 +621,11 @@ def home() -> str:
         <h2>Om os</h2>
         """ + listen_player("om", "Lyt til Om os") + """
         <p>Synlighed Nu er en upartisk borgerbevægelse. Vi tror på, at Danmark kan blive hurtigere, bedre og billigere, hvis vi stiller ét spørgsmål: Hvad hvis målet var borgeren?</p>
+        <p>Synlighed Nu er en uafhængig, partineutral og faktabaseret bevægelse uden partifarve eller fondspenge. Vi samler officielle tal, så de kan forstås på få minutter: kroner pr. dansker og pr. familie på 4.</p>
+        <p>Vi spørger, før vi konkluderer. Når systemer er bygget til en industriel tidsalder, måler de sig ofte på regler, kontrol og budgetrammer. Vi måler på resultatet for borgeren.</p>
+        <div class="callout">
+          <strong>Samme målestok i alle seks cirkler.</strong> Ca. 6,0 mio. danskere. En familie på 4. Energi holdes for sig, fordi 405 mia. kr. er en 20-årig investeringssum, ikke et årligt budget.
+        </div>
         <div class="om-block">
           <h3>Arkitektens tilgang frem for sælgerens</h3>
           <p>I årtier har beslutningstagere ofte fået deres viden fra nogen, der havde et bestemt system eller en bestemt løsning at sælge. Når man starter med produktet i stedet for behovet, ender man med lappeløsninger, der sjældent taler sammen.</p>
@@ -1607,7 +1608,7 @@ def fremtiden() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Boligprisernes kapløb</h2>
+        <h2 id="boligprisernes-kaploeb">Boligprisernes kapløb</h2>
         <div class="bars">
           <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, København</span><span>+114,1 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
           <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, København</span><span>+91,4 %</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
