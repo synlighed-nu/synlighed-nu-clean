@@ -1,6 +1,6 @@
 const STORAGE_KEY = "synlighed-energi-gaet";
 const QUESTIONS = ["hurtigere", "billigere", "regler"];
-const POLL_CLOSED_TEXT = "Afstemningen åbner snart.";
+const POLL_CLOSED_TEXT = "Vælg et svar, og se med det samme, om du gættede rigtigt.";
 
 function readAnswers() {
   try {
@@ -30,7 +30,7 @@ function renderQuizResult(card, choice) {
   verdict.className = "guess-verdict " + (choice === correct ? "is-right" : "is-wrong");
 
   if (bars) bars.hidden = true;
-  if (total) total.textContent = POLL_CLOSED_TEXT;
+  if (total) total.hidden = true;
   if (note) note.hidden = true;
 
   result.hidden = false;
