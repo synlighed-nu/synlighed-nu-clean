@@ -464,7 +464,29 @@ def home() -> str:
             </a>
           </li>
         </ul>
-        <p class="circle-more-wrap"><a class="circle-more" href="/energi#sammenlign">Sammenlign 9 energiløsninger og gæt før du ser tallene →</a></p>
+        <p class="circle-more-wrap"><a class="circle-more" href="/energi/loesninger#gaet">Sammenlign 9 energiløsninger og gæt før du ser tallene →</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="gaet-forside">
+      <div class="wrap">
+        <h2>Gæt før du ser tallet</h2>
+        <p class="muted">Vælg et svar, og se med det samme, om du gættede rigtigt.</p>
+        <article class="guess-card" data-question="hurtigere" data-correct="A">
+          <p class="guess-kicker">Hurtigere</p>
+          <h3>Hvor lang tid tager det typisk at bygge en stor solcellepark i Danmark, når den endelige investeringsbeslutning er taget?</h3>
+          <div class="guess-choices">
+            <button type="button" class="guess-choice" data-choice="A">A: Omkring et halvt år</button>
+            <button type="button" class="guess-choice" data-choice="B">B: Omkring 2 år</button>
+            <button type="button" class="guess-choice" data-choice="C">C: Omkring 5 år</button>
+            <button type="button" class="guess-choice" data-choice="D">D: Omkring 10 år</button>
+          </div>
+          <div class="guess-result" hidden>
+            <p class="guess-verdict"></p>
+            <p><strong>Fakta.</strong> Energistyrelsen angiver 0,5 års byggetid for marksolceller (2025-data). Planlægning, tilladelser og nettilslutning kommer oveni.</p>
+          </div>
+        </article>
+        <p><a href="/energi/loesninger#gaet">Se hele quizzen om de ni energiløsninger</a></p>
       </div>
     </section>
 
@@ -645,6 +667,7 @@ def home() -> str:
         body=body,
         json_ld=HOME_LD,
         audio_slug=AUDIO_SLUG["home"],
+        page_script="/js/forside-gaet.js",
     )
 
 
@@ -1082,7 +1105,7 @@ def circle_page(
     <section class="section section-alt">
       <div class="wrap">
         <h2>Følg tallene hos SynlighedNu</h2>
-        <p>Vi samler nøgletal, så de kan efterprøves. Følg <a href="{X_URL}" rel="noopener noreferrer">@SynlighedNu</a> på X.</p>
+        <p>Hvad hvis vi undersøgte det, du undrer dig over? Skriv til <a href="mailto:{EMAIL}">kontakt@synlighed.nu</a>, eller følg os på <a href="{X_URL}" rel="noopener noreferrer">X</a>.</p>
         <div class="cta-row">
           <a class="btn btn-dark" href="{X_URL}" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
           <a class="btn btn-line" href="/">Tilbage til forsiden</a>
