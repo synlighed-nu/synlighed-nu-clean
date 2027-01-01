@@ -158,6 +158,7 @@ def layout(
           <a href="/inspiration">Inspiration</a>
           <a href="/visioner">Visioner</a>
           <a href="/metode">Metode og kilder</a>
+          <a href="/vi-har-spurgt">Vi har spurgt</a>
           <a href="/#om">Om os</a>
         </nav>
       </div>
@@ -1453,7 +1454,7 @@ def fremtiden() -> str:
         <div class="steps">
           <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år. Tidlig støtte til ordblinde elever løftede afgangskaraktererne fra 5,4 til 6,1.</p></article>
           <article class="step"><h3>Hænderne mangler</h3><p>Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige.</p></article>
-          <article class="step"><h3>Boligmarkedet lukker sig</h3><p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Førstegangsfødende er i gennemsnit 30,4 år.</p></article>
+          <article class="step"><h3>Boligmarkedet lukker sig</h3><p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Førstegangsfødende var i gennemsnit 30,4 år i 2025.</p></article>
           <article class="step"><h3>Fravær og tabte ungdomsår</h3><p>21,4 % af eleverne havde over 10 % fravær i 2024/25. På specialskolerne gjaldt det 35,7 %.</p></article>
         </div>
       </div>
@@ -1524,11 +1525,11 @@ def fremtiden() -> str:
       <div class="wrap">
         <h2 id="bolig-alder-fertilitet">Bolig, alder og fertilitet</h2>
         <p>Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Faldet bliver mere stejlt fra midten af 30’erne. Kilde: <a href="https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/" rel="noopener noreferrer">Videnskab.dk, 16. januar 2023</a>.</p>
-        <p>Gennemsnitsalderen for førstegangsfødende kvinder var 30,3 år i 2024 mod 28,8 år i 2008. Kun 11 procent af førstegangsfødende var under 25 år i 2024, mod 21 procent i 2008. Kilde: <a href="https://www.dst.dk/nyt/51009" rel="noopener noreferrer">Danmarks Statistik, 11. februar 2025</a>.</p>
+        <p>Gennemsnitsalderen for førstegangsfødende kvinder var 30,4 år i 2025 mod 28,8 år i 2008. Kun 10 procent af førstegangsfødende var under 25 år i 2025, mod 21 procent i 2008. Kilder: <a href="https://www.statistikbanken.dk/FOD11" rel="noopener noreferrer">Danmarks Statistik FOD11</a> og <a href="https://www.statistikbanken.dk/FODPM" rel="noopener noreferrer">Danmarks Statistik FODPM</a>.</p>
         <p>I 2025 blev 6.336 børn født efter fertilitetsbehandling. Det er cirka hvert niende barn, cirka 11 procent. I 2020 var tallet 5.410 børn, cirka 9 procent. Kilde: <a href="https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling" rel="noopener noreferrer">Sundhedsdatastyrelsen via DR</a>.</p>
         <p>Siden 2024 er der samlet afsat og tilført 230 mio. kr. til et forbedret behandlingstilbud på landets 9 offentlige fertilitetsklinikker. Tilbuddet giver op til seks forsøg til første og andet barn. Barn nummer to er gratis fra 1. december 2024. Kilde: <a href="https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf" rel="noopener noreferrer">svar om fertilitetsbehandling</a>.</p>
         <p>En ny undersøgelse, omtalt af Politiken, peger på boligmarkedet som en mulig årsag til, at danskerne får færre børn. Kilde: <a href="https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt" rel="noopener noreferrer">Politiken</a>.</p>
-        <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 spurgt Sundhedsministeriet og opdaterer, når svaret kommer.</p>
+        <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 <a href="/vi-har-spurgt">spurgt Sundhedsministeriet</a> og opdaterer, når svaret kommer.</p>
         <p class="question-inline">Hvad hvis vi målte, hvad dyre boliger til unge koster os i sundhedsvæsenet?</p>
       </div>
     </section>
@@ -1775,7 +1776,8 @@ def metode() -> str:
         ("Svar om fertilitetsbehandling", "https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf", "230 mio. kr. til de 9 offentlige fertilitetsklinikker. Nævnt på fremtidssiden."),
         ("Politiken", "https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt", "Undersøgelse om boligmarkedet og færre børn, 31. december 2026. Nævnt på fremtidssiden."),
         ("Videnskab.dk", "https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/", "Kvinders frugtbarhed efter alder, 16. januar 2023. Nævnt på fremtidssiden."),
-        ("Danmarks Statistik, NYT 11. februar 2025", "https://www.dst.dk/nyt/51009", "Gennemsnitsalder for førstegangsfødende, 2024 og 2008. Nævnt på fremtidssiden."),
+        ("Danmarks Statistik, FOD11", "https://www.statistikbanken.dk/FOD11", "Gennemsnitsalder for førstegangsfødende kvinder, 2025 og 2008. Nævnt på fremtidssiden."),
+        ("Danmarks Statistik, FODPM", "https://www.statistikbanken.dk/FODPM", "Andel af førstegangsfødende under 25 år, 2025 og 2008. Nævnt på fremtidssiden."),
         ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
         ("TALIS", "", "Nævnt på fremtidssiden, december 2025."),
         ("STIL", "", "Nævnt på fremtidssiden."),
@@ -1794,7 +1796,9 @@ def metode() -> str:
     body_rows = []
     for name, url, use in rows:
         label = f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' if url else name
-        body_rows.append(f"<tr><td>{label}</td><td>{use}</td></tr>")
+        body_rows.append(
+            f'<tr><td data-label="Kilde">{label}</td><td data-label="Brugt til">{use}</td></tr>'
+        )
     table = "\n              ".join(body_rows)
     body = f"""
     <section class="hero page-hero">
@@ -1821,8 +1825,8 @@ def metode() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Kilder brugt på sitet</h2>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
             <thead><tr><th>Kilde</th><th>Brugt til</th></tr></thead>
             <tbody>
               {table}
@@ -1840,6 +1844,44 @@ def metode() -> str:
         canonical=f"{SITE}/metode",
         body=body,
         audio_slug="metode",
+    )
+
+
+def vi_har_spurgt() -> str:
+    body = """
+    <section class="hero page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · Vi har spurgt</p>
+        <h1>Vi har spurgt</h1>
+        <p class="lede">Her viser vi, hvilke spørgsmål vi har sendt til myndigheder, hvornår vi sendte dem, og om vi har fået svar, så alle kan følge med. Svar og tal lægger vi ind, når de kommer.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <h2>Vores spørgsmål</h2>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table spurgt-table">
+            <thead><tr><th>Dato</th><th>Modtager</th><th>Spørgsmål</th><th>Status</th><th>Svar</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Dato">1. januar 2027</td>
+                <td data-label="Modtager">Sundheds- og Ældreministeriet</td>
+                <td data-label="Spørgsmål">De samlede offentlige udgifter til fertilitetsbehandling 2020–2025 (klinikker og medicintilskud), antal offentlige behandlinger og aldersfordelingen for kvinder, der starter behandling.</td>
+                <td data-label="Status">Venter på svar</td>
+                <td data-label="Svar">–</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+"""
+    return layout(
+        current="vi-har-spurgt",
+        title="Vi har spurgt: vores spørgsmål til myndigheder | Synlighed Nu",
+        description="Se hvilke spørgsmål vi har sendt til myndigheder, hvornår vi sendte dem, og om vi har fået svar. Svar og tal lægger vi ind, når de kommer.",
+        canonical=f"{SITE}/vi-har-spurgt",
+        body=body,
     )
 
 
@@ -2029,6 +2071,7 @@ def main() -> None:
     write(ROOT / "inspiration" / "index.html", inspiration())
     write(ROOT / "visioner" / "index.html", visioner())
     write(ROOT / "metode" / "index.html", metode())
+    write(ROOT / "vi-har-spurgt" / "index.html", vi_har_spurgt())
     write(ROOT / "404.html", not_found())
 
 
