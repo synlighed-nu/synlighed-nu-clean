@@ -385,6 +385,48 @@ h3 {
   line-height: 1.5;
 }
 
+.jump-links {
+  padding: 0.7rem 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.jump-links .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.jump-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.source-groups {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.source-groups h3 {
+  margin-bottom: 0.35rem;
+}
+
+.source-groups ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.source-groups li {
+  margin: 0.2rem 0;
+}
+
 .listen-band {
   background: var(--paper-2);
   border-bottom: 1px solid var(--line);

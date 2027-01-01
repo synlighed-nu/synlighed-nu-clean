@@ -31,6 +31,9 @@ PAGES = (
     "energi-forude",
     "energi-regnskabet",
     "energi-agilt",
+    "fremtiden-bolig",
+    "fremtiden-faerre-boern",
+    "fremtiden-bolig-alder-fertilitet",
 )
 
 

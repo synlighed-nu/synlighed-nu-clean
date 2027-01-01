@@ -388,7 +388,7 @@ def home() -> str:
             <a class="btn btn-ghost" href="https://x.com/SynlighedNu" rel="noopener noreferrer">Følg @SynlighedNu på X</a>
           </div>
           <div class="shortcut-row">
-            <a class="btn btn-ghost" href="/fremtiden#boligprisernes-kaploeb">Bolig og at stifte familie</a>
+            <a class="btn btn-ghost" href="/fremtiden/bolig">Bolig og at stifte familie</a>
             <a class="btn btn-ghost" href="/fremtiden#andel-fremtiden">Uddannelse og unge</a>
             <a class="btn btn-ghost" href="/energi">Klima og energi</a>
           </div>
@@ -1076,6 +1076,15 @@ def donut_html(key: str) -> str:
 """
 
 
+def jump_links(links: list[tuple[str, str]]) -> str:
+    items = "".join(f'<a href="{href}">{label}</a>' for href, label in links)
+    return f"""
+    <nav class="jump-links" aria-label="Hop til afsnit">
+      <div class="wrap">{items}</div>
+    </nav>
+"""
+
+
 def circle_page(
     *,
     key: str,
@@ -1088,8 +1097,10 @@ def circle_page(
     content: str,
     page_script: str = "",
     donut_key: str = "",
+    jumps: list[tuple[str, str]] | None = None,
 ) -> str:
     top_donut = donut_html(donut_key or key)
+    jump_html = jump_links(jumps) if jumps else ""
     body = f"""
     <section class="hero page-hero">
       <div class="wrap">
@@ -1098,6 +1109,7 @@ def circle_page(
         <p class="lede">{lead}</p>
       </div>
     </section>
+    {jump_html}
     {figure_box(key)}
     {top_donut}
     {film_html(film, "Se filmen", f"Film om {kicker}")}
@@ -1129,7 +1141,7 @@ def energi() -> str:
     content = donut_html("energi") + """
     <section class="section">
       <div class="wrap">
-        <h2>Hvad betyder 405 mia. kr. for dig?</h2>
+        <h2 id="noegletal">Hvad betyder 405 mia. kr. for dig?</h2>
         <div class="stats">
           <div class="stat"><strong>405 mia. kr.</strong><span>Samlet skøn 2006–2026</span></div>
           <div class="stat"><strong>~67.500 kr.</strong><span>Samlet pr. dansker i perioden 2006–2026</span></div>
@@ -1145,7 +1157,7 @@ def energi() -> str:
 
     <section class="section section-alt" id="sammenlign">
       <div class="wrap">
-        <h2>Læs videre om energi</h2>
+        <h2 id="laes-videre">Læs videre om energi</h2>
         <div class="cards">
           <article class="card">
             <h3>Ni energiløsninger</h3>
@@ -1210,6 +1222,17 @@ def energi() -> str:
         film="synlighednu-energicirklen-16x9",
         content=content,
         donut_key="energi-investering",
+        jumps=[
+            ("#andel-energi-investering", "Investeringer"),
+            ("#andel-energi", "Strømmen"),
+            ("#noegletal", "405 mia. kr."),
+            ("/energi/loesninger", "Ni løsninger"),
+            ("/energi/omraader", "Ti områder"),
+            ("/energi/klimamaal", "Klimamål"),
+            ("/energi/forude", "Forude"),
+            ("/energi/regnskabet", "Regnskabet"),
+            ("/energi/agilt", "Agilt"),
+        ],
     )
 
 
@@ -1398,7 +1421,7 @@ def sundhed() -> str:
     content = """
     <section class="section">
       <div class="wrap">
-        <h2>Hvad betyder 242,6 mia. kr. om året for dig?</h2>
+        <h2 id="noegletal">Hvad betyder 242,6 mia. kr. om året for dig?</h2>
         <div class="stats">
           <div class="stat"><strong>242,6 mia. kr.</strong><span>Offentlige sundhedsudgifter 2025</span></div>
           <div class="stat"><strong>~40.400 kr.</strong><span>Pr. dansker om året</span></div>
@@ -1411,7 +1434,7 @@ def sundhed() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Sådan fordeler de 242,6 mia. kr. sig</h2>
+        <h2 id="fordeling">Sådan fordeler de 242,6 mia. kr. sig</h2>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Hvad tallet dækker</th></tr></thead>
@@ -1432,7 +1455,7 @@ def sundhed() -> str:
 
     <section class="section">
       <div class="wrap">
-        <h2>Fire tegn på det samme mønster</h2>
+        <h2 id="fire-tegn">Fire tegn på det samme mønster</h2>
         <div class="steps">
           <article class="step"><h3>2,6 % mod 5,0 %</h3><p>I 2025 gik 6,3 mia. kr. til forebyggelse og 12,1 mia. kr. til styring, ledelse og administration.</p></article>
           <article class="step"><h3>Supersygehuse</h3><p>16 nye sygehusbyggerier startede med en ramme på ca. 42 mia. kr. For Nyt Hospital Nordsjælland steg budgettet 44 %, og tidsplanen skred 6 år.</p></article>
@@ -1483,6 +1506,12 @@ def sundhed() -> str:
         lead="242,6 mia. kr. om året. Kun 2,6 % går til forebyggelse. Hvad hvis målet var borgeren, før sygdommen eskalerer?",
         film="synlighednu-sundhedscirklen-16x9",
         content=content,
+        jumps=[
+            ("#andel-sundhed", "Cirklen"),
+            ("#noegletal", "242,6 mia. kr."),
+            ("#fordeling", "Fordelingen"),
+            ("#fire-tegn", "Fire tegn"),
+        ],
     )
 
 
@@ -1490,7 +1519,7 @@ def forsvar() -> str:
     content = """
     <section class="section">
       <div class="wrap">
-        <h2>Hvad betyder forsvarsudgifterne for dig?</h2>
+        <h2 id="noegletal">Hvad betyder forsvarsudgifterne for dig?</h2>
         <div class="stats">
           <div class="stat"><strong>67,2 mia. kr.</strong><span>Regnskab 2025 · ca. 11.200 kr./dansker</span></div>
           <div class="stat"><strong>92,6 mia. kr.</strong><span>FL 2026 · ca. 15.400 kr./dansker</span></div>
@@ -1503,7 +1532,7 @@ def forsvar() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Forsvarscirklen 2025: 67,2 mia. kr.</h2>
+        <h2 id="fordeling">Forsvarscirklen 2025: 67,2 mia. kr.</h2>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
@@ -1523,7 +1552,7 @@ def forsvar() -> str:
 
     <section class="section">
       <div class="wrap">
-        <h2>Den 10-årige ramme: 365 mia. kr.</h2>
+        <h2 id="rammen">Den 10-årige ramme: 365 mia. kr.</h2>
         <div class="bars">
           <div class="bar-row"><div class="bar-label"><span>Forsvarsforliget 2024–2033</span><span>197,5 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
           <div class="bar-row"><div class="bar-label"><span>Accelerationsfonden</span><span>121,8 mia. kr.</span></div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div>
@@ -1575,6 +1604,12 @@ def forsvar() -> str:
         lead="Danmark opruster hurtigt. Civilforsvaret fik 2,0 % i 2025. Hvad hvis målet var reel tryghed for borgeren?",
         film="synlighednu-forsvarscirklen-16x9",
         content=content,
+        jumps=[
+            ("#andel-forsvar", "Cirklen"),
+            ("#noegletal", "Nøgletal"),
+            ("#fordeling", "Fordelingen"),
+            ("#rammen", "365 mia. kr."),
+        ],
     )
 
 
@@ -1624,16 +1659,11 @@ def fremtiden() -> str:
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="bolig">
       <div class="wrap">
         <h2 id="boligprisernes-kaploeb">Boligprisernes kapløb</h2>
-        <div class="bars">
-          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, København</span><span>+114,1 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, København</span><span>+91,4 %</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, hele landet</span><span>+84,5 %</span></div><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, hele landet</span><span>+57,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div></div>
-        </div>
-        <p class="muted">Prisstigning på ejerboliger fra 2015K2 til 2026K2. Danmarks Statistik EJ56.</p>
+        <p>Ejerlejligheder i København er steget 114,1 % fra 2015 til 2026. En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København.</p>
+        <p><a class="btn btn-line" href="/fremtiden/bolig">Læs mere om bolig</a></p>
       </div>
     </section>
 
@@ -1651,9 +1681,111 @@ def fremtiden() -> str:
       </div>
     </section>
 
+    <section class="section section-alt" id="faerre-boern">
+      <div class="wrap">
+        <h2>Færre børn: vores vigtigste målepunkt</h2>
+        <p>Samlet fertilitet var 1,51 i 2025. Danmark lå sidst over 2,1 i 1968. Synlighed Nu følger dette tal hvert år.</p>
+        <p><a class="btn btn-line" href="/fremtiden/faerre-boern">Læs mere om færre børn</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="bolig-alder-fertilitet">
+      <div class="wrap">
+        <h2>Bolig, alder og fertilitet</h2>
+        <p>Førstegangsfødende var i gennemsnit 30,4 år i 2025. I 2025 blev 6.336 børn født efter fertilitetsbehandling, cirka hvert niende barn.</p>
+        <p><a class="btn btn-line" href="/fremtiden/bolig-alder-fertilitet">Læs mere om bolig, alder og fertilitet</a></p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <p>Tallene bygger bl.a. på Danmarks Statistik, Sundhedsdatastyrelsen og Danmarks Nationalbank. <a href="/metode">Se alle kilder og metode</a></p>
+      </div>
+    </section>
+"""
+    return circle_page(
+        key="fremtiden",
+        title="Børn, unge familier og fremtid | Synlighed Nu",
+        description="Unge familier, børn og fremtid: se Danmarks udgifter til børn, unge, uddannelse og bolig, og hvorfor fertilitet er et vigtigt målepunkt for fremtiden.",
+        kicker="Fremtiden",
+        h1="Fremtiden",
+        lead="323,7 mia. kr. om året til børn, unge, uddannelse og bolig. Hvad hvis målet var barnet og den unge?",
+        film="synlighednu-fremtidscirklen-16x9",
+        content=content,
+        jumps=[
+            ("#andel-fremtiden", "Cirklen"),
+            ("/fremtiden/bolig", "Bolig"),
+            ("/fremtiden/faerre-boern", "Færre børn"),
+            ("/fremtiden/bolig-alder-fertilitet", "Alder og fertilitet"),
+        ],
+    )
+
+
+def fremtiden_subpage(*, slug: str, title: str, description: str, heading: str, content: str) -> str:
+    body = f"""
+    <section class="hero page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · <a href="/fremtiden">Fremtiden</a></p>
+        <p><a href="/fremtiden">Tilbage til Fremtiden</a></p>
+        <h1>{heading}</h1>
+      </div>
+    </section>
+    {content}
+    <section class="section">
+      <div class="wrap">
+        <p><a class="btn btn-line" href="/fremtiden">Tilbage til Fremtiden</a></p>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap sources">
+        <h2>Kilder</h2>
+        <p>Tallene bygger bl.a. på Danmarks Statistik. <a href="/metode">Se alle kilder og metode</a></p>
+      </div>
+    </section>
+"""
+    return layout(
+        current="fremtiden",
+        title=title,
+        description=description,
+        canonical=f"{SITE}/fremtiden/{slug}",
+        body=body,
+        audio_slug=f"fremtiden-{slug}",
+    )
+
+
+def fremtiden_bolig() -> str:
+    return fremtiden_subpage(
+        slug="bolig",
+        title="Boligpriser og unge familier | Synlighed Nu",
+        description="Boligpriser og unge familier: se prisstigningen på ejerboliger og hvad en førstegangskøber skal tjene for at låne i København.",
+        heading="Boligprisernes kapløb",
+        content="""
     <section class="section section-alt">
       <div class="wrap">
-        <h2 id="faerre-boern">Færre børn: vores vigtigste målepunkt</h2>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, København</span><span>+114,1 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, København</span><span>+91,4 %</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Ejerlejligheder, hele landet</span><span>+84,5 %</span></div><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Enfamiliehuse, hele landet</span><span>+57,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div></div>
+        </div>
+        <p class="muted">Prisstigning på ejerboliger fra 2015K2 til 2026K2. Danmarks Statistik EJ56.</p>
+        <p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Når unge bruger starten af voksenlivet på at jage en bolig, udskydes familiedannelse.</p>
+      </div>
+    </section>
+""",
+    )
+
+
+def fremtiden_faerre_boern() -> str:
+    return fremtiden_subpage(
+        slug="faerre-boern",
+        title="Færre børn: fertilitet som målepunkt | Synlighed Nu",
+        description="Færre børn: se den samlede fertilitet, fødselsoverskuddet og hvorfor Synlighed Nu følger tallet hvert år.",
+        heading="Færre børn: vores vigtigste målepunkt",
+        content="""
+    <section class="section section-alt">
+      <div class="wrap">
         <p>For at befolkningen kan holde sig selv uden ind- og udvandring, skal hver kvinde i gennemsnit få cirka 2,1 barn. Det er reproduktionsniveauet. Danmark lå sidst over 2,1 i 1968 (2,12). Siden 1969 har vi ligget under.</p>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
@@ -1684,10 +1816,19 @@ def fremtiden() -> str:
         <p class="muted">Kilder: <a href="https://www.statistikbanken.dk/FERT1" rel="noopener noreferrer">Danmarks Statistik FERT1</a>, <a href="https://www.statistikbanken.dk/HISB3" rel="noopener noreferrer">Danmarks Statistik HISB3</a> og <a href="https://fred.stlouisfed.org/series/SPDYNTFRTINDNK" rel="noopener noreferrer">World Bank fertility data via FRED</a>.</p>
       </div>
     </section>
+""",
+    )
 
+
+def fremtiden_bolig_alder() -> str:
+    return fremtiden_subpage(
+        slug="bolig-alder-fertilitet",
+        title="Bolig, alder og fertilitet | Synlighed Nu",
+        description="Bolig, alder og fertilitet: se alderen for førstegangsfødende, børn født efter fertilitetsbehandling og spørgsmålet om boligpriser.",
+        heading="Bolig, alder og fertilitet",
+        content="""
     <section class="section">
       <div class="wrap">
-        <h2 id="bolig-alder-fertilitet">Bolig, alder og fertilitet</h2>
         <p>Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Faldet bliver mere stejlt fra midten af 30’erne. Kilde: <a href="https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/" rel="noopener noreferrer">Videnskab.dk, 16. januar 2023</a>.</p>
         <p>Gennemsnitsalderen for førstegangsfødende kvinder var 30,4 år i 2025 mod 28,8 år i 2008. Kun 10 procent af førstegangsfødende var under 25 år i 2025, mod 21 procent i 2008. Kilder: <a href="https://www.statistikbanken.dk/FOD11" rel="noopener noreferrer">Danmarks Statistik FOD11</a> og <a href="https://www.statistikbanken.dk/FODPM" rel="noopener noreferrer">Danmarks Statistik FODPM</a>.</p>
         <p>I 2025 blev 6.336 børn født efter fertilitetsbehandling. Det er cirka hvert niende barn, cirka 11 procent. I 2020 var tallet 5.410 børn, cirka 9 procent. Kilde: <a href="https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling" rel="noopener noreferrer">Sundhedsdatastyrelsen via DR</a>.</p>
@@ -1697,23 +1838,7 @@ def fremtiden() -> str:
         <p class="question-inline">Hvad hvis vi målte, hvad dyre boliger til unge koster os i sundhedsvæsenet?</p>
       </div>
     </section>
-
-    <section class="section section-alt">
-      <div class="wrap sources">
-        <h2>Kilder</h2>
-        <p>Tallene bygger bl.a. på Danmarks Statistik, Sundhedsdatastyrelsen og Danmarks Nationalbank. <a href="/metode">Se alle kilder og metode</a></p>
-      </div>
-    </section>
-"""
-    return circle_page(
-        key="fremtiden",
-        title="Børn, unge familier og fremtid | Synlighed Nu",
-        description="Unge familier, børn og fremtid: se Danmarks udgifter til børn, unge, uddannelse og bolig, og hvorfor fertilitet er et vigtigt målepunkt for fremtiden.",
-        kicker="Fremtiden",
-        h1="Fremtiden",
-        lead="323,7 mia. kr. om året til børn, unge, uddannelse og bolig. Hvad hvis målet var barnet og den unge?",
-        film="synlighednu-fremtidscirklen-16x9",
-        content=content,
+""",
     )
 
 
@@ -1721,7 +1846,7 @@ def natur() -> str:
     content = """
     <section class="section">
       <div class="wrap">
-        <h2>Hvad bruger vi på natur, landbrug og grundvand?</h2>
+        <h2 id="noegletal">Hvad bruger vi på natur, landbrug og grundvand?</h2>
         <div class="stats">
           <div class="stat"><strong>21,1 mia. kr.</strong><span>Offentligt i 2025 · ca. 3.520 kr./dansker</span></div>
           <div class="stat"><strong>43 mia. kr.</strong><span>Den Grønne Trepart</span></div>
@@ -1734,7 +1859,7 @@ def natur() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Naturcirklen 2025</h2>
+        <h2 id="fordeling">Naturcirklen 2025</h2>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
@@ -1754,7 +1879,7 @@ def natur() -> str:
 
     <section class="section">
       <div class="wrap">
-        <h2>Grundvandets tilstand</h2>
+        <h2 id="grundvand">Grundvandets tilstand</h2>
         <p>Beskyttelse af grundvandet er ikke til forhandling. Vi forurener vores eget drikkevand – og betaler dyrt for at rense det bagefter.</p>
         <div class="bars">
           <div class="bar-row"><div class="bar-label"><span>Pesticidrester i vandværksindtag</span><span>52,9 %</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
@@ -1806,6 +1931,12 @@ def natur() -> str:
         lead="Kun 1,5 % af det sårbare drikkevandsareal er beskyttet efter 27 år. Hvad hvis målet var rent vand i hanen?",
         film="synlighednu-naturcirklen-16x9",
         content=content,
+        jumps=[
+            ("#andel-natur", "Cirklen"),
+            ("#noegletal", "Nøgletal"),
+            ("#fordeling", "Fordelingen"),
+            ("#grundvand", "Grundvand"),
+        ],
     )
 
 
@@ -1813,7 +1944,7 @@ def folkestyre() -> str:
     content = """
     <section class="section">
       <div class="wrap">
-        <h2>Hvad koster styresystemet?</h2>
+        <h2 id="noegletal">Hvad koster styresystemet?</h2>
         <div class="stats">
           <div class="stat"><strong>178,8 mia. kr.</strong><span>Generelle offentlige tjenester 2025</span></div>
           <div class="stat"><strong>~29.800 kr.</strong><span>Pr. dansker om året</span></div>
@@ -1826,7 +1957,7 @@ def folkestyre() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Folkestyrecirklen 2025</h2>
+        <h2 id="fordeling">Folkestyrecirklen 2025</h2>
         <div class="table-wrap stack-wrap">
           <table class="stack-table">
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Note</th></tr></thead>
@@ -1859,7 +1990,7 @@ def folkestyre() -> str:
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2>Fire tegn i forvaltningen</h2>
+        <h2 id="fire-tegn">Fire tegn i forvaltningen</h2>
         <div class="steps">
           <article class="step"><h3>Styringen vokser hurtigst</h3><p>Generelle offentlige tjenester voksede over tre gange hurtigere end hele den offentlige sektor.</p></article>
           <article class="step"><h3>46,8 % omgøres</h3><p>På socialområdet steg omgørelsesprocenten i Ankestyrelsen fra 44,9 % i 2024 til 46,8 % i 2025. Når næsten halvdelen må gå om, betaler både borger og kommune to gange.</p></article>
@@ -1914,6 +2045,12 @@ def folkestyre() -> str:
         lead="178,8 mia. kr. om året til generelle offentlige tjenester. Hvad hvis forvaltningen blev målt på borgerens tid og resultat?",
         film="synlighednu-folkestyrecirklen-16x9",
         content=content,
+        jumps=[
+            ("#andel-folkestyre", "Cirklen"),
+            ("#noegletal", "Nøgletal"),
+            ("#fordeling", "Fordelingen"),
+            ("#fire-tegn", "Fire tegn"),
+        ],
     )
 
 
@@ -1957,13 +2094,31 @@ def metode() -> str:
         ("EU-Kommissionen", "", "Nævnt på folkestyresiden."),
         ("Øvrige kilder på emnesiderne", "", "År og kilde for sidens nøgletal står i boksen Senest opdateret og definitioner."),
     ]
-    body_rows = []
-    for name, url, use in rows:
-        label = f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' if url else name
-        body_rows.append(
-            f'<tr><td data-label="Kilde">{label}</td><td data-label="Brugt til">{use}</td></tr>'
-        )
-    table = "\n              ".join(body_rows)
+    groups = [
+        ("Fælles", ("OFF29", "FOLK1A", "Øvrige kilder")),
+        ("Energi", ("Energistyrelsen", "Energinet", "Finansloven", "Klimarådet")),
+        ("Sundhed", ("SHA1", "CEPOS", "Sundhedsstyrelsen", "Lægemiddelstyrelsen")),
+        ("Forsvar", ("OFF25", "Rigsrevisionen", "Krigsudredningen")),
+        ("Fremtiden", ("FERT1", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
+        ("Natur", ("NYT nr. 194", "SGAV")),
+        ("Folkestyre", ("Finansministeriet", "KL", "VIVE", "EU-Kommissionen")),
+    ]
+    grouped = []
+    used = set()
+    for title, keys in groups:
+        items = []
+        for name, url, use in rows:
+            if name in used:
+                continue
+            if any(key in name for key in keys):
+                used.add(name)
+                label = f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' if url else name
+                items.append(f"<li>{label}. {use}</li>")
+        grouped.append(f"<section><h3>{title}</h3><ul>{''.join(items)}</ul></section>")
+    leftover = [name for name, _, _ in rows if name not in used]
+    if leftover:
+        raise SystemExit("Ungrouped sources: " + ", ".join(leftover))
+    table = "\n        ".join(grouped)
     body = f"""
     <section class="hero page-hero">
       <div class="wrap">
@@ -1989,13 +2144,8 @@ def metode() -> str:
     <section class="section section-alt">
       <div class="wrap">
         <h2>Kilder brugt på sitet</h2>
-        <div class="table-wrap stack-wrap">
-          <table class="stack-table">
-            <thead><tr><th>Kilde</th><th>Brugt til</th></tr></thead>
-            <tbody>
-              {table}
-            </tbody>
-          </table>
+        <div class="source-groups">
+        {table}
         </div>
         <p>Hver emneside nævner de vigtigste kilder. År og kilde for nøgletal står i boksen Senest opdateret og definitioner.</p>
       </div>
@@ -2235,6 +2385,9 @@ def main() -> None:
     write(ROOT / "sundhed" / "index.html", sundhed())
     write(ROOT / "forsvar" / "index.html", forsvar())
     write(ROOT / "fremtiden" / "index.html", fremtiden())
+    write(ROOT / "fremtiden" / "bolig" / "index.html", fremtiden_bolig())
+    write(ROOT / "fremtiden" / "faerre-boern" / "index.html", fremtiden_faerre_boern())
+    write(ROOT / "fremtiden" / "bolig-alder-fertilitet" / "index.html", fremtiden_bolig_alder())
     write(ROOT / "natur" / "index.html", natur())
     write(ROOT / "folkestyre" / "index.html", folkestyre())
     write(ROOT / "inspiration" / "index.html", inspiration())
