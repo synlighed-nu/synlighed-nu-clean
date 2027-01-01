@@ -310,21 +310,25 @@ AUDIO_SLUG = {
 }
 
 
-def listen_html(slug: str) -> str:
+def listen_player(slug: str, label: str = "Lyt til siden") -> str:
     version = "?v=2" if slug in {"fremtiden", "forside"} else ""
     src = f"/assets/audio/{slug}.mp3{version}"
-    return f"""
-    <section class="listen-band" aria-label="Højtlæsning">
-      <div class="wrap">
-        <div class="listen-player">
-          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til siden</button>
+    return f"""<div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">{label}</button>
           <div class="listen-meter">
             <label class="listen-seek-label" for="listen-seek-{slug}">Fremdrift</label>
             <input class="listen-seek" id="listen-seek-{slug}" type="range" min="0" max="1000" value="0" step="1" disabled>
             <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
           </div>
           <audio class="listen-audio" preload="none" src="{src}"></audio>
-        </div>
+        </div>"""
+
+
+def listen_html(slug: str) -> str:
+    return f"""
+    <section class="listen-band" aria-label="Højtlæsning">
+      <div class="wrap">
+        {listen_player(slug)}
       </div>
     </section>
 """
@@ -619,6 +623,7 @@ def home() -> str:
     <section class="section" id="om">
       <div class="wrap prose">
         <h2>Om os</h2>
+        """ + listen_player("om", "Lyt til Om os") + """
         <p>Synlighed Nu er en upartisk borgerbevægelse. Vi tror på, at Danmark kan blive hurtigere, bedre og billigere, hvis vi stiller ét spørgsmål: Hvad hvis målet var borgeren?</p>
         <div class="om-block">
           <h3>Arkitektens tilgang frem for sælgerens</h3>

@@ -361,6 +361,11 @@ h3 {
   border-radius: 14px;
 }
 
+#om .listen-player {
+  max-width: 46rem;
+  margin: 0 0 1.2rem;
+}
+
 .om-block p:last-child {
   margin-bottom: 0;
 }

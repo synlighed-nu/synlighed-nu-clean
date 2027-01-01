@@ -397,6 +397,15 @@
     <section class="section" id="om">
       <div class="wrap prose">
         <h2>Om os</h2>
+        <div class="listen-player">
+          <button class="listen-toggle" type="button" aria-pressed="false">Lyt til Om os</button>
+          <div class="listen-meter">
+            <label class="listen-seek-label" for="listen-seek-om">Fremdrift</label>
+            <input class="listen-seek" id="listen-seek-om" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <p class="listen-time"><span class="listen-current">0:00</span> / <span class="listen-duration">–:––</span></p>
+          </div>
+          <audio class="listen-audio" preload="none" src="/assets/audio/om.mp3"></audio>
+        </div>
         <p>Synlighed Nu er en upartisk borgerbevægelse. Vi tror på, at Danmark kan blive hurtigere, bedre og billigere, hvis vi stiller ét spørgsmål: Hvad hvis målet var borgeren?</p>
         <div class="om-block">
           <h3>Arkitektens tilgang frem for sælgerens</h3>

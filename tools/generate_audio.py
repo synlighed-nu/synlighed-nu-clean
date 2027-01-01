@@ -24,6 +24,7 @@ PAGES = (
     "inspiration",
     "visioner",
     "metode",
+    "om",
 )
 
 
