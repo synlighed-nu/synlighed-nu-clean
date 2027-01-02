@@ -20,6 +20,7 @@
     { "source": "/fremtiden/bolig", "destination": "/fremtiden/bolig/index.html" },
     { "source": "/fremtiden/faerre-boern", "destination": "/fremtiden/faerre-boern/index.html" },
     { "source": "/fremtiden/bolig-alder-fertilitet", "destination": "/fremtiden/bolig-alder-fertilitet/index.html" },
+    { "source": "/fremtiden/daginstitutioner", "destination": "/fremtiden/daginstitutioner/index.html" },
     { "source": "/natur", "destination": "/natur/index.html" },
     { "source": "/folkestyre", "destination": "/folkestyre/index.html" },
     { "source": "/inspiration", "destination": "/inspiration/index.html" },
