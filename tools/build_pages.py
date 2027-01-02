@@ -322,7 +322,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "forside": "?v=6",
         "om": "?v=2",
         "energi": "?v=3",
-        "fremtiden": "?v=4",
+        "fremtiden": "?v=5",
         "sundhed": "?v=2",
         "natur": "?v=2",
         "folkestyre": "?v=2",
@@ -330,8 +330,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "energi-loesninger": "?v=2",
         "fremtiden-bolig": "?v=2",
         "fremtiden-faerre-boern": "?v=2",
-        "nyt": "?v=3",
-        "fremtiden": "?v=4",
+        "nyt": "?v=4",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -1678,6 +1677,20 @@ def fremtiden() -> str:
 
     <section class="section">
       <div class="wrap">
+        <div class="steps">
+          <article class="step" id="spoergsmaal">
+            <h3>Fra at kende svaret til at stille spørgsmålet</h3>
+            <p>I generationer kom sandheden oppefra: fra høvdingen, præsten, læreren, lægen, chefen og far. Man behøvede ikke at tænke selv. Man skulle følge maskinen. Skolen blev bygget til den opgave: at lære de rigtige svar.</p>
+            <p>I dag kan alle få et svar på sekunder, også fra kunstig intelligens. Det, der bliver knapt, er de gode spørgsmål: Hvem siger det? Hvordan ved vi det? Hvad er målet?</p>
+            <p>Skolen halter altid bagefter, fordi den bliver bygget til gårsdagens opgave.</p>
+            <p class="question-inline">Hvad hvis skolens vigtigste mål var at lære børnene at stille gode spørgsmål?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
         <h2>Fire tegn</h2>
         <div class="steps">
           <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år. Tidlig støtte til ordblinde elever løftede afgangskaraktererne fra 5,4 til 6,1.</p></article>
@@ -2331,6 +2344,7 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Nyt afsnit på fremtidssiden: fra at kende svaret til at stille spørgsmålet.", "/fremtiden#spoergsmaal"),
             ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, og forslaget om åbne regnskaber for hver institution.", "/fremtiden/daginstitutioner"),
             ("2. januar 2027", "Fremtidssiden og forsiden viser, at vi sidst fik børn nok til at holde befolkningen stabil i 1968.", "/fremtiden/faerre-boern"),
             ("2. januar 2027", "Siden Nyt på siden viser, hvad der er nyt eller rettet.", "/nyt"),
