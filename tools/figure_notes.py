@@ -192,7 +192,11 @@ FIGURES = {
             fig("21,4 % og 35,7 %", "2024/25", "Elever med over 10 % fravær, alle og specialskoler.", "Tallet har ikke et særskilt kildelink på siden."),
             fig("+114,1 %, +91,4 %, +84,5 %, +57,9 %", "2015K2–2026K2", "Prisstigning på ejerboliger.", "Danmarks Statistik, EJ56", EJ56),
             fig("297,7 mio. kr. og 643 mio. kr.", "2025", "Skatteministeriets regning til Kammeradvokaten og statens samlede forbrug.", "Skatteudvalget og Økonomistyrelsen. Beløbet har ikke et direkte link på siden."),
-            fig("1,51", "2025", "Samlet fertilitet. 2024: 1,47. Reproduktionsniveau ca. 2,1. Sidst over 2,1 i 1968.", "Danmarks Statistik, FERT1", FERT1),
+            fig("1,51", "2025", "Samlet fertilitet. Danmarks Statistik opgiver 1.506 pr. 1.000 kvinder, vist som 1,51. 2024: 1,47. Reproduktionsniveau ca. 2,1. Sidst over 2,1 i 1968, hvor tallet var 2,12.", "Danmarks Statistik, FERT1", FERT1, links=[
+                ("Danmarks Statistik, FERT1", FERT1),
+                ("Danmarks Statistik, fertilitet", "https://www.dst.dk/da/Statistik/emner/borgere/befolkning/fertilitet"),
+                ("World Bank via FRED", "https://fred.stlouisfed.org/series/SPDYNTFRTINDNK"),
+            ]),
             fig("1.210.680 / 1.096.266 / 114.414 / 492.484", "2006–2025", "Fødte, døde, fødselsoverskud og nettoindvandring.", "Danmarks Statistik, HISB3 og FOD11.", HISB3),
             fig("Omkring 30 år", "Ikke et enkelt år", "Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Faldet bliver mere stejlt fra midten af 30’erne.", "Videnskab.dk, 16. januar 2023", "https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/"),
             fig("30,4 år og 10 %", "2025", "Gennemsnitsalder for førstegangsfødende kvinder. 2008: 28,8 år. Andel af førstegangsfødende under 25 år, afrundet. 2008: 21 %.", "", links=[("Danmarks Statistik, FOD11", "https://www.statistikbanken.dk/FOD11"), ("Danmarks Statistik, FODPM", "https://www.statistikbanken.dk/FODPM")]),
