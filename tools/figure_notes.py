@@ -185,11 +185,17 @@ FIGURES = {
             fig("+27,4 %", "2015–2025", "Stigning i det offentlige beløb.", "Procenten har ikke et særskilt kildelink på siden."),
             fig("171,0 / 125,3 / 27,5 mia. kr.", "2025", "Undervisning, familie og børn, boligstøtte og boligbyggeri.", "Danmarks Statistik, OFF29. Boligtallet 27,5 mia. kr. er bredere end cirklens boligfelt.", OFF29),
             fig("35,5 mia. kr.", "2015", "Videregående uddannelse, sammenlignet med 44,3 mia. kr.", "Tallet for 2015 har ikke et særskilt kildelink på siden."),
-            fig("43.400", "September 2025", "Unge uden job og uddannelse.", "Tallet har ikke et særskilt kildelink på siden."),
-            fig("Knap 28 % og ca. 7 %", "Ikke angivet", "Andel af økonomien og af eleverne i specialtilbud i folkeskolen.", "År og kilde er ikke angivet med et særskilt link på siden."),
-            fig("2,5 %, 5,4 og 6,1", "Fem år; år ikke angivet", "Stigning i enhedsudgift pr. elev og afgangskarakterer efter støtte til ordblinde.", "Tallet har ikke et særskilt kildelink på siden."),
+            fig("43.400", "September 2025", "Unge uden job og uddannelse.", "Arbejderbevægelsens Erhvervsråd, tænketank, ikke officiel kilde.", "https://via.ritzau.dk/pressemeddelelse/15055243/over-43000-unge-er-uden-job-og-uddannelse-politisk-malsaetning-misset-med-5000-personer?publisherId=13560159&lang=da"),
+            fig("Knap 28 % og ca. 7 %", "Ikke angivet", "Andel af økonomien og af eleverne i specialtilbud i folkeskolen.", "Arbejderbevægelsens Erhvervsråd for økonomiandelen. VIVE for elevandelen.", "", links=[
+                ("Arbejderbevægelsens Erhvervsråd", "https://via.ritzau.dk/pressemeddelelse/14761110/28-procent-af-folkeskolens-okonomi-gar-til-7-procent-af-eleverne?publisherId=13560159&lang=da"),
+                ("VIVE", "https://www.vive.dk/da/udgivelser/vives-kommunetal-20255-nye-inklusionstal-for-skoleaaret-2024-2025-4vl8y1kx/"),
+            ]),
+            fig("2,5 %, 5,4 og 6,1", "Fem år; 2018/19 og 2024/25", "2,5 % er stigningen i enhedsudgift pr. elev på almenområdet. 5,4 og 6,1 er gennemsnitlige afgangskarakterer for elever med ordblindhed.", "Arbejderbevægelsens Erhvervsråd for 2,5 %. Undervisningsministeriet for karaktererne.", "", links=[
+                ("Arbejderbevægelsens Erhvervsråd", "https://via.ritzau.dk/pressemeddelelse/14761110/28-procent-af-folkeskolens-okonomi-gar-til-7-procent-af-eleverne?publisherId=13560159&lang=da"),
+                ("Undervisningsministeriet", "https://uvm.dk/aktuelt/nyheder/2025/oktober/251006-elever-med-ordblindhed-faar-hoejere-karakterer-ved-folkeskolens-afgangsproever/"),
+            ]),
             fig("900.000 kr./år og 30,4 år", "2025 for alderen", "Indkomstkrav for lån til 60 m² i København, og gennemsnitsalder for førstegangsfødende kvinder. Indkomstkravet har ikke et særskilt kildelink på siden.", "", links=[("Danmarks Statistik, FOD11", "https://www.statistikbanken.dk/FOD11")]),
-            fig("21,4 % og 35,7 %", "2024/25", "Elever med over 10 % fravær, alle og specialskoler.", "Tallet har ikke et særskilt kildelink på siden."),
+            fig("22 %", "2025/26", "Folkeskoleelever med over 10 % fravær.", "Undervisningsministeriet, 20. november 2026.", "https://via.ritzau.dk/pressemeddelelse/15302269/nye-tal-elevfravaeret-i-folkeskolen-fortsaetter-med-at-stige?publisherId=13559324&lang=da"),
             fig("+114,1 %, +91,4 %, +84,5 %, +57,9 %", "2015K2–2026K2", "Prisstigning på ejerboliger.", "Danmarks Statistik, EJ56", EJ56),
             fig("297,7 mio. kr. og 643 mio. kr.", "2025", "Skatteministeriets regning til Kammeradvokaten og statens samlede forbrug.", "Skatteudvalget og Økonomistyrelsen. Beløbet har ikke et direkte link på siden."),
             fig("1,51", "2025", "Samlet fertilitet. Danmarks Statistik opgiver 1.506 pr. 1.000 kvinder, vist som 1,51. 2024: 1,47. Reproduktionsniveau ca. 2,1. Sidst over 2,1 i 1968, hvor tallet var 2,12.", "Danmarks Statistik, FERT1", FERT1, links=[
