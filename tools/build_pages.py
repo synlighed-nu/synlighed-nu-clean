@@ -179,7 +179,8 @@ def layout(
         if (event.target.closest("a")) toggle.checked = false;
       }});
     }})();
-  </script>{listen_script}{film_script}{donut_script}{extra_script}
+  </script>
+  <script src="/js/aar-siden.js" defer></script>{listen_script}{film_script}{donut_script}{extra_script}
 </body>
 </html>
 """
@@ -318,7 +319,7 @@ AUDIO_SLUG = {
 
 def listen_player(slug: str, label: str = "Lyt til siden") -> str:
     versions = {
-        "forside": "?v=5",
+        "forside": "?v=6",
         "om": "?v=2",
         "energi": "?v=3",
         "fremtiden": "?v=3",
@@ -328,6 +329,8 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "forsvar": "?v=2",
         "energi-loesninger": "?v=2",
         "fremtiden-bolig": "?v=2",
+        "fremtiden-faerre-boern": "?v=2",
+        "nyt": "?v=2",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -561,6 +564,17 @@ def home() -> str:
             <p>Antallet af fuldtidsbeskæftigede i generelle offentlige tjenester er vokset 25,8 %, fra 55.771 til 70.165. På socialområdet steg omgørelsesprocenten i Ankestyrelsen fra 44,9 % i 2024 til 46,8 % i 2025.</p>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <a class="card key-figure" href="/fremtiden/faerre-boern">
+          <h2>Sidst vi fik børn nok</h2>
+          <p class="amount">1968</p>
+          <p>Sidst vi fik børn nok til at holde befolkningen stabil, var i 1968. Det er <span data-years-since="1968">59</span> år siden.</p>
+          <p class="meta">I 1968 fik hver kvinde i gennemsnit 2,12 børn. I 2025 var tallet 1,51. Der skal ca. 2,1 til for at holde befolkningen stabil uden ind- og udvandring.</p>
+        </a>
       </div>
     </section>
 
@@ -1809,6 +1823,17 @@ def fremtiden_faerre_boern() -> str:
         description="Færre børn: se den samlede fertilitet, fødselsoverskuddet og hvorfor Synlighed Nu følger tallet hvert år.",
         heading="Færre børn: vores vigtigste målepunkt",
         content="""
+    <section class="section">
+      <div class="wrap">
+        <div class="callout notice-box key-figure">
+          <p class="amount">1968</p>
+          <p>Sidst vi fik børn nok til at holde befolkningen stabil, var i 1968. Det er <span data-years-since="1968">59</span> år siden.</p>
+          <p class="meta">I 1968 fik hver kvinde i gennemsnit 2,12 børn. I 2025 var tallet 1,51. Der skal ca. 2,1 til for at holde befolkningen stabil uden ind- og udvandring.</p>
+          <p class="muted">Kilder: <a href="https://fred.stlouisfed.org/series/SPDYNTFRTINDNK" rel="noopener noreferrer">World Bank via FRED, fertilitet</a> (1968: 2,12; 1969: 2,00), <a href="https://www.dst.dk/da/Statistik/emner/borgere/befolkning/fertilitet" rel="noopener noreferrer">Danmarks Statistik, samlet fertilitet 2025</a> (1.506 pr. 1.000 kvinder, vist som 1,51) og <a href="https://www.dst.dk/da/Statistik/emner/borgere/befolkning/fertilitet" rel="noopener noreferrer">Danmarks Statistik</a> for niveauet ca. 2,1.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="wrap">
         <p>For at befolkningen kan holde sig selv uden ind- og udvandring, skal hver kvinde i gennemsnit få cirka 2,1 barn. Det er reproduktionsniveauet. Danmark lå sidst over 2,1 i 1968 (2,12). Siden 1969 har vi ligget under.</p>
@@ -2084,7 +2109,8 @@ def metode() -> str:
         ("Danmarks Statistik, OFF29", "https://www.statistikbanken.dk/OFF29", "Offentlige udgifter efter formål, 2025. Donuts og flere nøgletal."),
         ("Danmarks Statistik, SHA1", "https://www.statistikbanken.dk/SHA1", "Sundhedsudgifter, 2025. Sidens 242,6 mia. kr."),
         ("Danmarks Statistik, FOLK1A", "https://www.statistikbanken.dk/FOLK1A", "Folketal. 1. januar 2026: 6.025.603. Sidens beløb pr. dansker bruger ca. 6,0 mio."),
-        ("Danmarks Statistik, FERT1", "https://www.statistikbanken.dk/FERT1", "Samlet fertilitet."),
+        ("Danmarks Statistik, FERT1", "https://www.statistikbanken.dk/FERT1", "Samlet fertilitet. 2025: 1.506 pr. 1.000 kvinder, vist som 1,51."),
+        ("Danmarks Statistik, fertilitet", "https://www.dst.dk/da/Statistik/emner/borgere/befolkning/fertilitet", "Samlet fertilitet 2025 og niveauet ca. 2,1 for at holde befolkningen stabil uden ind- og udvandring."),
         ("Danmarks Statistik, HISB3", "https://www.statistikbanken.dk/HISB3", "Fødte og døde."),
         ("Danmarks Statistik, EJ56", "https://www.statistikbanken.dk/EJ56", "Priser på ejerboliger."),
         ("Energistyrelsen, Energistatistik 2025", "https://ens.dk/media/8794/download", "Indenlandsk elforsyning 2025."),
@@ -2097,7 +2123,7 @@ def metode() -> str:
         ("Danmarks Statistik, OFF25", "", "Nævnt på forsvarssiden."),
         ("Rigsrevisionen", "", "Nævnt på forsvars- og folkestyresiden."),
         ("Krigsudredningen", "", "Nævnt på forsvarssiden, 2019."),
-        ("World Bank fertility data via FRED", "https://fred.stlouisfed.org/series/SPDYNTFRTINDNK", "Fertilitet. Nævnt på fremtidssiden."),
+        ("World Bank fertility data via FRED", "https://fred.stlouisfed.org/series/SPDYNTFRTINDNK", "Fertility Rate, Total for Denmark. 1968: 2,12. 1969: 2,00. Nævnt på fremtidssiden."),
         ("Sundhedsdatastyrelsen via DR", "https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling", "Børn født efter fertilitetsbehandling, 2025 og 2020. Nævnt på fremtidssiden."),
         ("Svar om fertilitetsbehandling", "https://app-rsjdxp-cms-prod-001.azurewebsites.net/media/xabnn5ju/frr-083-26-frr-spml-om-fertilitetsbehandling-stillet-af-peter-westermann.pdf", "230 mio. kr. til de 9 offentlige fertilitetsklinikker. Nævnt på fremtidssiden."),
         ("Politiken", "https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt", "Undersøgelse om boligmarkedet og færre børn, 31. december 2026. Nævnt på fremtidssiden."),
@@ -2124,7 +2150,7 @@ def metode() -> str:
         ("Energi", ("Energistyrelsen", "Energinet", "Finansloven", "Klimarådet")),
         ("Sundhed", ("SHA1", "CEPOS", "Sundhedsstyrelsen", "Lægemiddelstyrelsen")),
         ("Forsvar", ("OFF25", "Rigsrevisionen", "Krigsudredningen")),
-        ("Fremtiden", ("FERT1", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
+        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
         ("Natur", ("NYT nr. 194", "SGAV")),
         ("Folkestyre", ("Finansministeriet", "KL", "VIVE", "EU-Kommissionen")),
     ]
@@ -2229,6 +2255,7 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Fremtidssiden og forsiden viser, at vi sidst fik børn nok til at holde befolkningen stabil i 1968.", "/fremtiden/faerre-boern"),
             ("2. januar 2027", "Siden Nyt på siden viser, hvad der er nyt eller rettet.", "/nyt"),
             ("2. januar 2027", "Boligsiden fortæller, at kroppen ikke venter på boligmarkedet, og linker til bolig, alder og fertilitet.", "/fremtiden/bolig"),
             ("1. januar 2027", "Oplæsningen følger den nye tekst, og forsidens filmbillede fylder mindre.", "/"),
