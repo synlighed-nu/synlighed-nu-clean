@@ -322,7 +322,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "forside": "?v=6",
         "om": "?v=3",
         "energi": "?v=3",
-        "fremtiden": "?v=5",
+        "fremtiden": "?v=6",
         "sundhed": "?v=2",
         "natur": "?v=2",
         "folkestyre": "?v=2",
@@ -331,7 +331,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "fremtiden-bolig": "?v=2",
         "fremtiden-faerre-boern": "?v=2",
         "fremtiden-daginstitutioner": "?v=2",
-        "nyt": "?v=6",
+        "nyt": "?v=7",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -1670,9 +1670,9 @@ def fremtiden() -> str:
             <thead><tr><th>Område</th><th class="num">Mia. kr.</th><th class="num">Andel</th><th>Nøgletal</th></tr></thead>
             <tbody>
               <tr><td data-label="Område">Familie og børn</td><td data-label="Mia. kr." class="num">125,3</td><td data-label="Andel" class="num">38,7 %</td><td data-label="Nøgletal">Tre ud af fire dagtilbudsledere siger, at mangel på kvalificeret personale begrænser kvaliteten.</td></tr>
-              <tr><td data-label="Område">Folkeskolen</td><td data-label="Mia. kr." class="num">77,4</td><td data-label="Andel" class="num">23,9 %</td><td data-label="Nøgletal">Knap 28 % af økonomien går til ca. 7 % af eleverne i specialtilbud.</td></tr>
+              <tr><td data-label="Område">Folkeskolen</td><td data-label="Mia. kr." class="num">77,4</td><td data-label="Andel" class="num">23,9 %</td><td data-label="Nøgletal">Knap 28 % af økonomien går til ca. 7 % af eleverne i specialtilbud, ifølge <a href="https://via.ritzau.dk/pressemeddelelse/14761110/28-procent-af-folkeskolens-okonomi-gar-til-7-procent-af-eleverne?publisherId=13560159&amp;lang=da" rel="noopener noreferrer">Arbejderbevægelsens Erhvervsråd</a>. Elevandelen er fra <a href="https://www.vive.dk/da/udgivelser/vives-kommunetal-20255-nye-inklusionstal-for-skoleaaret-2024-2025-4vl8y1kx/" rel="noopener noreferrer">VIVE</a>.</td></tr>
               <tr><td data-label="Område">Videregående uddannelse</td><td data-label="Mia. kr." class="num">44,3</td><td data-label="Andel" class="num">13,7 %</td><td data-label="Nøgletal">Op fra 35,5 mia. kr. i 2015.</td></tr>
-              <tr><td data-label="Område">Ungdomsuddannelser</td><td data-label="Mia. kr." class="num">40,3</td><td data-label="Andel" class="num">12,5 %</td><td data-label="Nøgletal">43.400 unge stod uden job og uddannelse i september 2025.</td></tr>
+              <tr><td data-label="Område">Ungdomsuddannelser</td><td data-label="Mia. kr." class="num">40,3</td><td data-label="Andel" class="num">12,5 %</td><td data-label="Nøgletal">43.400 unge stod uden job og uddannelse i september 2025, ifølge <a href="https://via.ritzau.dk/pressemeddelelse/15055243/over-43000-unge-er-uden-job-og-uddannelse-politisk-malsaetning-misset-med-5000-personer?publisherId=13560159&amp;lang=da" rel="noopener noreferrer">Arbejderbevægelsens Erhvervsråd</a>.</td></tr>
               <tr><td data-label="Område">Bolig og støtte</td><td data-label="Mia. kr." class="num">27,5</td><td data-label="Andel" class="num">8,5 %</td><td data-label="Nøgletal">Ejerlejligheder i København er steget 114,1 % siden 2015.</td></tr>
               <tr><td data-label="Område">Øvrig undervisning</td><td data-label="Mia. kr." class="num">8,9</td><td data-label="Andel" class="num">2,7 %</td><td data-label="Nøgletal">AMU, folkeoplysning, sprogskoler og øvrig styring.</td></tr>
             </tbody>
@@ -1699,10 +1699,10 @@ def fremtiden() -> str:
       <div class="wrap">
         <h2>Fire tegn</h2>
         <div class="steps">
-          <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år. Tidlig støtte til ordblinde elever løftede afgangskaraktererne fra 5,4 til 6,1.</p></article>
+          <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år, ifølge <a href="https://via.ritzau.dk/pressemeddelelse/14761110/28-procent-af-folkeskolens-okonomi-gar-til-7-procent-af-eleverne?publisherId=13560159&amp;lang=da" rel="noopener noreferrer">Arbejderbevægelsens Erhvervsråd</a>. Tidlig støtte til ordblinde elever løftede de gennemsnitlige afgangskarakterer for elever med ordblindhed fra 5,4 i 2018/19 til 6,1 i 2024/25. <a href="https://uvm.dk/aktuelt/nyheder/2025/oktober/251006-elever-med-ordblindhed-faar-hoejere-karakterer-ved-folkeskolens-afgangsproever/" rel="noopener noreferrer">Undervisningsministeriet</a>.</p></article>
           <article class="step" id="haenderne-mangler"><h3>Hænderne mangler</h3><p>Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige. <a href="/fremtiden/daginstitutioner">Læs om daginstitutioner</a>.</p></article>
           <article class="step"><h3>Boligmarkedet lukker sig</h3><p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Førstegangsfødende var i gennemsnit 30,4 år i 2025.</p></article>
-          <article class="step"><h3>Fravær og tabte ungdomsår</h3><p>21,4 % af eleverne havde over 10 % fravær i 2024/25. På specialskolerne gjaldt det 35,7 %.</p></article>
+          <article class="step"><h3>Fravær og tabte ungdomsår</h3><p><a href="https://via.ritzau.dk/pressemeddelelse/15302269/nye-tal-elevfravaeret-i-folkeskolen-fortsaetter-med-at-stige?publisherId=13559324&amp;lang=da" rel="noopener noreferrer">22 % af folkeskoleeleverne havde over 10 % fravær i 2025/26</a>.</p></article>
         </div>
       </div>
     </section>
@@ -1753,6 +1753,14 @@ def fremtiden() -> str:
       </div>
     </section>
 
+    <section class="section" id="skole-og-uddannelse">
+      <div class="wrap">
+        <h2>Skole og uddannelse: hvad får børnene ud af pengene?</h2>
+        <p>Det offentlige brugte 171,0 mia. kr. på undervisning i 2025, men i faste priser er det 3,6 % mindre end i 2015. Vi foreslår ét enkelt årligt overblik for hver skole, så vi kan følge pengene helt ud i klasseværelset.</p>
+        <p><a class="btn btn-line" href="/fremtiden/skole-og-uddannelse">Læs mere</a></p>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
@@ -1775,6 +1783,7 @@ def fremtiden() -> str:
             ("/fremtiden/faerre-boern", "Færre børn"),
             ("/fremtiden/bolig-alder-fertilitet", "Alder og fertilitet"),
             ("/fremtiden/daginstitutioner", "Daginstitutioner"),
+            ("/fremtiden/skole-og-uddannelse", "Skole og uddannelse"),
         ],
     )
 
@@ -1983,6 +1992,99 @@ def fremtiden_daginstitutioner() -> str:
         <p>Det vi ikke ved: De nationale tal viser ikke, hvor meget af de ekstra midler der landede i hver institution.</p>
         <p class="question-inline">Hvad hvis hver krone til børnene kunne følges helt ned på gulvet?</p>
         <p class="muted">Kilder: <a href="https://uvm.dk/media/wqopjpjl/201206-endelig-aftaletekst-minimumsnormeringer.pdf" rel="noopener noreferrer">Aftalen om minimumsnormeringer</a>, <a href="https://www.statistikbanken.dk/REGK31" rel="noopener noreferrer">Danmarks Statistik REGK31</a>, <a href="https://www.statistikbanken.dk/NGLK" rel="noopener noreferrer">NGLK</a>, <a href="https://www.statistikbanken.dk/BOERN8" rel="noopener noreferrer">BOERN8</a>, <a href="https://www.statistikbanken.dk/BOERN1" rel="noopener noreferrer">BOERN1</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15186999/otte-kommuner-levede-i-2025-ikke-op-til-kravet-om-minimumsnormeringer-i-daginstitutioner?publisherId=13566335&amp;lang=da" rel="noopener noreferrer">Ministeriet om kommunerne i 2025</a>, <a href="https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/" rel="noopener noreferrer">TALIS</a>, <a href="https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/" rel="noopener noreferrer">VIVE og EVA</a>, <a href="https://bupl.dk/boern-unge/nyheder/boern-og-paedagoger-bliver-snydt-kommuner-bruger-normeringspenge-paa-helt-andre" rel="noopener noreferrer">BUPL med KL's svar</a> og <a href="https://www.dr.dk/nyheder/indland/foraeldre-er-chokerede-og-skuffede-over-tab-af-vigtigt-indblik-kommunerne-vil-ikke" rel="noopener noreferrer">DR om institutionstal</a>.</p>
+      </div>
+    </section>
+""",
+    )
+
+
+def fremtiden_skole() -> str:
+    return fremtiden_subpage(
+        slug="skole-og-uddannelse",
+        title="Skole og uddannelse: hvad får børnene ud af pengene? | Synlighed Nu",
+        description="Skole og uddannelse: se hvad undervisningen koster, hvad der sker i skolen, og forslaget om ét årligt overblik for hver skole.",
+        heading="Skole og uddannelse: hvad får børnene ud af pengene?",
+        content="""
+    <section class="section">
+      <div class="wrap">
+        <p>Vi bruger 171,0 mia. kr. om året på undervisning. Det er mange penge, og de fleste af dem går til lønninger og bygninger, som bliver dyrere år for år. Vi vil gerne kunne følge pengene helt ud til den enkelte skole og se, hvad børnene og de unge får ud af dem.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvor mange penge bruger vi?</h2>
+        <p>I 2025 brugte det offentlige 171,0 mia. kr. på undervisning. Det svarer til ca. 28.500 kr. pr. dansker eller ca. 114.000 kr. for en familie på fire.</p>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
+            <thead><tr><th>Område</th><th class="num">2015</th><th class="num">2025</th><th class="num">2015 i 2025-priser</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Område">Folkeskolen og lign.</td><td data-label="2015" class="num">60,8 mia. kr.</td><td data-label="2025" class="num">77,4 mia. kr.</td><td data-label="2015 i 2025-priser" class="num">75,8 mia. kr.</td></tr>
+              <tr><td data-label="Område">Ungdomsuddannelser</td><td data-label="2015" class="num">39,4 mia. kr.</td><td data-label="2025" class="num">40,3 mia. kr.</td><td data-label="2015 i 2025-priser" class="num">49,2 mia. kr.</td></tr>
+              <tr><td data-label="Område">Videregående uddannelse</td><td data-label="2015" class="num">35,5 mia. kr.</td><td data-label="2025" class="num">44,3 mia. kr.</td><td data-label="2015 i 2025-priser" class="num">44,3 mia. kr.</td></tr>
+              <tr><td data-label="Område">Undervisning i alt</td><td data-label="2015" class="num">142,3 mia. kr.</td><td data-label="2025" class="num">171,0 mia. kr.</td><td data-label="2015 i 2025-priser" class="num">177,4 mia. kr.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Beløbene i de to første talkolonner er i løbende priser. Undervisning i alt omfatter også øvrig undervisning.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout" id="faste-priser">
+          <h2>Hvor meget er det i faste priser?</h2>
+          <p>Fra 2015 til 2025 steg udgifterne til undervisning med 28,7 mia. kr. Men 35,1 mia. kr. svarer til højere lønninger og priser. I faste priser faldt udgifterne derfor med 6,4 mia. kr., eller 3,6 %.</p>
+          <p>Folkeskolen fik 1,6 mia. kr. mere i faste priser (+2,1 %). Den videregående uddannelse lå på samme niveau som i 2015. Ungdomsuddannelserne fik 8,8 mia. kr. mindre (−18,0 %).</p>
+          <p>Vi bruger den samme kommunale pris- og lønregulering som på siden om daginstitutioner.</p>
+          <p>Kommunernes udgifter til folkeskoler pr. elev steg fra 83.100 kr. i 2015 til 90.700 kr. i 2025 i faste priser, eller 9,1 %.</p>
+          <p class="question-inline">Hvad hvis vi kunne se, hvor stor en del af pengene der når helt ud i klasseværelset?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvad sker der i skolen?</h2>
+        <p>Flere elever går i specialtilbud. I 2015/16 gik 95,1 % af eleverne i en almindelig klasse. I 2024/25 var det 92,7 %. Det betyder, at 7,3 % af eleverne gik i et specialtilbud.</p>
+        <p>Fraværet er højt. I skoleåret 2025/26 havde 22 % af folkeskoleeleverne mere end 10 % fravær. I gennemsnit var hver elev fraværende ca. 15 dage. Før corona lå det på 10–12 dage om året.</p>
+        <p>Lærerne har ikke altid uddannelse i det fag, de underviser i. Skolerne oplyser, hvem der er planlagt til at undervise. Rigsrevisionen har set på, hvem der faktisk underviste i 2022/23. Efter skolernes egne oplysninger levede 87 % af skolerne op til målet i dansk og 75 % i matematik. Målt på den undervisning, der faktisk blev gennemført, gjaldt det kun 41 % og 34 %.</p>
+        <p class="question-inline">Hvad hvis vi målte det, der faktisk sker i klassen, i stedet for det, der er planlagt?</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Kommer de unge godt videre?</h2>
+        <p>Flere unge får en ungdomsuddannelse. I 2025 havde 85 % af de 25-årige gennemført en ungdomsuddannelse, mod 79 % i 2015. Målet er, at mindst 90 % af de 25-årige har en ungdomsuddannelse i 2030.</p>
+        <p>Samtidig stod 43.400 unge mellem 15 og 24 år uden job og uddannelse i september 2025. Tallet er beregnet af Arbejderbevægelsens Erhvervsråd på baggrund af Danmarks Statistiks registre.</p>
+        <p class="question-inline">Hvad hvis alle unge kunne se en vej videre efter folkeskolen?</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Fra at kende svaret til at stille spørgsmålet</h2>
+        <p>I dag kan en chatbot give et svar på få sekunder. Ifølge Undervisningsministeriets Grundskolepanel fra 2026 bruger 44 % af eleverne i 6. og 8. klasse generativ kunstig intelligens til skoleopgaver. 23 % af dem, der bruger den, siger, at de bruger den til at få svar uden selv at løse opgaven.</p>
+        <p>I november 2026 kom der nye nationale retningslinjer. Undervisningen i grundskolen bør som udgangspunkt foregå uden generativ kunstig intelligens, men eleverne bør lære om den fra mellemtrinnet.</p>
+        <p>Vi tror, at skolen stadig skal lære børnene at læse, skrive og regne selv. Men når svarene er gratis, bliver det endnu vigtigere at kunne spørge: Hvem siger det? Hvordan ved vi det? Er det rigtigt?</p>
+        <p>Læs mere i <a href="/fremtiden#spoergsmaal">Fra at kende svaret til at stille spørgsmålet</a>.</p>
+        <p class="question-inline">Hvad hvis skolens vigtigste mål var at lære børnene at stille gode spørgsmål?</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Vores forslag: ét enkelt årligt overblik for hver skole</h2>
+        <p>Der findes allerede tal for den enkelte skole. På Skoletal kan forældre se fx trivsel, karakterer og fravær for deres barns skole. Men tallene står spredt, og vi har ikke fundet skolens økonomi der.</p>
+        <p>Vi foreslår, at hver skole hvert år får ét enkelt overblik på én side: hvad skolen fik, og hvad pengene gik til; hvor stor en del af undervisningen der faktisk blev varetaget af lærere uddannet i faget; hvor stort fraværet var; og hvor mange elever der fik specialundervisning. Tallene skal kunne sammenlignes fra år til år og fra skole til skole.</p>
+        <p>Tallene bør trækkes automatisk fra skolernes og kommunernes systemer, så lærere og ledere ikke får mere papirarbejde.</p>
+        <h2>Det vi ikke ved</h2>
+        <p>De nationale tal viser ikke, hvor mange af pengene der når ud til den enkelte skole og klasse, eller hvem der faktisk står foran eleverne.</p>
+        <div class="callout">
+          <p class="question-inline">Hvad hvis vi kunne følge hver krone til skolen helt ud i klasseværelset?</p>
+        </div>
+        <p class="muted">Kilder: <a href="https://www.statistikbanken.dk/OFF29" rel="noopener noreferrer">Danmarks Statistik, OFF29: offentlige udgifter efter formål</a>, <a href="https://www.statistikbanken.dk/NGLK" rel="noopener noreferrer">Danmarks Statistik, NGLK: udvalgte kommunale regnskabstal</a>, <a href="https://www.statistikbanken.dk/FOLK1A" rel="noopener noreferrer">Danmarks Statistik, FOLK1A: folketal</a>, <a href="https://www.vive.dk/da/udgivelser/vives-kommunetal-20255-nye-inklusionstal-for-skoleaaret-2024-2025-4vl8y1kx/" rel="noopener noreferrer">VIVE: inklusionstal for skoleåret 2024/25</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15302269/nye-tal-elevfravaeret-i-folkeskolen-fortsaetter-med-at-stige?publisherId=13559324&amp;lang=da" rel="noopener noreferrer">Undervisningsministeriet: elevfravær 2025/26, 20. november 2026</a>, <a href="https://www.rigsrevisionen.dk/revisionssager-arkiv/2026/jun/beretning-om-timetal-og-kompetencedaekning-i-folkeskolen" rel="noopener noreferrer">Rigsrevisionen: timetal og kompetencedækning i folkeskolen, 8. juni 2026</a>, <a href="https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=53142" rel="noopener noreferrer">Danmarks Statistik: flere 25-årige med ungdomsuddannelse, 29. juni 2026</a>, <a href="https://uvm.dk/ministeriet/statistik/forberedende-grunduddannelse/andel-af-en-ungdomsaargang-der-forventes-at-faa-en-uddannelse/" rel="noopener noreferrer">Undervisningsministeriet: den uddannelsespolitiske målsætning</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15055243/over-43000-unge-er-uden-job-og-uddannelse-politisk-malsaetning-misset-med-5000-personer?publisherId=13560159&amp;lang=da" rel="noopener noreferrer">Arbejderbevægelsens Erhvervsråd: unge uden job og uddannelse, 20. juli 2026</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15308741/strakspakke-2-undervisning-i-grundskolen-bor-forega-uden-generativ-ai?publisherId=13559324&amp;lang=da" rel="noopener noreferrer">Undervisningsministeriet: retningslinjer for generativ AI i grundskolen, 25. november 2026</a> og <a href="https://uvm.dk/ministeriet/statistik/grundskolen/skoletal/" rel="noopener noreferrer">Undervisningsministeriet: Skoletal</a>.</p>
       </div>
     </section>
 """,
@@ -2230,12 +2332,20 @@ def metode() -> str:
         ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
         ("TALIS", "https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/", "Dagtilbudsledere og kvalificeret personale, december 2025. Nævnt på fremtidssiden."),
         ("Danmarks Statistik, REGK31", "https://www.statistikbanken.dk/REGK31", "Kommunernes nettoudgifter til daginstitutioner. Nævnt på siden om daginstitutioner."),
-        ("Danmarks Statistik, NGLK", "https://www.statistikbanken.dk/NGLK", "Bruges til at omregne kommunale udgifter til faste 2025-priser."),
+        ("Danmarks Statistik, NGLK", "https://www.statistikbanken.dk/NGLK", "Bruges til at omregne kommunale udgifter til faste 2025-priser. Nævnt på siderne om daginstitutioner og skole og uddannelse."),
         ("Danmarks Statistik, BOERN8", "https://www.statistikbanken.dk/BOERN8", "Personale i daginstitutioner. Nævnt på siden om daginstitutioner."),
         ("Danmarks Statistik, BOERN1", "https://www.statistikbanken.dk/BOERN1", "Børn pr. voksen i daginstitutioner. Nævnt på siden om daginstitutioner."),
         ("VIVE og EVA", "https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/", "Kvalitet i dagtilbud, 2024. Nævnt på siden om daginstitutioner."),
         ("STIL", "", "Nævnt på fremtidssiden."),
-        ("Arbejderbevægelsens Erhvervsråd", "", "Nævnt på fremtidssiden."),
+        ("Arbejderbevægelsens Erhvervsråd", "https://via.ritzau.dk/pressemeddelelse/15055243/over-43000-unge-er-uden-job-og-uddannelse-politisk-malsaetning-misset-med-5000-personer?publisherId=13560159&lang=da", "Tænketank, ikke officiel kilde. Unge uden job og uddannelse, og andelen af folkeskolens økonomi til specialtilbud."),
+        ("VIVE, inklusionstal for skoleåret 2024/25", "https://www.vive.dk/da/udgivelser/vives-kommunetal-20255-nye-inklusionstal-for-skoleaaret-2024-2025-4vl8y1kx/", "Andel af elever i almindelig klasse og specialtilbud. Nævnt på siden om skole og uddannelse."),
+        ("Undervisningsministeriet, elevfravær 2025/26", "https://via.ritzau.dk/pressemeddelelse/15302269/nye-tal-elevfravaeret-i-folkeskolen-fortsaetter-med-at-stige?publisherId=13559324&lang=da", "22 % af folkeskoleeleverne havde over 10 % fravær i 2025/26. 20. november 2026."),
+        ("Kompetencedækning i folkeskolen", "https://www.rigsrevisionen.dk/revisionssager-arkiv/2026/jun/beretning-om-timetal-og-kompetencedaekning-i-folkeskolen", "Rigsrevisionen, 8. juni 2026. Planlagt og faktisk undervisning. Nævnt på siden om skole og uddannelse."),
+        ("Danmarks Statistik, ungdomsuddannelse", "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=53142", "Flere 25-årige med ungdomsuddannelse, 29. juni 2026. Nævnt på siden om skole og uddannelse."),
+        ("Undervisningsministeriet, uddannelsesmålsætning", "https://uvm.dk/ministeriet/statistik/forberedende-grunduddannelse/andel-af-en-ungdomsaargang-der-forventes-at-faa-en-uddannelse/", "Målet om, at mindst 90 % af de 25-årige har en ungdomsuddannelse i 2030."),
+        ("Undervisningsministeriet, generativ AI", "https://via.ritzau.dk/pressemeddelelse/15308741/strakspakke-2-undervisning-i-grundskolen-bor-forega-uden-generativ-ai?publisherId=13559324&lang=da", "Retningslinjer for generativ AI i grundskolen, 25. november 2026."),
+        ("Undervisningsministeriet, Skoletal", "https://uvm.dk/ministeriet/statistik/grundskolen/skoletal/", "Tal for den enkelte skole, fx trivsel, karakterer og fravær."),
+        ("Undervisningsministeriet, ordblindhed og karakterer", "https://uvm.dk/aktuelt/nyheder/2025/oktober/251006-elever-med-ordblindhed-faar-hoejere-karakterer-ved-folkeskolens-afgangsproever/", "Gennemsnitlige afgangskarakterer for elever med ordblindhed, 2018/19 og 2024/25. Nævnt på fremtidssiden."),
         ("Københavns Kommune", "", "Nævnt på fremtidssiden."),
         ("Danmarks Nationalbank", "", "Nævnt på fremtidssiden."),
         ("Trivselskommissionen", "", "Nævnt på fremtidssiden."),
@@ -2252,7 +2362,7 @@ def metode() -> str:
         ("Energi", ("Energistyrelsen", "Energinet", "Finansloven", "Klimarådet")),
         ("Sundhed", ("SHA1", "CEPOS", "Sundhedsstyrelsen", "Lægemiddelstyrelsen")),
         ("Forsvar", ("OFF25", "Rigsrevisionen", "Krigsudredningen")),
-        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "REGK31", "NGLK", "BOERN8", "BOERN1", "VIVE og EVA", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
+        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "REGK31", "NGLK", "BOERN8", "BOERN1", "VIVE og EVA", "inklusionstal", "elevfravær", "Kompetencedækning", "ungdomsuddannelse", "uddannelsesmålsætning", "generativ AI", "Skoletal", "ordblindhed", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
         ("Natur", ("NYT nr. 194", "SGAV")),
         ("Folkestyre", ("Finansministeriet", "KL", "VIVE", "EU-Kommissionen")),
     ]
@@ -2357,6 +2467,7 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Ny side om skole og uddannelse: hvad får børnene ud af pengene, og forslaget om ét årligt overblik for hver skole. Fremtidssiden har fået kildehenvisninger og nyeste fraværstal.", "/fremtiden/skole-og-uddannelse"),
             ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, åbne regnskaber og udgifterne i faste priser.", "/fremtiden/daginstitutioner#faste-priser"),
             ("2. januar 2027", "Om os har fået et eksempel fra virkeligheden: hvorfor ingen vinder ved at gøre tingene enklere.", "/#eksempel-styresystemer"),
             ("2. januar 2027", "Nyt afsnit på fremtidssiden: fra at kende svaret til at stille spørgsmålet.", "/fremtiden#spoergsmaal"),
@@ -2623,6 +2734,7 @@ def main() -> None:
     write(ROOT / "fremtiden" / "faerre-boern" / "index.html", fremtiden_faerre_boern())
     write(ROOT / "fremtiden" / "bolig-alder-fertilitet" / "index.html", fremtiden_bolig_alder())
     write(ROOT / "fremtiden" / "daginstitutioner" / "index.html", fremtiden_daginstitutioner())
+    write(ROOT / "fremtiden" / "skole-og-uddannelse" / "index.html", fremtiden_skole())
     write(ROOT / "natur" / "index.html", natur())
     write(ROOT / "folkestyre" / "index.html", folkestyre())
     write(ROOT / "inspiration" / "index.html", inspiration())
