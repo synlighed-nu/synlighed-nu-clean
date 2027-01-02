@@ -67,6 +67,7 @@ def nav_html(current: str) -> str:
         current_attr = ' aria-current="page"' if key == current else ""
         items.append(f'<li><a href="{href}"{current_attr}>{label}</a></li>')
     items.append('<li><a href="/#om">Om os</a></li>')
+    items.append('<li><a href="/nyt">Nyt på siden</a></li>')
     items.append('<li><a href="/vi-har-spurgt">Vi har spurgt</a></li>')
     items.append('<li><a href="/metode">Metode og kilder</a></li>')
     items.append(f'<li><a href="mailto:{EMAIL}">Kontakt</a></li>')
@@ -163,6 +164,7 @@ def layout(
           <a href="/visioner">Visioner</a>
           <a href="/metode">Metode og kilder</a>
           <a href="/vi-har-spurgt">Vi har spurgt</a>
+          <a href="/nyt">Nyt på siden</a>
           <a href="/#om">Om os</a>
         </nav>
       </div>
@@ -325,6 +327,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "folkestyre": "?v=2",
         "forsvar": "?v=2",
         "energi-loesninger": "?v=2",
+        "fremtiden-bolig": "?v=2",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -1772,6 +1775,17 @@ def fremtiden_bolig() -> str:
         description="Boligpriser og unge familier: se prisstigningen på ejerboliger og hvad en førstegangskøber skal tjene for at låne i København.",
         heading="Boligprisernes kapløb",
         content="""
+    <section class="section">
+      <div class="wrap">
+        <div class="callout notice-box">
+          <h2>Kroppen venter ikke på boligmarkedet</h2>
+          <p>Kvinders frugtbarhed er nogenlunde stabil til omkring 30 år og falder derefter. Samtidig var førstegangsfødende i gennemsnit 30,4 år i 2025, og hvert niende barn blev født efter fertilitetsbehandling.</p>
+          <p class="muted">Kilder: <a href="https://videnskab.dk/krop-sundhed/falder-fertiliteten-efter-35-aarsalderen/" rel="noopener noreferrer">Videnskab.dk, 16. januar 2023</a>, <a href="https://www.statistikbanken.dk/FOD11" rel="noopener noreferrer">Danmarks Statistik FOD11</a> og <a href="https://www.dr.dk/nyheder/indland/mere-end-hvert-syvende-barn-kommer-nu-til-verden-efter-fertilitetsbehandling" rel="noopener noreferrer">Sundhedsdatastyrelsen via DR</a>.</p>
+          <p><a class="btn btn-line" href="/fremtiden/bolig-alder-fertilitet">Læs om bolig, alder og fertilitet</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="wrap">
         <div class="bars">
@@ -2211,6 +2225,82 @@ def vi_har_spurgt() -> str:
     )
 
 
+NYT_MONTHS = [
+    (
+        "Januar 2027",
+        [
+            ("2. januar 2027", "Siden Nyt på siden viser, hvad der er nyt eller rettet.", "/nyt"),
+            ("2. januar 2027", "Boligsiden fortæller, at kroppen ikke venter på boligmarkedet, og linker til bolig, alder og fertilitet.", "/fremtiden/bolig"),
+            ("1. januar 2027", "Oplæsningen følger den nye tekst, og forsidens filmbillede fylder mindre.", "/"),
+            ("1. januar 2027", "Fremtidssiden er delt op i en oversigt og tre undersider om bolig, færre børn og bolig, alder og fertilitet.", "/fremtiden"),
+            ("1. januar 2027", "Sundhed og Fremtiden forklarer, hvorfor cirklens tal og sidens nøgletal ikke er det samme.", "/sundhed"),
+            ("1. januar 2027", "Forsiden har et kort gættespørgsmål, og emnesiderne slutter med den samme invitation til at skrive eller følge med.", "/"),
+            ("1. januar 2027", "Tabellerne kan læses på mobil, og overskrifterne viser emnets navn.", "/"),
+            ("1. januar 2027", "Forsiden viser først, hvad Synlighed Nu er, og har genveje til bolig, uddannelse og energi.", "/"),
+            ("1. januar 2027", "Energisiden er delt op i en oversigt og seks undersider.", "/energi"),
+            ("1. januar 2027", "Om os har fået sin egen oplæsning og en tekst om arkitektens tilgang.", "/#om"),
+            ("1. januar 2027", "Den nye side Vi har spurgt viser vores spørgsmål til myndigheder.", "/vi-har-spurgt"),
+            ("1. januar 2027", "Fremtidssiden har fået et afsnit om bolig, alder og fertilitet, og alderen for førstegangsfødende er opdateret til 2025.", "/fremtiden/bolig-alder-fertilitet"),
+            ("1. januar 2027", "Små rettelser: knap 28 procent, naturens beløb for en familie og ministeriets nye navn.", "/"),
+        ],
+    ),
+    (
+        "December 2026",
+        [
+            ("31. december 2026", "Kildelinjen på emnesiderne er gjort kortere.", "/energi"),
+            ("31. december 2026", "Metode og kilder kan læses op.", "/metode"),
+            ("31. december 2026", "Fire tal på energisiden er rettet, og tabellen kan læses på mobil.", "/energi"),
+            ("31. december 2026", "Energisiden har links til kilderne bag tallene.", "/energi"),
+            ("31. december 2026", "Hver emneside har en boks med år og kilde, og der er en side om metode.", "/metode"),
+            ("31. december 2026", "Cirklerne kan trykkes, og midten viser det valgte felt eller totalen.", "/energi"),
+            ("31. december 2026", "Når en side deles, vises sidens egen titel.", "/"),
+            ("30. december 2026", "Teksten Om os på forsiden er skrevet om.", "/#om"),
+            ("30. december 2026", "Inspiration og Visioner ligger uden for de seks cirkler.", "/inspiration"),
+            ("30. december 2026", "Fremtidssiden har fået færre børn som målepunkt og en ny film.", "/fremtiden"),
+            ("30. december 2026", "Sidefoden har links til YouTube, X og Instagram.", "/"),
+            ("30. december 2026", "Filmene kan startes på mobil, uden at billedet dækker knappen.", "/"),
+            ("29. december 2026", "Siderne kan læses op på dansk, og forsiden har pindsvinefilmen.", "/"),
+            ("29. december 2026", "Den nye Synlighed Nu-side er åbnet.", "/"),
+        ],
+    ),
+]
+
+
+def nyt() -> str:
+    months = []
+    for title, entries in NYT_MONTHS:
+        items = []
+        for date, text, href in entries:
+            items.append(
+                f'<li><time>{date}</time> {text} <a href="{href}">Se siden</a></li>'
+            )
+        months.append(
+            f'<section class="nyt-month"><h2>{title}</h2><ol class="nyt-list">{"".join(items)}</ol></section>'
+        )
+    body = f"""
+    <section class="hero page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Synlighed Nu</a> · Nyt på siden</p>
+        <h1>Nyt på siden</h1>
+        <p class="lede">Her kan du se, hvad der er nyt eller rettet på siden.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        {"".join(months)}
+      </div>
+    </section>
+"""
+    return layout(
+        current="nyt",
+        title="Nyt på siden | Synlighed Nu",
+        description="Nyt på siden: se hvad der er nyt eller rettet på Synlighed Nu, med dato og link til den side, det gælder.",
+        canonical=f"{SITE}/nyt",
+        body=body,
+        audio_slug="nyt",
+    )
+
+
 def not_found() -> str:
     body = """
     <section class="hero page-hero">
@@ -2406,6 +2496,7 @@ def main() -> None:
     write(ROOT / "visioner" / "index.html", visioner())
     write(ROOT / "metode" / "index.html", metode())
     write(ROOT / "vi-har-spurgt" / "index.html", vi_har_spurgt())
+    write(ROOT / "nyt" / "index.html", nyt())
     write(ROOT / "404.html", not_found())
 
 

@@ -793,6 +793,43 @@ tr:last-child td {
   background: #fdecea;
 }
 
+.notice-box {
+  margin-top: 0;
+}
+
+.notice-box h2 {
+  margin-bottom: 0.5rem;
+}
+
+.nyt-month {
+  margin-top: 1.6rem;
+}
+
+.nyt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nyt-list li {
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.nyt-list time {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.nyt-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .quote {
   margin: 1.4rem 0 0;
   padding: 0;
