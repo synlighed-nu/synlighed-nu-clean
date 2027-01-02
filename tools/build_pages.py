@@ -322,7 +322,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "forside": "?v=6",
         "om": "?v=2",
         "energi": "?v=3",
-        "fremtiden": "?v=3",
+        "fremtiden": "?v=4",
         "sundhed": "?v=2",
         "natur": "?v=2",
         "folkestyre": "?v=2",
@@ -330,7 +330,8 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "energi-loesninger": "?v=2",
         "fremtiden-bolig": "?v=2",
         "fremtiden-faerre-boern": "?v=2",
-        "nyt": "?v=2",
+        "nyt": "?v=3",
+        "fremtiden": "?v=4",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -1680,7 +1681,7 @@ def fremtiden() -> str:
         <h2>Fire tegn</h2>
         <div class="steps">
           <article class="step"><h3>Specialområdet vokser</h3><p>Enhedsudgiften pr. elev på almenområdet steg kun 2,5 % over fem år. Tidlig støtte til ordblinde elever løftede afgangskaraktererne fra 5,4 til 6,1.</p></article>
-          <article class="step"><h3>Hænderne mangler</h3><p>Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige.</p></article>
+          <article class="step" id="haenderne-mangler"><h3>Hænderne mangler</h3><p>Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige. <a href="/fremtiden/daginstitutioner">Læs om daginstitutioner</a>.</p></article>
           <article class="step"><h3>Boligmarkedet lukker sig</h3><p>En førstegangskøber uden opsparing skal have mindst 900.000 kr./år for at låne til 60 m² i København. Førstegangsfødende var i gennemsnit 30,4 år i 2025.</p></article>
           <article class="step"><h3>Fravær og tabte ungdomsår</h3><p>21,4 % af eleverne havde over 10 % fravær i 2024/25. På specialskolerne gjaldt det 35,7 %.</p></article>
         </div>
@@ -1725,6 +1726,14 @@ def fremtiden() -> str:
       </div>
     </section>
 
+    <section class="section section-alt" id="daginstitutioner">
+      <div class="wrap">
+        <h2>Daginstitutioner: hvor bliver pengene af?</h2>
+        <p>Kommunernes nettoudgifter til daginstitutioner steg fra 17,8 mia. kr. i 2019 til 23,5 mia. kr. i 2025. Vi foreslår åbne regnskaber, så forældre og ansatte kan se, hvor pengene lander.</p>
+        <p><a class="btn btn-line" href="/fremtiden/daginstitutioner">Læs mere</a></p>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="wrap sources">
         <h2>Kilder</h2>
@@ -1746,6 +1755,7 @@ def fremtiden() -> str:
             ("/fremtiden/bolig", "Bolig"),
             ("/fremtiden/faerre-boern", "Færre børn"),
             ("/fremtiden/bolig-alder-fertilitet", "Alder og fertilitet"),
+            ("/fremtiden/daginstitutioner", "Daginstitutioner"),
         ],
     )
 
@@ -1886,6 +1896,68 @@ def fremtiden_bolig_alder() -> str:
         <p>En ny undersøgelse, omtalt af Politiken, peger på boligmarkedet som en mulig årsag til, at danskerne får færre børn. Kilde: <a href="https://politiken.dk/danmark/oekonomi/art11090740/Ny-viden-om-hvad-der-afholder-folk-fra-at-f%C3%A5-b%C3%B8rn-v%C3%A6kker-opsigt" rel="noopener noreferrer">Politiken</a>.</p>
         <p>Der findes ikke et offentliggjort samlet tal for de årlige offentlige udgifter til fertilitetsbehandling. Vi har 1. januar 2027 <a href="/vi-har-spurgt">spurgt Sundheds- og Kirkeministeriet</a> og opdaterer, når svaret kommer.</p>
         <p class="question-inline">Hvad hvis vi målte, hvad dyre boliger til unge koster os i sundhedsvæsenet?</p>
+      </div>
+    </section>
+""",
+    )
+
+
+def fremtiden_daginstitutioner() -> str:
+    return fremtiden_subpage(
+        slug="daginstitutioner",
+        title="Daginstitutioner: hvor bliver pengene af? | Synlighed Nu",
+        description="Daginstitutioner: se hvad kommunerne bruger, hvad der er sket på gulvet, og forslaget om åbne regnskaber for hver institution.",
+        heading="Daginstitutioner: hvor bliver pengene af?",
+        content="""
+    <section class="section">
+      <div class="wrap">
+        <p>Der bruges flere penge på vores vuggestuer og børnehaver, og der er kommet flere ansatte. Alligevel fortæller pædagoger, at de mangler ressourcer i hverdagen. Vi vil gerne kunne følge pengene fra bevilling til den enkelte institution.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvor mange penge bruger vi?</h2>
+        <p>Siden 1. januar 2024 har loven krævet mindst én pædagogisk medarbejder pr. tre børn i vuggestuer og pr. seks børn i børnehaver. Det måles som et årligt gennemsnit for hele kommunen, ikke for hver institution. Aftalen fra 2020 lagde op til ca. 1,8 mia. kr. om året fra 2024.</p>
+        <p>Kommunernes nettoudgifter til drift af daginstitutioner: 17,8 mia. kr. i 2019, 20,8 mia. kr. i 2023 og 23,5 mia. kr. i 2025. Det svarer til ca. 3.900 kr. pr. dansker eller ca. 15.700 kr. for en familie på fire. Beløbene er i løbende priser.</p>
+        <div class="table-wrap stack-wrap">
+          <table class="stack-table">
+            <thead><tr><th>År</th><th class="num">Nettoudgift</th></tr></thead>
+            <tbody>
+              <tr><td data-label="År">2019</td><td data-label="Nettoudgift" class="num">17,8 mia. kr.</td></tr>
+              <tr><td data-label="År">2023</td><td data-label="Nettoudgift" class="num">20,8 mia. kr.</td></tr>
+              <tr><td data-label="År">2025</td><td data-label="Nettoudgift" class="num">23,5 mia. kr.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Børn pr. voksen: 2,9 i vuggestuer og 5,8 i børnehaver i 2025.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hvad er sket på gulvet?</h2>
+        <p>Fra 2019 til 2025 voksede personalet fra 48.345 til 56.026 fuldtidsstillinger. Af de 7.681 ekstra stillinger var 764 pædagogstillinger. Andelen med pædagoguddannelse faldt fra 57,9 % til 51,3 %.</p>
+        <p>Otte af 98 kommuner levede ikke op til kravet i 2025 (14 i 2024).</p>
+        <p><a href="/fremtiden#haenderne-mangler">Tre fjerdedele af dagtilbudslederne oplever, at mangel på kvalificeret personale begrænser kvaliteten for de 3–6-årige.</a></p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hvorfor mærkes pengene ikke altid?</h2>
+        <p>Det officielle tal er et gennemsnit, der også dækker forberedelse og forældresamtaler og ikke tager højde for sygdom og åbningstider. Da VIVE og EVA i 2024 observerede 100 institutioner, var der i snit 5,9 børn pr. voksen i børnehaverne som årstal, men 7,2 på observationsdagen.</p>
+        <p>Ifølge BUPL er pengene siden 2024 en del af bloktilskuddet, og en del blev brugt på andre områder. KL afviser grundlaget for beregningen og peger på, at kommunerne overholder loven.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Vores forslag: åbne regnskaber for hver institution</h2>
+        <p>I 2024 droppede regeringen og KL kravet om at opgøre normeringer for den enkelte institution. Vi foreslår, at hver kommune hvert år offentliggør et enkelt regnskab for hver institution: hvad den fik, hvad pengene gik til, og hvor mange pædagoger, assistenter, medhjælpere og ledere der var. Tallene bør trækkes automatisk fra kommunernes systemer, så personalet ikke får mere papirarbejde.</p>
+        <p>Det vi ikke ved: De nationale tal viser ikke, hvor meget af de ekstra midler der landede i hver institution.</p>
+        <p class="question-inline">Hvad hvis hver krone til børnene kunne følges helt ned på gulvet?</p>
+        <p class="muted">Kilder: <a href="https://uvm.dk/media/wqopjpjl/201206-endelig-aftaletekst-minimumsnormeringer.pdf" rel="noopener noreferrer">Aftalen om minimumsnormeringer</a>, <a href="https://www.statistikbanken.dk/REGK31" rel="noopener noreferrer">Danmarks Statistik REGK31</a>, <a href="https://www.statistikbanken.dk/BOERN8" rel="noopener noreferrer">BOERN8</a>, <a href="https://www.statistikbanken.dk/BOERN1" rel="noopener noreferrer">BOERN1</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15186999/otte-kommuner-levede-i-2025-ikke-op-til-kravet-om-minimumsnormeringer-i-daginstitutioner?publisherId=13566335&amp;lang=da" rel="noopener noreferrer">Ministeriet om kommunerne i 2025</a>, <a href="https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/" rel="noopener noreferrer">TALIS</a>, <a href="https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/" rel="noopener noreferrer">VIVE og EVA</a>, <a href="https://bupl.dk/boern-unge/nyheder/boern-og-paedagoger-bliver-snydt-kommuner-bruger-normeringspenge-paa-helt-andre" rel="noopener noreferrer">BUPL med KL's svar</a> og <a href="https://www.dr.dk/nyheder/indland/foraeldre-er-chokerede-og-skuffede-over-tab-af-vigtigt-indblik-kommunerne-vil-ikke" rel="noopener noreferrer">DR om institutionstal</a>.</p>
       </div>
     </section>
 """,
@@ -2131,7 +2203,11 @@ def metode() -> str:
         ("Danmarks Statistik, FOD11", "https://www.statistikbanken.dk/FOD11", "Gennemsnitsalder for førstegangsfødende kvinder, 2025 og 2008. Nævnt på fremtidssiden."),
         ("Danmarks Statistik, FODPM", "https://www.statistikbanken.dk/FODPM", "Andel af førstegangsfødende under 25 år, 2025 og 2008. Nævnt på fremtidssiden."),
         ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
-        ("TALIS", "", "Nævnt på fremtidssiden, december 2025."),
+        ("TALIS", "https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/", "Dagtilbudsledere og kvalificeret personale, december 2025. Nævnt på fremtidssiden."),
+        ("Danmarks Statistik, REGK31", "https://www.statistikbanken.dk/REGK31", "Kommunernes nettoudgifter til daginstitutioner. Nævnt på siden om daginstitutioner."),
+        ("Danmarks Statistik, BOERN8", "https://www.statistikbanken.dk/BOERN8", "Personale i daginstitutioner. Nævnt på siden om daginstitutioner."),
+        ("Danmarks Statistik, BOERN1", "https://www.statistikbanken.dk/BOERN1", "Børn pr. voksen i daginstitutioner. Nævnt på siden om daginstitutioner."),
+        ("VIVE og EVA", "https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/", "Kvalitet i dagtilbud, 2024. Nævnt på siden om daginstitutioner."),
         ("STIL", "", "Nævnt på fremtidssiden."),
         ("Arbejderbevægelsens Erhvervsråd", "", "Nævnt på fremtidssiden."),
         ("Københavns Kommune", "", "Nævnt på fremtidssiden."),
@@ -2150,7 +2226,7 @@ def metode() -> str:
         ("Energi", ("Energistyrelsen", "Energinet", "Finansloven", "Klimarådet")),
         ("Sundhed", ("SHA1", "CEPOS", "Sundhedsstyrelsen", "Lægemiddelstyrelsen")),
         ("Forsvar", ("OFF25", "Rigsrevisionen", "Krigsudredningen")),
-        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
+        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "REGK31", "BOERN8", "BOERN1", "VIVE og EVA", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
         ("Natur", ("NYT nr. 194", "SGAV")),
         ("Folkestyre", ("Finansministeriet", "KL", "VIVE", "EU-Kommissionen")),
     ]
@@ -2255,6 +2331,7 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, og forslaget om åbne regnskaber for hver institution.", "/fremtiden/daginstitutioner"),
             ("2. januar 2027", "Fremtidssiden og forsiden viser, at vi sidst fik børn nok til at holde befolkningen stabil i 1968.", "/fremtiden/faerre-boern"),
             ("2. januar 2027", "Siden Nyt på siden viser, hvad der er nyt eller rettet.", "/nyt"),
             ("2. januar 2027", "Boligsiden fortæller, at kroppen ikke venter på boligmarkedet, og linker til bolig, alder og fertilitet.", "/fremtiden/bolig"),
@@ -2517,6 +2594,7 @@ def main() -> None:
     write(ROOT / "fremtiden" / "bolig" / "index.html", fremtiden_bolig())
     write(ROOT / "fremtiden" / "faerre-boern" / "index.html", fremtiden_faerre_boern())
     write(ROOT / "fremtiden" / "bolig-alder-fertilitet" / "index.html", fremtiden_bolig_alder())
+    write(ROOT / "fremtiden" / "daginstitutioner" / "index.html", fremtiden_daginstitutioner())
     write(ROOT / "natur" / "index.html", natur())
     write(ROOT / "folkestyre" / "index.html", folkestyre())
     write(ROOT / "inspiration" / "index.html", inspiration())
