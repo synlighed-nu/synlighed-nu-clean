@@ -320,7 +320,7 @@ AUDIO_SLUG = {
 def listen_player(slug: str, label: str = "Lyt til siden") -> str:
     versions = {
         "forside": "?v=6",
-        "om": "?v=2",
+        "om": "?v=3",
         "energi": "?v=3",
         "fremtiden": "?v=5",
         "sundhed": "?v=2",
@@ -330,7 +330,7 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "energi-loesninger": "?v=2",
         "fremtiden-bolig": "?v=2",
         "fremtiden-faerre-boern": "?v=2",
-        "nyt": "?v=4",
+        "nyt": "?v=5",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -680,6 +680,11 @@ def home() -> str:
           <h3>Arkitektens tilgang frem for sælgerens</h3>
           <p>I årtier har beslutningstagere ofte fået deres viden fra nogen, der havde et bestemt system eller en bestemt løsning at sælge. Når man starter med produktet i stedet for behovet, ender man med lappeløsninger, der sjældent taler sammen.</p>
           <p>Hos Synlighed Nu bruger vi den modsatte tilgang: den uvildige arkitekts. Vi ser på, hvordan delene hænger sammen, før vi taler om løsninger. Vi har ingen produkter på hylden, ingen partifarve og ingen økonomiske interesser i udfaldet. Vi har kun en ambition om, at beslutninger bliver truffet på baggrund af den viden, vi faktisk har i dag, og med borgeren som det faste mål.</p>
+          <div class="callout" id="eksempel-styresystemer">
+            <h3>Et eksempel fra virkeligheden</h3>
+            <p>En af os arbejdede i næsten ti år med at bygge cementfabrikker til hele verden. Kunderne kunne vælge mellem mere end ti forskellige styresystemer, så der skulle være eksperter i dem alle, og ingeniørerne måtte uddannes i huset. Forslaget var at vælge det system, der var nemmest og hurtigst. Lederen gav forslaget ret, men så ville hans afdeling skrumpe til en femtedel. Det svarede til at save den gren over, han selv sad på.</p>
+            <p>Når en leders betydning måles på antal ansatte og budgettets størrelse, er der ingen, der vinder ved at gøre tingene enklere. Arkitekten mister ikke noget ved at vælge den enkle løsning.</p>
+          </div>
         </div>
         <p><strong>Det gør vi.</strong> Vi gør tal og systemer synlige, målt pr. borger. Vi skriver høringssvar, møder op til borgermøder og samler lyspunkter, der viser, at det kan lade sig gøre.</p>
         <p><strong>Sådan arbejder vi.</strong> Vi bygger på det, vi ved, ikke det, vi tror. Vi er ikke bedrevidende, vi er nysgerrige. Vi vil ikke erstatte det gamle system, men gøre det gennemsigtigt, så det kan blive bedre. Ingen partifarve, kun fakta og spørgsmål.</p>
@@ -2344,6 +2349,7 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Om os har fået et eksempel fra virkeligheden: hvorfor ingen vinder ved at gøre tingene enklere.", "/#eksempel-styresystemer"),
             ("2. januar 2027", "Nyt afsnit på fremtidssiden: fra at kende svaret til at stille spørgsmålet.", "/fremtiden#spoergsmaal"),
             ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, og forslaget om åbne regnskaber for hver institution.", "/fremtiden/daginstitutioner"),
             ("2. januar 2027", "Fremtidssiden og forsiden viser, at vi sidst fik børn nok til at holde befolkningen stabil i 1968.", "/fremtiden/faerre-boern"),
