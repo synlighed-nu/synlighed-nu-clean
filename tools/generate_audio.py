@@ -35,6 +35,7 @@ PAGES = (
     "fremtiden-faerre-boern",
     "fremtiden-bolig-alder-fertilitet",
     "vi-har-spurgt",
+    "nyt",
 )
 
 

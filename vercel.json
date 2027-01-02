@@ -25,6 +25,7 @@
     { "source": "/inspiration", "destination": "/inspiration/index.html" },
     { "source": "/visioner", "destination": "/visioner/index.html" },
     { "source": "/metode", "destination": "/metode/index.html" },
-    { "source": "/vi-har-spurgt", "destination": "/vi-har-spurgt/index.html" }
+    { "source": "/vi-har-spurgt", "destination": "/vi-har-spurgt/index.html" },
+    { "source": "/nyt", "destination": "/nyt/index.html" }
   ]
 }
