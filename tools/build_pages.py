@@ -330,7 +330,8 @@ def listen_player(slug: str, label: str = "Lyt til siden") -> str:
         "energi-loesninger": "?v=2",
         "fremtiden-bolig": "?v=2",
         "fremtiden-faerre-boern": "?v=2",
-        "nyt": "?v=5",
+        "fremtiden-daginstitutioner": "?v=2",
+        "nyt": "?v=6",
     }
     version = versions.get(slug, "")
     src = f"/assets/audio/{slug}.mp3{version}"
@@ -1948,6 +1949,12 @@ def fremtiden_daginstitutioner() -> str:
             </tbody>
           </table>
         </div>
+        <div class="callout" id="faste-priser">
+          <h3>Hvor meget er det i faste priser?</h3>
+          <p>En del af stigningen svarer til højere lønninger og priser, så vi har regnet alle år om til 2025-priser. I 2025-priser var kommunernes nettoudgifter 20,9 mia. kr. i 2019, 22,2 mia. kr. i 2023 og 23,5 mia. kr. i 2025. Af stigningen på 5,7 mia. kr. fra 2019 til 2025 svarer 3,1 mia. kr. til pris- og lønstigninger, mens udgifterne i faste priser steg med 2,6 mia. kr. eller 12,5 %. Vi bruger den generelle kommunale pris- og lønregulering, som Danmarks Statistik omregner kommuneregnskaberne med.</p>
+          <p class="question-inline">Hvad hvis forældre kunne følge den samme udvikling i deres egen børnehave?</p>
+        </div>
+        <p class="muted">Kilder: <a href="https://www.statistikbanken.dk/REGK31" rel="noopener noreferrer">Danmarks Statistik, REGK31</a> og <a href="https://www.statistikbanken.dk/NGLK" rel="noopener noreferrer">NGLK</a>.</p>
         <p>Børn pr. voksen: 2,9 i vuggestuer og 5,8 i børnehaver i 2025.</p>
       </div>
     </section>
@@ -1975,7 +1982,7 @@ def fremtiden_daginstitutioner() -> str:
         <p>I 2024 droppede regeringen og KL kravet om at opgøre normeringer for den enkelte institution. Vi foreslår, at hver kommune hvert år offentliggør et enkelt regnskab for hver institution: hvad den fik, hvad pengene gik til, og hvor mange pædagoger, assistenter, medhjælpere og ledere der var. Tallene bør trækkes automatisk fra kommunernes systemer, så personalet ikke får mere papirarbejde.</p>
         <p>Det vi ikke ved: De nationale tal viser ikke, hvor meget af de ekstra midler der landede i hver institution.</p>
         <p class="question-inline">Hvad hvis hver krone til børnene kunne følges helt ned på gulvet?</p>
-        <p class="muted">Kilder: <a href="https://uvm.dk/media/wqopjpjl/201206-endelig-aftaletekst-minimumsnormeringer.pdf" rel="noopener noreferrer">Aftalen om minimumsnormeringer</a>, <a href="https://www.statistikbanken.dk/REGK31" rel="noopener noreferrer">Danmarks Statistik REGK31</a>, <a href="https://www.statistikbanken.dk/BOERN8" rel="noopener noreferrer">BOERN8</a>, <a href="https://www.statistikbanken.dk/BOERN1" rel="noopener noreferrer">BOERN1</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15186999/otte-kommuner-levede-i-2025-ikke-op-til-kravet-om-minimumsnormeringer-i-daginstitutioner?publisherId=13566335&amp;lang=da" rel="noopener noreferrer">Ministeriet om kommunerne i 2025</a>, <a href="https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/" rel="noopener noreferrer">TALIS</a>, <a href="https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/" rel="noopener noreferrer">VIVE og EVA</a>, <a href="https://bupl.dk/boern-unge/nyheder/boern-og-paedagoger-bliver-snydt-kommuner-bruger-normeringspenge-paa-helt-andre" rel="noopener noreferrer">BUPL med KL's svar</a> og <a href="https://www.dr.dk/nyheder/indland/foraeldre-er-chokerede-og-skuffede-over-tab-af-vigtigt-indblik-kommunerne-vil-ikke" rel="noopener noreferrer">DR om institutionstal</a>.</p>
+        <p class="muted">Kilder: <a href="https://uvm.dk/media/wqopjpjl/201206-endelig-aftaletekst-minimumsnormeringer.pdf" rel="noopener noreferrer">Aftalen om minimumsnormeringer</a>, <a href="https://www.statistikbanken.dk/REGK31" rel="noopener noreferrer">Danmarks Statistik REGK31</a>, <a href="https://www.statistikbanken.dk/NGLK" rel="noopener noreferrer">NGLK</a>, <a href="https://www.statistikbanken.dk/BOERN8" rel="noopener noreferrer">BOERN8</a>, <a href="https://www.statistikbanken.dk/BOERN1" rel="noopener noreferrer">BOERN1</a>, <a href="https://via.ritzau.dk/pressemeddelelse/15186999/otte-kommuner-levede-i-2025-ikke-op-til-kravet-om-minimumsnormeringer-i-daginstitutioner?publisherId=13566335&amp;lang=da" rel="noopener noreferrer">Ministeriet om kommunerne i 2025</a>, <a href="https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/" rel="noopener noreferrer">TALIS</a>, <a href="https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/" rel="noopener noreferrer">VIVE og EVA</a>, <a href="https://bupl.dk/boern-unge/nyheder/boern-og-paedagoger-bliver-snydt-kommuner-bruger-normeringspenge-paa-helt-andre" rel="noopener noreferrer">BUPL med KL's svar</a> og <a href="https://www.dr.dk/nyheder/indland/foraeldre-er-chokerede-og-skuffede-over-tab-af-vigtigt-indblik-kommunerne-vil-ikke" rel="noopener noreferrer">DR om institutionstal</a>.</p>
       </div>
     </section>
 """,
@@ -2223,6 +2230,7 @@ def metode() -> str:
         ("Børne- og Undervisningsministeriet", "", "Nævnt på fremtidssiden."),
         ("TALIS", "https://uvm.dk/aktuelt/nyheder/2025/december/251202-ny-rapport-dagtilbudsledere-efterspoerger-flere-kompetencer-til-det-paedagogiske-arbejde/", "Dagtilbudsledere og kvalificeret personale, december 2025. Nævnt på fremtidssiden."),
         ("Danmarks Statistik, REGK31", "https://www.statistikbanken.dk/REGK31", "Kommunernes nettoudgifter til daginstitutioner. Nævnt på siden om daginstitutioner."),
+        ("Danmarks Statistik, NGLK", "https://www.statistikbanken.dk/NGLK", "Bruges til at omregne kommunale udgifter til faste 2025-priser."),
         ("Danmarks Statistik, BOERN8", "https://www.statistikbanken.dk/BOERN8", "Personale i daginstitutioner. Nævnt på siden om daginstitutioner."),
         ("Danmarks Statistik, BOERN1", "https://www.statistikbanken.dk/BOERN1", "Børn pr. voksen i daginstitutioner. Nævnt på siden om daginstitutioner."),
         ("VIVE og EVA", "https://www.vive.dk/da/udgivelser/kvalitet-i-dagtilbud-lxmp14ex/", "Kvalitet i dagtilbud, 2024. Nævnt på siden om daginstitutioner."),
@@ -2244,7 +2252,7 @@ def metode() -> str:
         ("Energi", ("Energistyrelsen", "Energinet", "Finansloven", "Klimarådet")),
         ("Sundhed", ("SHA1", "CEPOS", "Sundhedsstyrelsen", "Lægemiddelstyrelsen")),
         ("Forsvar", ("OFF25", "Rigsrevisionen", "Krigsudredningen")),
-        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "REGK31", "BOERN8", "BOERN1", "VIVE og EVA", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
+        ("Fremtiden", ("FERT1", "Danmarks Statistik, fertilitet", "HISB3", "EJ56", "World Bank", "Sundhedsdatastyrelsen", "fertilitetsbehandling", "Politiken", "Videnskab.dk", "FOD11", "FODPM", "Børne- og Undervisningsministeriet", "TALIS", "REGK31", "NGLK", "BOERN8", "BOERN1", "VIVE og EVA", "STIL", "Arbejderbevægelsens", "Københavns Kommune", "Nationalbank", "Trivselskommissionen")),
         ("Natur", ("NYT nr. 194", "SGAV")),
         ("Folkestyre", ("Finansministeriet", "KL", "VIVE", "EU-Kommissionen")),
     ]
@@ -2349,9 +2357,9 @@ NYT_MONTHS = [
     (
         "Januar 2027",
         [
+            ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, åbne regnskaber og udgifterne i faste priser.", "/fremtiden/daginstitutioner#faste-priser"),
             ("2. januar 2027", "Om os har fået et eksempel fra virkeligheden: hvorfor ingen vinder ved at gøre tingene enklere.", "/#eksempel-styresystemer"),
             ("2. januar 2027", "Nyt afsnit på fremtidssiden: fra at kende svaret til at stille spørgsmålet.", "/fremtiden#spoergsmaal"),
-            ("2. januar 2027", "Ny side om daginstitutioner: hvor pengene bliver af, og forslaget om åbne regnskaber for hver institution.", "/fremtiden/daginstitutioner"),
             ("2. januar 2027", "Fremtidssiden og forsiden viser, at vi sidst fik børn nok til at holde befolkningen stabil i 1968.", "/fremtiden/faerre-boern"),
             ("2. januar 2027", "Siden Nyt på siden viser, hvad der er nyt eller rettet.", "/nyt"),
             ("2. januar 2027", "Boligsiden fortæller, at kroppen ikke venter på boligmarkedet, og linker til bolig, alder og fertilitet.", "/fremtiden/bolig"),
